@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 
 import logoImg from "@assets/IMG_DB5E1E6938D7-1_1783551053605.jpeg";
@@ -6,21 +6,6 @@ import storefrontImg from "@assets/IMG_373156D7A3C4-1_1783551036326.jpeg";
 import workerImg from "@assets/IMG_0E3A321443D0-1_1783551010530.jpeg";
 import customerImg from "@assets/IMG_E36884BFF013-1_1783551070654.jpeg";
 import bagImg from "@assets/IMG_3C147871A9A8-1_1783551016439.jpeg";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 50 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
-};
-
-const fadeIn = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 1.2, ease: "easeOut" } },
-};
-
-const stagger = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.15 } },
-};
 
 function useScrollY() {
   const [y, setY] = useState(0);
@@ -32,6 +17,15 @@ function useScrollY() {
   return y;
 }
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 36 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+};
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12 } },
+};
+
 export default function Home() {
   const scrollY = useScrollY();
   const isScrolled = scrollY > 60;
@@ -41,200 +35,161 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-[#F8F4EE] text-[#0D0D0D] overflow-x-hidden" style={{ fontFamily: "'Inter', sans-serif" }}>
+    <div style={{ fontFamily: "'Inter', sans-serif", background: "#F8F4EE", color: "#0D0D0D" }}>
 
-      {/* ── NAVBAR ── */}
-      <motion.nav
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.3 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
-          isScrolled
-            ? "bg-[#F8F4EE]/95 backdrop-blur-md border-b border-[#0D0D0D]/10"
-            : "bg-transparent"
+      {/* ══ NAVBAR ══ */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          isScrolled ? "bg-white shadow-sm" : "bg-transparent"
         }`}
       >
-        <div className="max-w-screen-xl mx-auto px-8 py-5 flex items-center justify-between">
-          <button data-testid="nav-logo" onClick={() => scrollTo("hero")} className="relative z-10">
-            <img
-              src={logoImg}
-              alt="Nettoyeur du Carrefour"
-              className={`object-contain transition-all duration-700 ${isScrolled ? "h-9" : "h-0 opacity-0 pointer-events-none"}`}
-            />
-          </button>
-          <div
-            className={`absolute left-1/2 -translate-x-1/2 transition-all duration-700 ${
-              isScrolled ? "opacity-0 pointer-events-none" : "opacity-100"
-            }`}
-          >
-            <span
-              className="text-xs tracking-[0.3em] uppercase font-medium"
-              style={{ color: isScrolled ? "#0D0D0D" : "white" }}
+        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
+          {/* Logo */}
+          <button data-testid="nav-logo" onClick={() => scrollTo("hero")} className="shrink-0">
+            <div
+              className={`transition-all duration-500 rounded overflow-hidden ${
+                isScrolled ? "bg-white" : "bg-white/90 backdrop-blur-sm"
+              }`}
+              style={{ padding: "4px 10px" }}
             >
-              Saint-Georges-de-Beauce
-            </span>
-          </div>
-          <div className="hidden md:flex items-center gap-8">
-            {["expertise", "services", "boutique", "contact"].map((s) => (
+              <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-10 w-auto object-contain" />
+            </div>
+          </button>
+
+          {/* Nav links */}
+          <nav className="hidden md:flex items-center gap-7">
+            {[
+              { id: "services", label: "Services" },
+              { id: "expertise", label: "Notre expertise" },
+              { id: "boutique", label: "La boutique" },
+            ].map(({ id, label }) => (
               <button
-                key={s}
-                data-testid={`nav-${s}`}
-                onClick={() => scrollTo(s)}
-                className={`text-xs tracking-[0.2em] uppercase font-medium transition-colors duration-300 ${
+                key={id}
+                data-testid={`nav-${id}`}
+                onClick={() => scrollTo(id)}
+                className={`text-sm font-medium transition-colors duration-300 ${
                   isScrolled ? "text-[#0D0D0D]/70 hover:text-[#0D0D0D]" : "text-white/80 hover:text-white"
                 }`}
               >
-                {s === "expertise" ? "Expertise" : s === "services" ? "Services" : s === "boutique" ? "Boutique" : "Contact"}
+                {label}
               </button>
             ))}
-          </div>
-        </div>
-      </motion.nav>
+          </nav>
 
-      {/* ── HERO — Photo plein-écran, texte superposé ── */}
-      <section id="hero" className="relative h-screen w-full overflow-hidden">
-        <div
-          className="absolute inset-0 scale-110"
-          style={{ transform: `scale(1.1) translateY(${scrollY * 0.08}px)` }}
-        >
-          <img src={storefrontImg} alt="" className="w-full h-full object-cover object-center" />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-black/70" />
-
-        <div className="relative h-full flex flex-col items-center justify-center px-6 text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-white/60 text-xs tracking-[0.4em] uppercase mb-8 font-medium"
+          {/* CTA */}
+          <button
+            data-testid="nav-contact"
+            onClick={() => scrollTo("contact")}
+            className="shrink-0 px-5 py-2.5 bg-[#0D0D0D] text-white text-sm font-medium hover:bg-[#B8924A] transition-colors duration-300"
           >
-            Nettoyeur du Carrefour
-          </motion.p>
+            Nous joindre
+          </button>
+        </div>
+      </header>
+
+      {/* ══ HERO ══ */}
+      <section id="hero" className="relative h-screen overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{ transform: `translateY(${scrollY * 0.08}px)`, scale: 1.1 }}
+        >
+          <img src={storefrontImg} alt="Boutique Nettoyeur du Carrefour" className="w-full h-full object-cover" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/65" />
+
+        <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+            className="mb-4"
+          >
+            <span className="text-white/60 text-xs tracking-[0.4em] uppercase">Saint-Georges-de-Beauce · Depuis 1987</span>
+          </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="text-white text-6xl md:text-8xl lg:text-[10rem] leading-[0.88] tracking-tight mb-10 max-w-5xl"
-            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300 }}
+            transition={{ duration: 1.1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            className="text-white max-w-4xl mb-6"
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontWeight: 300,
+              fontSize: "clamp(3rem, 8vw, 7rem)",
+              lineHeight: 0.95,
+              letterSpacing: "-0.01em",
+            }}
           >
             La propreté,<br />
-            <span className="italic">notre signature.</span>
+            <em>notre signature.</em>
           </motion.h1>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.0 }}
-            className="flex flex-col items-center gap-5"
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.9, delay: 0.9 }}
+            className="text-white/70 text-base md:text-lg font-light max-w-md mb-10"
           >
-            <p className="text-white/50 text-sm tracking-widest font-light uppercase">
-              Saint-Georges-de-Beauce, Québec
-            </p>
+            Nettoyage à sec, entretien de vêtements et retouches — un service expert au cœur de la Beauce.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 1.05 }}
+            className="flex flex-wrap gap-4 justify-center"
+          >
             <button
-              data-testid="hero-cta"
+              data-testid="hero-services-cta"
               onClick={() => scrollTo("services")}
-              className="mt-2 px-12 py-4 border border-white/30 text-white text-xs tracking-[0.3em] uppercase hover:bg-white hover:text-[#0D0D0D] transition-all duration-500"
+              className="px-8 py-4 bg-white text-[#0D0D0D] text-sm font-semibold tracking-wide hover:bg-[#B8924A] hover:text-white transition-colors duration-400"
             >
-              Découvrir nos services
+              Nos services
+            </button>
+            <button
+              data-testid="hero-contact-cta"
+              onClick={() => scrollTo("contact")}
+              className="px-8 py-4 border border-white/50 text-white text-sm font-medium tracking-wide hover:bg-white/10 transition-colors duration-400"
+            >
+              Heures &amp; localisation
             </button>
           </motion.div>
-        </div>
 
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50">
-          <span className="text-[10px] tracking-[0.3em] uppercase">Défiler</span>
+          {/* Trust bar */}
           <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-            className="w-px h-10 bg-white/30"
-          />
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 1.3 }}
+            className="absolute bottom-12 flex gap-8 md:gap-16 text-white/60"
+          >
+            {[
+              ["35+", "Années d'expérience"],
+              ["★★★★★", "Service 5 étoiles"],
+              ["100%", "Satisfaction garantie"],
+            ].map(([val, label]) => (
+              <div key={label} className="text-center">
+                <div className="text-white text-lg font-medium">{val}</div>
+                <div className="text-[11px] tracking-wide mt-0.5">{label}</div>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
-      {/* ── MANIFESTE ── */}
-      <section className="bg-[#0D0D0D] py-32 px-8">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={stagger}
-          className="max-w-3xl mx-auto text-center"
-        >
-          <motion.div variants={fadeIn} className="w-16 h-px bg-[#B8924A] mx-auto mb-12" />
-          <motion.p
-            variants={fadeUp}
-            className="text-white/90 text-2xl md:text-4xl leading-snug font-light italic"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          >
-            "Chaque vêtement qui nous est confié est traité comme une œuvre à préserver — avec soin, discrétion, et une exigence que nous n'avons jamais abaissée."
-          </motion.p>
-          <motion.div variants={fadeIn} className="w-16 h-px bg-[#B8924A] mx-auto mt-12" />
-        </motion.div>
-      </section>
-
-      {/* ── EXPERTISE — Photo 60% gauche, texte à droite ── */}
-      <section id="expertise" className="relative min-h-screen flex overflow-hidden bg-[#F8F4EE]">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeIn}
-          className="w-full lg:w-[58%] h-[50vh] lg:h-auto relative flex-shrink-0"
-        >
-          <img
-            src={workerImg}
-            alt="Notre expertise"
-            className="w-full h-full object-cover object-center"
-            style={{ minHeight: "500px" }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#F8F4EE]/30 hidden lg:block" />
-        </motion.div>
-
-        <div className="flex-1 flex items-center px-10 lg:px-16 py-20 lg:py-0">
+      {/* ══ SERVICES ══ */}
+      <section id="services" className="py-24 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
             variants={stagger}
-            className="max-w-md"
+            className="text-center mb-16"
           >
-            <motion.div variants={fadeIn} className="w-10 h-px bg-[#B8924A] mb-8" />
+            <motion.p variants={fadeUp} className="text-[#B8924A] text-xs tracking-[0.35em] uppercase mb-4">Ce que nous faisons</motion.p>
             <motion.h2
               variants={fadeUp}
-              className="text-4xl md:text-5xl lg:text-6xl leading-tight mb-8"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400 }}
-            >
-              L'artisanat<br />derrière<br />chaque fibre.
-            </motion.h2>
-            <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed mb-6">
-              Ce n'est pas seulement du nettoyage. C'est une restauration minutieuse de ce que vous portez avec fierté. Chaque pièce confiée à notre atelier est inspectée, traitée et pressée avec une attention obsessionnelle aux détails.
-            </motion.p>
-            <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed">
-              Nos artisans connaissent le langage des tissus — des laines les plus délicates aux cuirs les plus robustes.
-            </motion.p>
-            <motion.div variants={fadeIn} className="mt-10 flex items-center gap-4">
-              <div className="w-10 h-px bg-[#B8924A]" />
-              <span className="text-[#B8924A] text-xs tracking-[0.25em] uppercase">Depuis Saint-Georges-de-Beauce</span>
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ── SERVICES — Dark, liste numérotée architecturale ── */}
-      <section id="services" className="bg-[#111] py-28 px-8">
-        <div className="max-w-screen-xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="mb-20"
-          >
-            <motion.div variants={fadeIn} className="w-10 h-px bg-[#B8924A] mb-8" />
-            <motion.h2
-              variants={fadeUp}
-              className="text-white text-4xl md:text-6xl"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300 }}
+              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
             >
               Nos services
             </motion.h2>
@@ -243,84 +198,187 @@ export default function Home() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, margin: "-40px" }}
             variants={stagger}
-            className="space-y-0"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E8E2D9]"
           >
             {[
-              { n: "01", title: "Nettoyage à sec", desc: "Le soin par excellence pour vos costumes, robes et textiles délicats." },
-              { n: "02", title: "Vêtements de travail", desc: "Propreté impeccable pour les professionnels. Rigueur et régularité garanties." },
-              { n: "03", title: "Uniformes d'entreprise", desc: "L'image de votre équipe, entretenue avec soin et cohérence." },
-              { n: "04", title: "Retouches & couture", desc: "Nos couturières ajustent, réparent et perfectionnent pour un tombé parfait." },
-              { n: "05", title: "Imperméabilisation", desc: "Traitement de protection avancé pour vos manteaux et vêtements d'extérieur." },
-              { n: "06", title: "Cuir & daim", desc: "Expertise rare pour nourrir, nettoyer et raviver vos pièces les plus précieuses." },
+              {
+                icon: "✦",
+                title: "Nettoyage à sec",
+                desc: "Costumes, robes, manteaux et textiles délicats. Un soin en profondeur qui respecte chaque fibre.",
+              },
+              {
+                icon: "✦",
+                title: "Vêtements de travail",
+                desc: "Entretien rigoureux et régulier pour les uniformes et tenues professionnelles.",
+              },
+              {
+                icon: "✦",
+                title: "Uniformes d'entreprise",
+                desc: "Service sur mesure pour les entreprises. Propreté constante, image soignée.",
+              },
+              {
+                icon: "✦",
+                title: "Retouches & couture",
+                desc: "Ajustements, réparations et modifications par nos couturières expertes.",
+              },
+              {
+                icon: "✦",
+                title: "Imperméabilisation",
+                desc: "Protection durable contre les intempéries pour vos vêtements d'extérieur.",
+              },
+              {
+                icon: "✦",
+                title: "Cuir & daim",
+                desc: "Nettoyage spécialisé, nourrissage et ravivage de vos pièces en cuir et suède.",
+              },
             ].map((s) => (
               <motion.div
-                key={s.n}
-                data-testid={`service-${s.n}`}
+                key={s.title}
+                data-testid={`service-card-${s.title}`}
                 variants={fadeUp}
-                className="group border-t border-white/10 py-7 md:py-9 flex items-start md:items-center justify-between gap-8 cursor-default hover:border-[#B8924A]/40 transition-colors duration-500"
+                className="bg-white p-8 md:p-10 group hover:bg-[#0D0D0D] transition-colors duration-500"
               >
-                <div className="flex items-start md:items-center gap-6 md:gap-12 flex-1">
-                  <span
-                    className="text-[#B8924A] text-sm tracking-widest shrink-0 mt-1 md:mt-0"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  >
-                    {s.n}
-                  </span>
-                  <h3
-                    className="text-white text-xl md:text-3xl group-hover:text-[#B8924A] transition-colors duration-500"
-                    style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400 }}
-                  >
-                    {s.title}
-                  </h3>
-                </div>
-                <p className="text-white/40 text-sm font-light max-w-xs hidden md:block text-right">{s.desc}</p>
-                <div className="w-6 h-px bg-white/20 group-hover:bg-[#B8924A] group-hover:w-10 transition-all duration-500 shrink-0" />
+                <span className="text-[#B8924A] text-xs mb-5 block">✦</span>
+                <h3
+                  className="text-lg font-medium mb-3 group-hover:text-white transition-colors duration-500"
+                  style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.35rem" }}
+                >
+                  {s.title}
+                </h3>
+                <p className="text-[#0D0D0D]/55 group-hover:text-white/55 text-sm font-light leading-relaxed transition-colors duration-500">
+                  {s.desc}
+                </p>
               </motion.div>
             ))}
-            <div className="border-t border-white/10" />
           </motion.div>
         </div>
       </section>
 
-      {/* ── BOUTIQUE — Photo plein-écran avec texte en surimpression ── */}
-      <section id="boutique" className="relative h-[90vh] overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{ transform: `translateY(${(scrollY - 2000) * 0.06}px)` }}
-        >
-          <img src={customerImg} alt="L'expérience boutique" className="w-full h-full object-cover object-top" style={{ minHeight: "110%" }} />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/10" />
+      {/* ══ EXPERTISE — photo gauche, texte droite ══ */}
+      <section id="expertise" className="relative overflow-hidden bg-[#F8F4EE]">
+        <div className="max-w-6xl mx-auto px-6 py-0">
+          <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[620px]">
+            {/* Photo — déborde sur le bord gauche */}
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+              className="relative lg:-ml-6 overflow-hidden"
+              style={{ minHeight: "480px" }}
+            >
+              <img
+                src={workerImg}
+                alt="Expertise artisanale"
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#F8F4EE]/30" />
+            </motion.div>
 
-        <div className="relative h-full flex items-end">
-          <div className="max-w-screen-xl mx-auto px-8 md:px-16 pb-20 w-full">
+            {/* Texte */}
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "-60px" }}
               variants={stagger}
+              className="flex flex-col justify-center py-20 lg:pl-16"
             >
-              <motion.div variants={fadeIn} className="w-10 h-px bg-[#B8924A] mb-6" />
+              <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-8" />
+              <motion.p variants={fadeUp} className="text-[#B8924A] text-xs tracking-[0.35em] uppercase mb-5">Notre expertise</motion.p>
               <motion.h2
                 variants={fadeUp}
-                className="text-white text-5xl md:text-7xl lg:text-8xl leading-none mb-6 max-w-2xl"
-                style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300 }}
+                className="mb-7"
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontWeight: 400,
+                  fontSize: "clamp(2rem, 3.5vw, 3rem)",
+                  lineHeight: 1.1,
+                }}
               >
-                L'expérience<br />en boutique.
+                Plus de 35 ans<br />de savoir-faire.
               </motion.h2>
-              <motion.p variants={fadeUp} className="text-white/70 text-base md:text-lg font-light max-w-md leading-relaxed">
-                Poussez les portes de notre boutique au Carrefour Saint-Georges. Un accueil chaleureux, un conseil expert, et le parfum rassurant du linge propre.
+              <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed mb-5">
+                Depuis 1987, chaque vêtement qui entre dans notre atelier de Saint-Georges-de-Beauce reçoit une attention personnelle. Nos artisans maîtrisent les techniques de nettoyage les plus avancées tout en respectant les fibres les plus délicates.
               </motion.p>
+              <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed">
+                Laine, soie, cachemire, cuir ou polyester — chaque matière a son traitement. Rien n'est laissé au hasard.
+              </motion.p>
+              <motion.div variants={fadeUp} className="mt-10 grid grid-cols-2 gap-6">
+                {[["35+", "Années d'expérience"], ["1000+", "Clients satisfaits"]].map(([n, l]) => (
+                  <div key={l}>
+                    <div
+                      className="text-[#0D0D0D] mb-1"
+                      style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2.5rem", fontWeight: 300 }}
+                    >
+                      {n}
+                    </div>
+                    <div className="text-[#0D0D0D]/50 text-xs tracking-wide uppercase">{l}</div>
+                  </div>
+                ))}
+              </motion.div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* ── SAC / PACKAGING — Split asymétrique ── */}
-      <section className="flex flex-col-reverse lg:flex-row min-h-[70vh] overflow-hidden">
-        <div className="flex-1 bg-[#0D0D0D] flex items-center px-10 lg:px-20 py-20 lg:py-0">
+      {/* ══ BOUTIQUE — Photo plein-écran, texte en surimpression ══ */}
+      <section id="boutique" className="relative overflow-hidden" style={{ height: "85vh", minHeight: "520px" }}>
+        <div
+          className="absolute inset-0"
+          style={{ transform: `translateY(${(scrollY - 1800) * 0.06}px)`, willChange: "transform" }}
+        >
+          <img
+            src={customerImg}
+            alt="La boutique"
+            className="w-full object-cover object-[center_20%]"
+            style={{ height: "110%", minHeight: "110%" }}
+          />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+
+        <div className="relative h-full flex items-end">
+          <div className="max-w-6xl mx-auto px-6 pb-16 w-full">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="max-w-xl"
+            >
+              <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-6" />
+              <motion.h2
+                variants={fadeUp}
+                className="text-white mb-5"
+                style={{
+                  fontFamily: "'Cormorant Garamond', serif",
+                  fontWeight: 300,
+                  fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
+                  lineHeight: 1,
+                }}
+              >
+                Venez nous voir<br />au Carrefour.
+              </motion.h2>
+              <motion.p variants={fadeUp} className="text-white/65 text-base font-light leading-relaxed mb-8">
+                Notre boutique au Carrefour Saint-Georges vous accueille du lundi au samedi. Déposez vos vêtements et récupérez-les prêts à être portés — soigneusement pressés et emballés.
+              </motion.p>
+              <motion.button
+                variants={fadeUp}
+                data-testid="boutique-contact-cta"
+                onClick={() => scrollTo("contact")}
+                className="px-8 py-4 bg-white text-[#0D0D0D] text-sm font-semibold hover:bg-[#B8924A] hover:text-white transition-colors duration-400"
+              >
+                Heures d'ouverture
+              </motion.button>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ SAC — Split propre ══ */}
+      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
+        <div className="bg-[#0D0D0D] flex items-center px-10 lg:px-16 py-20">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -328,112 +386,127 @@ export default function Home() {
             variants={stagger}
             className="max-w-sm"
           >
-            <motion.div variants={fadeIn} className="w-10 h-px bg-[#B8924A] mb-8" />
+            <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-8" />
             <motion.h2
               variants={fadeUp}
-              className="text-white text-4xl md:text-5xl leading-tight mb-8"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300 }}
+              className="text-white mb-6"
+              style={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontWeight: 300,
+                fontSize: "clamp(2rem, 3vw, 2.8rem)",
+                lineHeight: 1.1,
+              }}
             >
-              Le souci du détail,<br />jusqu'à l'emballage.
+              Prêt à porter,<br />à la sortie.
             </motion.h2>
             <motion.p variants={fadeUp} className="text-white/55 text-base font-light leading-relaxed">
-              L'excellence de notre service se prolonge dans la présentation. Vos vêtements vous reviennent soigneusement emballés, préservant leur pressage parfait jusqu'à votre domicile.
+              Chaque commande vous est remise soigneusement emballée dans nos housses distinctives. Vos vêtements arrivent chez vous dans un état impeccable, prêts à être portés ou rangés.
             </motion.p>
           </motion.div>
         </div>
-
         <motion.div
-          initial="hidden"
-          whileInView="visible"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          variants={fadeIn}
-          className="w-full lg:w-[55%] h-[60vw] lg:h-auto relative"
+          transition={{ duration: 1 }}
+          className="relative overflow-hidden"
           style={{ minHeight: "400px" }}
         >
-          <img src={bagImg} alt="Sac Nettoyeur du Carrefour" className="w-full h-full object-cover object-center" />
+          <img src={bagImg} alt="Emballage Nettoyeur du Carrefour" className="absolute inset-0 w-full h-full object-cover object-center" />
         </motion.div>
       </section>
 
-      {/* ── CONTACT ── */}
-      <section id="contact" className="relative overflow-hidden bg-[#F8F4EE]">
-        <div className="absolute right-0 top-0 w-[45%] h-full hidden lg:block opacity-10">
-          <img src={storefrontImg} alt="" className="w-full h-full object-cover" />
-        </div>
-
-        <div className="relative max-w-screen-xl mx-auto px-8 md:px-16 py-32">
+      {/* ══ CONTACT & HEURES ══ */}
+      <section id="contact" className="bg-[#F8F4EE] py-24">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="max-w-2xl"
+            className="mb-16"
           >
-            <motion.div variants={fadeIn} className="w-10 h-px bg-[#B8924A] mb-10" />
+            <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-8" />
             <motion.h2
               variants={fadeUp}
-              className="text-5xl md:text-6xl mb-20"
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300 }}
+              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2rem, 4vw, 3rem)" }}
             >
-              Rendez-nous visite
+              Trouvez-nous
             </motion.h2>
+          </motion.div>
 
-            <div className="grid md:grid-cols-2 gap-16">
-              <motion.div variants={stagger}>
-                <motion.div variants={fadeUp} className="mb-8">
-                  <span className="text-[#B8924A] text-[10px] tracking-[0.3em] uppercase block mb-3">Adresse</span>
-                  <p className="text-[#0D0D0D]/80 font-light text-lg leading-relaxed">
-                    Carrefour Saint-Georges<br />
-                    Saint-Georges-de-Beauce, QC
-                  </p>
-                </motion.div>
-                <motion.div variants={fadeUp}>
-                  <span className="text-[#B8924A] text-[10px] tracking-[0.3em] uppercase block mb-3">Téléphone</span>
-                  <a
-                    href="tel:4182277443"
-                    data-testid="contact-phone"
-                    className="text-[#0D0D0D] text-2xl font-light hover:text-[#B8924A] transition-colors duration-300"
-                    style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                  >
-                    (418) 227-7443
-                  </a>
-                </motion.div>
-              </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
+            {/* Adresse */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+            >
+              <motion.p variants={fadeUp} className="text-[#B8924A] text-[10px] tracking-[0.35em] uppercase mb-4">Adresse</motion.p>
+              <motion.address variants={fadeUp} className="not-italic text-base font-light text-[#0D0D0D]/75 leading-relaxed">
+                Carrefour Saint-Georges<br />
+                Saint-Georges-de-Beauce<br />
+                Québec, Canada
+              </motion.address>
+              <motion.a
+                variants={fadeUp}
+                href="tel:4182277443"
+                data-testid="contact-phone"
+                className="block mt-5 text-[#0D0D0D] font-medium hover:text-[#B8924A] transition-colors duration-300"
+                style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem" }}
+              >
+                (418) 227-7443
+              </motion.a>
+            </motion.div>
 
-              <motion.div variants={stagger}>
-                <span className="text-[#B8924A] text-[10px] tracking-[0.3em] uppercase block mb-6">Heures d'ouverture</span>
+            {/* Heures */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="md:col-span-2"
+            >
+              <motion.p variants={fadeUp} className="text-[#B8924A] text-[10px] tracking-[0.35em] uppercase mb-4">Heures d'ouverture</motion.p>
+              <motion.div variants={stagger} className="space-y-0 max-w-sm">
                 {[
-                  ["Lundi au Vendredi", "8h30 – 17h30"],
-                  ["Samedi", "9h00 – 14h00"],
-                  ["Dimanche", "Fermé"],
-                ].map(([day, hours]) => (
+                  { day: "Lundi au Vendredi", hours: "8h30 – 17h30", open: true },
+                  { day: "Samedi", hours: "9h00 – 14h00", open: true },
+                  { day: "Dimanche", hours: "Fermé", open: false },
+                ].map(({ day, hours, open }) => (
                   <motion.div
                     key={day}
                     variants={fadeUp}
-                    className="flex justify-between py-4 border-b border-[#0D0D0D]/10 last:border-0"
+                    className="flex justify-between items-center py-4 border-b border-[#0D0D0D]/10 last:border-0"
                   >
-                    <span className="font-light text-[#0D0D0D]/70">{day}</span>
+                    <span className="text-base font-light text-[#0D0D0D]/70">{day}</span>
                     <span
-                      className={`font-light ${hours === "Fermé" ? "text-[#B8924A]" : "text-[#0D0D0D]"}`}
-                      style={hours !== "Fermé" ? { fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem" } : {}}
+                      className={`text-base font-medium ${open ? "text-[#0D0D0D]" : "text-[#B8924A]"}`}
+                      style={open ? { fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem" } : {}}
                     >
                       {hours}
                     </span>
                   </motion.div>
                 ))}
               </motion.div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ── FOOTER ── */}
-      <footer className="bg-[#0D0D0D] py-14 px-8">
-        <div className="max-w-screen-xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-          <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-10 object-contain brightness-0 invert opacity-70" />
-          <div className="text-white/30 text-xs tracking-widest text-center md:text-right font-light uppercase">
-            <p>&copy; {new Date().getFullYear()} Nettoyeur du Carrefour</p>
-            <p className="mt-1 text-[#B8924A]/60">La propreté, notre signature.</p>
+      {/* ══ FOOTER ══ */}
+      <footer className="bg-[#0D0D0D] py-12 px-6">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="bg-white rounded px-3 py-2">
+            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-8 w-auto object-contain" />
           </div>
+          <p className="text-white/30 text-xs tracking-widest text-center font-light uppercase">
+            &copy; {new Date().getFullYear()} Nettoyeur du Carrefour — Saint-Georges-de-Beauce
+          </p>
+          <p className="text-[#B8924A]/60 text-xs tracking-wide italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+            La propreté, notre signature.
+          </p>
         </div>
       </footer>
 

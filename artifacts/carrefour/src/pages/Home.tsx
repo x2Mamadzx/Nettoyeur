@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { useLocation } from "wouter";
 
 import logoImg from "@assets/IMG_DB5E1E6938D7-1_1783551053605.jpeg";
 import storefrontImg from "@assets/IMG_373156D7A3C4-1_1783551036326.jpeg";
@@ -29,6 +30,7 @@ const stagger = {
 export default function Home() {
   const scrollY = useScrollY();
   const isScrolled = scrollY > 60;
+  const [, setLocation] = useLocation();
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -140,16 +142,23 @@ export default function Home() {
             className="flex flex-wrap gap-4 justify-center"
           >
             <button
+              data-testid="hero-deposer-cta"
+              onClick={() => setLocation("/deposer")}
+              className="px-8 py-4 bg-[#B8924A] text-white text-sm font-semibold tracking-wide hover:bg-[#A07A38] transition-colors duration-300"
+            >
+              Déposer un item
+            </button>
+            <button
               data-testid="hero-services-cta"
               onClick={() => scrollTo("services")}
-              className="px-8 py-4 bg-white text-[#0D0D0D] text-sm font-semibold tracking-wide hover:bg-[#B8924A] hover:text-white transition-colors duration-400"
+              className="px-8 py-4 bg-white text-[#0D0D0D] text-sm font-semibold tracking-wide hover:bg-white/90 transition-colors duration-300"
             >
               Nos services
             </button>
             <button
               data-testid="hero-contact-cta"
               onClick={() => scrollTo("contact")}
-              className="px-8 py-4 border border-white/50 text-white text-sm font-medium tracking-wide hover:bg-white/10 transition-colors duration-400"
+              className="px-8 py-4 border border-white/50 text-white text-sm font-medium tracking-wide hover:bg-white/10 transition-colors duration-300"
             >
               Heures &amp; localisation
             </button>

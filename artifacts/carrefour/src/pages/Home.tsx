@@ -115,7 +115,7 @@ export default function Home() {
             transition={{ duration: 1, delay: 0.3 }}
             className="mb-4"
           >
-            <span className="text-white/60 text-xs tracking-[0.4em] uppercase">Saint-Georges-de-Beauce · Depuis 1987</span>
+            <span className="text-white/60 text-xs tracking-[0.4em] uppercase">Saint-Georges-de-Beauce · Depuis 1994</span>
           </motion.div>
 
           <motion.h1
@@ -299,10 +299,10 @@ export default function Home() {
                   lineHeight: 1.1,
                 }}
               >
-                Plus de 35 ans<br />de savoir-faire.
+                Plus de 30 ans<br />de savoir-faire.
               </motion.h2>
               <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed mb-5">
-                Depuis 1987, chaque vêtement qui entre dans notre atelier de Saint-Georges-de-Beauce reçoit une attention personnelle. Nos artisans maîtrisent les techniques de nettoyage les plus avancées tout en respectant les fibres les plus délicates.
+                Depuis 1994, chaque vêtement qui entre dans notre atelier de Saint-Georges-de-Beauce reçoit une attention personnelle. Nos artisans maîtrisent les techniques de nettoyage les plus avancées tout en respectant les fibres les plus délicates.
               </motion.p>
               <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed">
                 Laine, soie, cachemire, cuir ou polyester — chaque matière a son traitement. Rien n'est laissé au hasard.

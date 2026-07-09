@@ -181,7 +181,7 @@ export default function Home() {
             className="absolute bottom-12 flex gap-8 md:gap-16 text-white/60"
           >
             {[
-              ["35+", "Années d'expérience"],
+              ["30+", "Années d'expérience"],
               ["★★★★★", "Service 5 étoiles"],
               ["100%", "Satisfaction garantie"],
             ].map(([val, label]) => (
@@ -263,21 +263,31 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 py-0">
           <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch min-h-[620px]">
             {/* Photo — déborde sur le bord gauche */}
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+            <div
               className="relative lg:-ml-6 overflow-hidden"
               style={{ minHeight: "480px" }}
             >
-              <img
+              {/* Ken Burns reveal */}
+              <motion.img
                 src={workerImg}
                 alt="Expertise artisanale"
+                initial={{ scale: 1.12, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#F8F4EE]/30" />
-            </motion.div>
+              {/* Gold curtain wipe (slides right → left) */}
+              <motion.div
+                initial={{ scaleX: 1 }}
+                whileInView={{ scaleX: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.85, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
+                style={{ position: "absolute", inset: 0, background: "#B8924A", zIndex: 2, transformOrigin: "right", pointerEvents: "none" }}
+              />
+              {/* Thin dark edge fade */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#F8F4EE]/30" style={{ zIndex: 1 }} />
+            </div>
 
             {/* Texte */}
             <motion.div
@@ -308,7 +318,7 @@ export default function Home() {
                 Laine, soie, cachemire, cuir ou polyester — chaque matière a son traitement. Rien n'est laissé au hasard.
               </motion.p>
               <motion.div variants={fadeUp} className="mt-10 grid grid-cols-2 gap-6">
-                {[["35+", "Années d'expérience"], ["1000+", "Clients satisfaits"]].map(([n, l]) => (
+                {[["30+", "Années d'expérience"], ["1000+", "Clients satisfaits"]].map(([n, l]) => (
                   <div key={l}>
                     <div
                       className="text-[#0D0D0D] mb-1"
@@ -395,18 +405,30 @@ export default function Home() {
 
       {/* ══ BOUTIQUE — Photo plein-écran, texte en surimpression ══ */}
       <section id="boutique" className="relative overflow-hidden" style={{ height: "85vh", minHeight: "520px" }}>
+        {/* Curtain reveal over the whole section */}
+        <motion.div
+          initial={{ scaleY: 1 }}
+          whileInView={{ scaleY: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
+          style={{ position: "absolute", inset: 0, background: "#0D0D0D", zIndex: 10, transformOrigin: "top", pointerEvents: "none" }}
+        />
         <div
           className="absolute inset-0"
           style={{ transform: `translateY(${(scrollY - 1800) * 0.06}px)`, willChange: "transform" }}
         >
-          <img
+          <motion.img
             src={customerImg}
             alt="La boutique"
+            initial={{ scale: 1.08 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
             className="w-full object-cover object-[center_20%]"
             style={{ height: "110%", minHeight: "110%" }}
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" />
 
         <div className="relative h-full flex items-end">
           <div className="max-w-6xl mx-auto px-6 pb-16 w-full">
@@ -474,16 +496,29 @@ export default function Home() {
             </motion.p>
           </motion.div>
         </div>
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
+        <div
           className="relative overflow-hidden"
           style={{ minHeight: "400px" }}
         >
-          <img src={bagImg} alt="Emballage Nettoyeur du Carrefour" className="absolute inset-0 w-full h-full object-cover object-center" />
-        </motion.div>
+          {/* Ken Burns reveal */}
+          <motion.img
+            src={bagImg}
+            alt="Emballage Nettoyeur du Carrefour"
+            initial={{ scale: 1.1, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
+          />
+          {/* Cream curtain wipe */}
+          <motion.div
+            initial={{ scaleX: 1 }}
+            whileInView={{ scaleX: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.85, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
+            style={{ position: "absolute", inset: 0, background: "#F8F4EE", zIndex: 2, transformOrigin: "left", pointerEvents: "none" }}
+          />
+        </div>
       </section>
 
       {/* ══ CONTACT & HEURES ══ */}

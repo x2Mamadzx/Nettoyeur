@@ -242,7 +242,7 @@ export default function Services() {
             >
               Chaque service,<br /><em>pensé pour durer.</em>
             </motion.h1>
-            <motion.p variants={fadeUp} className="text-white/50 text-lg font-light mt-8 max-w-xl leading-relaxed">
+            <motion.p variants={fadeUp} className="text-white/70 text-lg font-light mt-8 max-w-xl leading-relaxed">
               Six expertises distinctes, une seule exigence — rendre à vos vêtements toute leur noblesse.
             </motion.p>
 
@@ -252,7 +252,7 @@ export default function Services() {
                 <button
                   key={s.slug}
                   onClick={() => scrollToService(s.slug)}
-                  className="px-5 py-2.5 border border-white/15 text-white/60 text-xs tracking-[0.2em] uppercase hover:border-[#B8924A] hover:text-[#B8924A] transition-all duration-300"
+                  className="px-5 py-2.5 border border-white/35 text-white/80 text-xs tracking-[0.2em] uppercase hover:border-[#B8924A] hover:text-[#B8924A] transition-all duration-300"
                 >
                   {s.title}
                 </button>
@@ -332,13 +332,13 @@ export default function Services() {
                   variants={fadeUp}
                   data-testid={`services-deposer-${s.slug}`}
                   onClick={() => setLocation("/deposer")}
-                  className={`w-fit px-7 py-3.5 text-xs tracking-[0.25em] uppercase font-medium transition-all duration-300 ${
-                    s.dark
-                      ? "bg-[#B8924A] text-white hover:bg-[#A07A38]"
-                      : "bg-[#0D0D0D] text-white hover:bg-[#B8924A]"
+                  className={`group w-fit flex items-center gap-4 text-xs tracking-[0.3em] uppercase font-light transition-all duration-500 ${
+                    s.dark ? "text-[#B8924A]" : "text-[#0D0D0D]"
                   }`}
                 >
-                  Déposer cet item
+                  <span className={`flex-1 h-px transition-all duration-500 group-hover:w-10 ${s.dark ? "bg-[#B8924A]/40 w-8 group-hover:bg-[#B8924A]" : "bg-[#0D0D0D]/25 w-8 group-hover:bg-[#0D0D0D]"}`} />
+                  Déposer cet article
+                  <span className="transition-transform duration-300 group-hover:translate-x-1.5 text-sm">→</span>
                 </motion.button>
               </motion.div>
 

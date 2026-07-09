@@ -97,7 +97,7 @@ export default function Home() {
         >
           <img src={storefrontImg} alt="Boutique Nettoyeur du Carrefour" className="w-full h-full object-cover" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/25 to-black/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/82" />
 
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
           <motion.div
@@ -212,53 +212,37 @@ export default function Home() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E8E2D9]"
           >
             {[
-              {
-                icon: "✦",
-                title: "Nettoyage à sec",
-                desc: "Costumes, robes, manteaux et textiles délicats. Un soin en profondeur qui respecte chaque fibre.",
-              },
-              {
-                icon: "✦",
-                title: "Vêtements de travail",
-                desc: "Entretien rigoureux et régulier pour les uniformes et tenues professionnelles.",
-              },
-              {
-                icon: "✦",
-                title: "Uniformes d'entreprise",
-                desc: "Service sur mesure pour les entreprises. Propreté constante, image soignée.",
-              },
-              {
-                icon: "✦",
-                title: "Retouches & couture",
-                desc: "Ajustements, réparations et modifications par nos couturières expertes.",
-              },
-              {
-                icon: "✦",
-                title: "Imperméabilisation",
-                desc: "Protection durable contre les intempéries pour vos vêtements d'extérieur.",
-              },
-              {
-                icon: "✦",
-                title: "Cuir & daim",
-                desc: "Nettoyage spécialisé, nourrissage et ravivage de vos pièces en cuir et suède.",
-              },
+              { title: "Nettoyage à sec", slug: "nettoyage-sec", desc: "Costumes, robes, manteaux et textiles délicats. Un soin en profondeur qui respecte chaque fibre." },
+              { title: "Vêtements de travail", slug: "vetements-travail", desc: "Entretien rigoureux et régulier pour les uniformes et tenues professionnelles." },
+              { title: "Uniformes d'entreprise", slug: "uniformes", desc: "Service sur mesure pour les entreprises. Propreté constante, image soignée." },
+              { title: "Retouches & couture", slug: "retouches", desc: "Ajustements, réparations et modifications par nos couturières expertes." },
+              { title: "Imperméabilisation", slug: "impermeabilisation", desc: "Protection durable contre les intempéries pour vos vêtements d'extérieur." },
+              { title: "Cuir & daim", slug: "cuir-daim", desc: "Nettoyage spécialisé, nourrissage et ravivage de vos pièces en cuir et suède." },
             ].map((s) => (
               <motion.div
                 key={s.title}
-                data-testid={`service-card-${s.title}`}
+                data-testid={`service-card-${s.slug}`}
                 variants={fadeUp}
-                className="bg-white p-8 md:p-10 group hover:bg-[#0D0D0D] transition-colors duration-500"
+                className="bg-white p-8 md:p-10 group hover:bg-[#0D0D0D] transition-colors duration-500 flex flex-col"
               >
                 <span className="text-[#B8924A] text-xs mb-5 block">✦</span>
                 <h3
-                  className="text-lg font-medium mb-3 group-hover:text-white transition-colors duration-500"
+                  className="font-medium mb-3 group-hover:text-white transition-colors duration-500"
                   style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.35rem" }}
                 >
                   {s.title}
                 </h3>
-                <p className="text-[#0D0D0D]/55 group-hover:text-white/55 text-sm font-light leading-relaxed transition-colors duration-500">
+                <p className="text-[#0D0D0D]/55 group-hover:text-white/55 text-sm font-light leading-relaxed transition-colors duration-500 flex-1">
                   {s.desc}
                 </p>
+                <button
+                  data-testid={`service-detail-${s.slug}`}
+                  onClick={() => setLocation(`/services#${s.slug}`)}
+                  className="mt-6 text-xs tracking-[0.2em] uppercase text-[#B8924A] group-hover:text-[#B8924A] flex items-center gap-2 hover:gap-3 transition-all duration-300 w-fit"
+                >
+                  En savoir plus
+                  <span className="text-base leading-none">→</span>
+                </button>
               </motion.div>
             ))}
           </motion.div>

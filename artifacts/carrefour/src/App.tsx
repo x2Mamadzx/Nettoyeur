@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Deposer from "@/pages/Deposer";
+import Services from "@/pages/Services";
 
 const queryClient = new QueryClient();
 
@@ -33,6 +34,7 @@ function AnimatedRoutes() {
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/deposer" component={Deposer} />
+          <Route path="/services" component={Services} />
           <Route component={NotFound} />
         </Switch>
       </motion.div>

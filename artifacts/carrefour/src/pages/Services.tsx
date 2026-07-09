@@ -148,7 +148,7 @@ const SERVICES: Service[] = [
 function PhotoPanel({ v, dark }: { v: PhotoVisual; dark: boolean }) {
   if (v.treatment === "inset") {
     return (
-      <div className="flex items-center justify-center p-10" style={{ background: dark ? "#0D0D0D" : "#F8F4EE", minHeight: "480px" }}>
+      <div className="flex items-center justify-center p-10" style={{ background: "#FAF8F5", minHeight: "480px" }}>
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -222,8 +222,8 @@ function PhotoPanel({ v, dark }: { v: PhotoVisual; dark: boolean }) {
 }
 
 function QuotePanel({ v, dark }: { v: QuoteVisual; dark: boolean }) {
-  const bg = dark ? "#0a0a0a" : "#F0EBE3";
-  const numColor = dark ? "rgba(184,146,74,0.07)" : "rgba(184,146,74,0.10)";
+  const bg = dark ? "#F0EBE2" : "#FAF8F5";
+  const numColor = "rgba(184,146,74,0.10)";
   return (
     <div className="relative flex items-center justify-center overflow-hidden" style={{ background: bg, minHeight: "480px" }}>
       <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center", userSelect: "none", pointerEvents: "none" }}>
@@ -239,7 +239,7 @@ function QuotePanel({ v, dark }: { v: QuoteVisual; dark: boolean }) {
         className="relative z-10 px-12 py-16 text-center max-w-xs"
       >
         <div style={{ width: "32px", height: "1px", background: "#B8924A", margin: "0 auto 2rem" }} />
-        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1.25rem, 2vw, 1.55rem)", lineHeight: 1.55, color: dark ? "rgba(255,255,255,0.85)" : "#1a1a1a", fontStyle: "italic" }}>
+        <p style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1.25rem, 2vw, 1.55rem)", lineHeight: 1.55, color: "#0D0D0D", fontStyle: "italic" }}>
           "{v.quote}"
         </p>
         <p style={{ marginTop: "2rem", fontSize: "10px", letterSpacing: "0.3em", textTransform: "uppercase", color: "#B8924A" }}>
@@ -290,7 +290,7 @@ export default function Services() {
     <div style={{ fontFamily: "'Inter', sans-serif" }}>
 
       {/* ══ NAVBAR ══ */}
-      <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, transition: "background 0.5s, box-shadow 0.5s", background: isScrolled ? "#ffffff" : "rgba(13,13,13,0.92)", backdropFilter: "blur(12px)", boxShadow: isScrolled ? "0 1px 0 rgba(0,0,0,0.08)" : "none" }}>
+      <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, transition: "background 0.5s, box-shadow 0.5s", background: isScrolled ? "rgba(250,248,245,0.98)" : "rgba(250,248,245,0.82)", backdropFilter: "blur(12px)", boxShadow: isScrolled ? "0 1px 0 rgba(0,0,0,0.06)" : "none" }}>
         <div style={{ maxWidth: "1152px", margin: "0 auto", padding: "1rem 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1.5rem" }}>
           <button data-testid="services-nav-logo" onClick={() => setLocation("/")} style={{ flexShrink: 0, background: "none", border: "none", cursor: "pointer" }}>
             <div style={{ background: "white", borderRadius: "4px", padding: "6px 10px" }}>
@@ -306,16 +306,16 @@ export default function Services() {
             ))}
           </nav>
 
-          <button data-testid="services-nav-back" onClick={() => setLocation("/")} style={{ flexShrink: 0, background: "none", border: "none", cursor: "pointer", fontSize: "14px", display: "flex", alignItems: "center", gap: "8px", color: isScrolled ? "rgba(13,13,13,0.5)" : "rgba(255,255,255,0.65)", transition: "color 0.3s" }}>
+          <button data-testid="services-nav-back" onClick={() => setLocation("/")} style={{ flexShrink: 0, background: "none", border: "none", cursor: "pointer", fontSize: "14px", display: "flex", alignItems: "center", gap: "8px", color: "rgba(13,13,13,0.5)", transition: "color 0.3s" }}>
             <span>←</span> Accueil
           </button>
         </div>
       </header>
 
       {/* ══ HERO ══ */}
-      <section style={{ position: "relative", background: "#0D0D0D", paddingTop: "8rem", paddingBottom: "6rem", overflow: "hidden" }}>
+      <section style={{ position: "relative", background: "#FAF8F5", paddingTop: "8rem", paddingBottom: "6rem", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0 }}>
-          <img src={storefrontImg} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.07 }} />
+          <img src={storefrontImg} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.04 }} />
         </div>
         <div style={{ position: "relative", maxWidth: "1152px", margin: "0 auto", padding: "0 1.5rem" }}>
           <motion.div initial="hidden" animate="visible" variants={stagger}>
@@ -325,18 +325,18 @@ export default function Services() {
             </motion.p>
             <motion.h1
               variants={fadeUp}
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(3rem, 7vw, 6rem)", lineHeight: 0.95, color: "#ffffff", maxWidth: "48rem", marginBottom: "2rem" }}
+              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(3rem, 7vw, 6rem)", lineHeight: 0.95, color: "#0D0D0D", maxWidth: "48rem", marginBottom: "2rem" }}
             >
               Chaque service,<br /><em>pensé pour durer.</em>
             </motion.h1>
-            <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.72)", fontSize: "1.125rem", fontWeight: 300, maxWidth: "36rem", lineHeight: 1.7, marginBottom: "3.5rem" }}>
+            <motion.p variants={fadeUp} style={{ color: "rgba(13,13,13,0.62)", fontSize: "1.125rem", fontWeight: 300, maxWidth: "36rem", lineHeight: 1.7, marginBottom: "3.5rem" }}>
               Six expertises distinctes, une seule exigence — rendre à vos vêtements toute leur noblesse.
             </motion.p>
             <motion.div variants={fadeUp} style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
               {SERVICES.map((s) => (
-                <button key={s.slug} onClick={() => scrollToService(s.slug)} style={{ padding: "10px 20px", border: "1px solid rgba(255,255,255,0.32)", color: "rgba(255,255,255,0.78)", background: "none", fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", cursor: "pointer", transition: "border-color 0.3s, color 0.3s" }}
+                <button key={s.slug} onClick={() => scrollToService(s.slug)} style={{ padding: "10px 20px", border: "1px solid rgba(13,13,13,0.22)", color: "rgba(13,13,13,0.68)", background: "none", fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", cursor: "pointer", transition: "border-color 0.3s, color 0.3s" }}
                   onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = "#B8924A"; (e.currentTarget as HTMLButtonElement).style.color = "#B8924A"; }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.32)"; (e.currentTarget as HTMLButtonElement).style.color = "rgba(255,255,255,0.78)"; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(13,13,13,0.22)"; (e.currentTarget as HTMLButtonElement).style.color = "rgba(13,13,13,0.68)"; }}
                 >
                   {s.title}
                 </button>
@@ -348,11 +348,11 @@ export default function Services() {
 
       {/* ══ SERVICE SECTIONS ══ */}
       {SERVICES.map((s, i) => {
-        const bg = s.dark ? "#111111" : "#ffffff";
-        const textPrimary = s.dark ? "#ffffff" : "#0D0D0D";
-        const textSecondary = s.dark ? "rgba(255,255,255,0.68)" : "rgba(13,13,13,0.62)";
-        const textMuted = s.dark ? "rgba(255,255,255,0.52)" : "rgba(13,13,13,0.50)";
-        const dividerColor = s.dark ? "rgba(184,146,74,0.25)" : "rgba(184,146,74,0.25)";
+        const bg = s.dark ? "#F0EBE2" : "#ffffff";
+        const textPrimary = s.dark ? "#0D0D0D" : "#0D0D0D";
+        const textSecondary = s.dark ? "rgba(13,13,13,0.65)" : "rgba(13,13,13,0.62)";
+        const textMuted = s.dark ? "rgba(13,13,13,0.50)" : "rgba(13,13,13,0.50)";
+        const dividerColor = "rgba(184,146,74,0.25)";
         const isOdd = i % 2 !== 0;
 
         return (
@@ -402,17 +402,17 @@ export default function Services() {
                     variants={fadeUp}
                     data-testid={`services-deposer-${s.slug}`}
                     onClick={() => setLocation("/deposer")}
-                    style={{ background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "1rem", fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", fontWeight: 300, color: s.dark ? "#B8924A" : "#0D0D0D", padding: 0 }}
+                    style={{ background: "none", border: "none", cursor: "pointer", display: "flex", alignItems: "center", gap: "1rem", fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", fontWeight: 300, color: "#0D0D0D", padding: 0 }}
                     className="group"
                   >
-                    <span style={{ width: "2rem", height: "1px", background: s.dark ? "rgba(184,146,74,0.45)" : "rgba(13,13,13,0.25)", display: "inline-block", transition: "width 0.4s, background 0.4s" }} className="group-hover:!w-12" />
+                    <span style={{ width: "2rem", height: "1px", background: "rgba(13,13,13,0.25)", display: "inline-block", transition: "width 0.4s, background 0.4s" }} className="group-hover:!w-12" />
                     Déposer cet article
                     <span style={{ transition: "transform 0.3s" }} className="group-hover:translate-x-1.5">→</span>
                   </motion.button>
 
                   {s.slug === "uniformes" && (
-                    <motion.div variants={fadeUp} style={{ marginTop: "1rem", paddingTop: "1.5rem", borderTop: `1px solid ${s.dark ? "rgba(255,255,255,0.08)" : "rgba(13,13,13,0.08)"}` }}>
-                      <p style={{ fontSize: "11px", letterSpacing: "0.05em", color: s.dark ? "rgba(255,255,255,0.35)" : "rgba(13,13,13,0.4)", marginBottom: "1rem", fontStyle: "italic" }}>
+                    <motion.div variants={fadeUp} style={{ marginTop: "1rem", paddingTop: "1.5rem", borderTop: "1px solid rgba(13,13,13,0.08)" }}>
+                      <p style={{ fontSize: "11px", letterSpacing: "0.05em", color: "rgba(13,13,13,0.4)", marginBottom: "1rem", fontStyle: "italic" }}>
                         Vous gérez plusieurs employés ?
                       </p>
                       <button
@@ -473,15 +473,15 @@ export default function Services() {
       </section>
 
       {/* ══ FOOTER ══ */}
-      <footer style={{ background: "#0D0D0D", padding: "2.5rem 1.5rem", borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+      <footer style={{ background: "#EDE8DF", padding: "2.5rem 1.5rem", borderTop: "1px solid rgba(13,13,13,0.06)" }}>
         <div style={{ maxWidth: "1152px", margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1.25rem" }}>
           <div style={{ background: "white", borderRadius: "4px", padding: "6px 10px" }}>
             <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", objectFit: "contain", display: "block" }} />
           </div>
-          <p style={{ color: "rgba(255,255,255,0.22)", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", textAlign: "center" }}>
+          <p style={{ color: "rgba(13,13,13,0.35)", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", textAlign: "center" }}>
             &copy; {new Date().getFullYear()} Nettoyeur du Carrefour
           </p>
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", color: "rgba(184,146,74,0.45)", fontSize: "13px", fontStyle: "italic" }}>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", color: "rgba(184,146,74,0.65)", fontSize: "13px", fontStyle: "italic" }}>
             La propreté, notre signature.
           </p>
         </div>

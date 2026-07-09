@@ -60,8 +60,8 @@ function InputField({ field, value, onChange }: { field: Field; value: string; o
     width: "100%",
     background: "transparent",
     border: "none",
-    borderBottom: `1px solid ${focused ? "#B8924A" : "rgba(255,255,255,0.18)"}`,
-    color: "#ffffff",
+    borderBottom: `1px solid ${focused ? "#B8924A" : "rgba(13,13,13,0.18)"}`,
+    color: "#0D0D0D",
     fontSize: "15px",
     fontWeight: 300,
     fontFamily: "'Inter', sans-serif",
@@ -74,7 +74,7 @@ function InputField({ field, value, onChange }: { field: Field; value: string; o
 
   return (
     <motion.div variants={fadeUp} style={{ gridColumn: field.half ? "span 1" : "span 2", display: "flex", flexDirection: "column", gap: "6px" }}>
-      <label style={{ fontSize: "10px", letterSpacing: "0.3em", textTransform: "uppercase", color: focused ? "#B8924A" : "rgba(255,255,255,0.45)", transition: "color 0.3s" }}>
+      <label style={{ fontSize: "10px", letterSpacing: "0.3em", textTransform: "uppercase", color: focused ? "#B8924A" : "rgba(13,13,13,0.45)", transition: "color 0.3s" }}>
         {field.label}{field.required && <span style={{ color: "#B8924A", marginLeft: "4px" }}>*</span>}
       </label>
       {field.tag === "select" ? (
@@ -85,9 +85,9 @@ function InputField({ field, value, onChange }: { field: Field; value: string; o
           onBlur={() => setFocused(false)}
           style={{ ...base, appearance: "none", cursor: "pointer" }}
         >
-          <option value="" style={{ background: "#1a1a1a", color: "#888" }}>Sélectionner…</option>
+          <option value="" style={{ background: "#ffffff", color: "#999" }}>Sélectionner…</option>
           {field.options?.map((o) => (
-            <option key={o} value={o} style={{ background: "#1a1a1a", color: "#fff" }}>{o}</option>
+            <option key={o} value={o} style={{ background: "#ffffff", color: "#0D0D0D" }}>{o}</option>
           ))}
         </select>
       ) : field.tag === "textarea" ? (
@@ -144,17 +144,17 @@ export default function Soumission() {
   const isValid = ["entreprise", "contact", "email", "type"].every((id) => values[id]?.trim());
 
   return (
-    <div style={{ fontFamily: "'Inter', sans-serif", background: "#0D0D0D", minHeight: "100vh" }}>
+    <div style={{ fontFamily: "'Inter', sans-serif", background: "#FAF8F5", minHeight: "100vh" }}>
 
       {/* NAVBAR */}
-      <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, transition: "background 0.4s", background: isScrolled ? "rgba(13,13,13,0.98)" : "rgba(13,13,13,0.85)", backdropFilter: "blur(12px)", borderBottom: isScrolled ? "1px solid rgba(255,255,255,0.06)" : "1px solid transparent" }}>
+      <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, transition: "background 0.4s", background: isScrolled ? "rgba(250,248,245,0.98)" : "rgba(250,248,245,0.85)", backdropFilter: "blur(12px)", borderBottom: isScrolled ? "1px solid rgba(13,13,13,0.07)" : "1px solid transparent" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto", padding: "1rem 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer" }}>
             <div style={{ background: "white", borderRadius: "4px", padding: "6px 10px" }}>
               <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", display: "block", objectFit: "contain" }} />
             </div>
           </button>
-          <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(255,255,255,0.45)", fontSize: "13px", display: "flex", alignItems: "center", gap: "8px" }}>
+          <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(13,13,13,0.45)", fontSize: "13px", display: "flex", alignItems: "center", gap: "8px" }}>
             <span>←</span> Retour
           </button>
         </div>
@@ -167,10 +167,10 @@ export default function Soumission() {
           <motion.p variants={fadeUp} style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.4em", textTransform: "uppercase", marginBottom: "1rem" }}>
             Pour les entreprises
           </motion.p>
-          <motion.h1 variants={fadeUp} style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 0.97, color: "#ffffff", marginBottom: "1.5rem" }}>
+          <motion.h1 variants={fadeUp} style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 0.97, color: "#0D0D0D", marginBottom: "1.5rem" }}>
             Demande de<br /><em>soumission</em>
           </motion.h1>
-          <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.52)", fontSize: "15px", fontWeight: 300, lineHeight: 1.75, maxWidth: "480px" }}>
+          <motion.p variants={fadeUp} style={{ color: "rgba(13,13,13,0.58)", fontSize: "15px", fontWeight: 300, lineHeight: 1.75, maxWidth: "480px" }}>
             Remplissez ce formulaire et nous vous recontacterons dans les 24 heures ouvrables avec une proposition adaptée à votre volume et vos besoins.
           </motion.p>
         </motion.div>
@@ -178,7 +178,7 @@ export default function Soumission() {
 
       {/* FORM / CONFIRMATION */}
       <div style={{ maxWidth: "900px", margin: "0 auto", padding: "0 1.5rem 8rem" }}>
-        <div style={{ width: "100%", height: "1px", background: "rgba(255,255,255,0.07)", marginBottom: "3.5rem" }} />
+        <div style={{ width: "100%", height: "1px", background: "rgba(13,13,13,0.08)", marginBottom: "3.5rem" }} />
 
         <AnimatePresence mode="wait">
           {submitted ? (
@@ -190,13 +190,13 @@ export default function Soumission() {
               style={{ textAlign: "center", padding: "5rem 0" }}
             >
               <div style={{ width: "48px", height: "48px", borderRadius: "50%", border: "1px solid #B8924A", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 2rem", fontSize: "20px", color: "#B8924A" }}>✓</div>
-              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 4vw, 3rem)", color: "#ffffff", marginBottom: "1rem" }}>
+              <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 4vw, 3rem)", color: "#0D0D0D", marginBottom: "1rem" }}>
                 Demande envoyée.
               </h2>
-              <p style={{ color: "rgba(255,255,255,0.5)", fontSize: "15px", fontWeight: 300, lineHeight: 1.75, maxWidth: "380px", margin: "0 auto 3rem" }}>
+              <p style={{ color: "rgba(13,13,13,0.55)", fontSize: "15px", fontWeight: 300, lineHeight: 1.75, maxWidth: "380px", margin: "0 auto 3rem" }}>
                 Merci pour votre intérêt. Notre équipe analysera votre demande et vous contactera dans les 24 heures ouvrables.
               </p>
-              <button onClick={() => setLocation("/")} style={{ background: "none", border: "1px solid rgba(255,255,255,0.2)", color: "rgba(255,255,255,0.7)", padding: "12px 32px", fontSize: "12px", letterSpacing: "0.25em", textTransform: "uppercase", cursor: "pointer" }}>
+              <button onClick={() => setLocation("/")} style={{ background: "none", border: "1px solid rgba(13,13,13,0.2)", color: "rgba(13,13,13,0.65)", padding: "12px 32px", fontSize: "12px", letterSpacing: "0.25em", textTransform: "uppercase", cursor: "pointer" }}>
                 Retour à l'accueil
               </button>
             </motion.div>
@@ -215,10 +215,10 @@ export default function Soumission() {
               </div>
 
               {/* Separateur */}
-              <div style={{ width: "100%", height: "1px", background: "rgba(255,255,255,0.07)", margin: "3.5rem 0" }} />
+              <div style={{ width: "100%", height: "1px", background: "rgba(13,13,13,0.08)", margin: "3.5rem 0" }} />
 
               <motion.div variants={fadeUp} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1.5rem" }}>
-                <p style={{ color: "rgba(255,255,255,0.3)", fontSize: "12px", letterSpacing: "0.05em" }}>
+                <p style={{ color: "rgba(13,13,13,0.38)", fontSize: "12px", letterSpacing: "0.05em" }}>
                   * Champs obligatoires
                 </p>
                 <button
@@ -226,7 +226,7 @@ export default function Soumission() {
                   disabled={!isValid || sending}
                   style={{
                     background: isValid ? "#B8924A" : "rgba(184,146,74,0.25)",
-                    color: isValid ? "#ffffff" : "rgba(255,255,255,0.3)",
+                    color: isValid ? "#ffffff" : "rgba(13,13,13,0.35)",
                     border: "none",
                     padding: "16px 40px",
                     fontSize: "12px",

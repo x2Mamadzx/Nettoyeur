@@ -205,7 +205,7 @@ export default function Deposer() {
       </section>
 
       {/* ══ LOCALISATION ══ */}
-      <section className="bg-[#0D0D0D] py-20 px-6">
+      <section className="bg-[#F0EBE2] py-20 px-6">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <motion.div
@@ -217,12 +217,12 @@ export default function Deposer() {
               <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-8" />
               <motion.h2
                 variants={fadeUp}
-                className="text-white mb-6"
+                className="text-[#0D0D0D] mb-6"
                 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 4vw, 3rem)" }}
               >
                 Où nous trouver
               </motion.h2>
-              <motion.address variants={fadeUp} className="not-italic text-white/60 font-light text-base leading-relaxed mb-3">
+              <motion.address variants={fadeUp} className="not-italic text-[#0D0D0D]/60 font-light text-base leading-relaxed mb-3">
                 Carrefour Saint-Georges<br />
                 Saint-Georges-de-Beauce, Québec
               </motion.address>
@@ -230,7 +230,7 @@ export default function Deposer() {
                 variants={fadeUp}
                 href="tel:4182277443"
                 data-testid="deposer-phone"
-                className="block text-white/80 hover:text-[#B8924A] transition-colors duration-300 mb-8"
+                className="block text-[#0D0D0D]/80 hover:text-[#B8924A] transition-colors duration-300 mb-8"
                 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.6rem", fontWeight: 300 }}
               >
                 (418) 227-7443
@@ -257,7 +257,7 @@ export default function Deposer() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="bg-white/5 border border-white/10 p-8 md:p-10"
+              className="bg-white/70 border border-[#0D0D0D]/08 p-8 md:p-10"
             >
               <p className="text-[#B8924A] text-[10px] tracking-[0.35em] uppercase mb-6">À votre arrivée</p>
               <ul className="space-y-5">
@@ -267,7 +267,7 @@ export default function Deposer() {
                   "Couturiers disponibles sur place pour vos retouches immédiates",
                   "Reçu détaillé remis à chaque dépôt",
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-4 text-white/65 text-sm font-light leading-relaxed">
+                  <li key={i} className="flex items-start gap-4 text-[#0D0D0D]/65 text-sm font-light leading-relaxed">
                     <span className="text-[#B8924A] mt-0.5 shrink-0">→</span>
                     {item}
                   </li>
@@ -279,15 +279,15 @@ export default function Deposer() {
       </section>
 
       {/* ══ FOOTER ══ */}
-      <footer className="bg-[#0D0D0D] border-t border-white/5 py-10 px-6">
+      <footer className="bg-[#EDE8DF] border-t border-[#0D0D0D]/06 py-10 px-6">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="bg-white rounded px-3 py-2">
             <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-7 w-auto object-contain" />
           </div>
-          <p className="text-white/25 text-xs tracking-widest text-center font-light uppercase">
+          <p className="text-[#0D0D0D]/35 text-xs tracking-widest text-center font-light uppercase">
             &copy; {new Date().getFullYear()} Nettoyeur du Carrefour
           </p>
-          <p className="text-[#B8924A]/50 text-xs italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+          <p className="text-[#B8924A]/70 text-xs italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             La propreté, notre signature.
           </p>
         </div>

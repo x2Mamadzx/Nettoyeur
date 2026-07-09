@@ -102,7 +102,7 @@ export default function Home() {
   };
 
   return (
-    <div style={{ fontFamily: "'Inter', sans-serif", background: "#F8F4EE", color: "#0D0D0D" }}>
+    <div style={{ fontFamily: "'Inter', sans-serif", background: "#FAF8F5", color: "#0D0D0D" }}>
       {/* ── Scroll progress bar ── */}
       <div style={{ position: "fixed", top: 0, left: 0, right: 0, height: "2px", zIndex: 200, background: "rgba(0,0,0,0.06)" }}>
         <motion.div
@@ -412,7 +412,7 @@ export default function Home() {
       </section>
 
       {/* ══ ENTREPRISES ══ */}
-      <section className="bg-[#0D0D0D] py-24 px-6 overflow-hidden">
+      <section className="bg-[#F0EBE2] py-24 px-6 overflow-hidden">
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
             {/* Left — copy */}
@@ -428,11 +428,11 @@ export default function Home() {
               </motion.p>
               <motion.h2
                 variants={fadeUp}
-                style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 3.8vw, 3.4rem)", lineHeight: 1.05, color: "#ffffff", marginBottom: "1.25rem" }}
+                style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 3.8vw, 3.4rem)", lineHeight: 1.05, color: "#0D0D0D", marginBottom: "1.25rem" }}
               >
                 Votre image<br /><em>commence par l'uniforme.</em>
               </motion.h2>
-              <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.55)", fontSize: "15px", fontWeight: 300, lineHeight: 1.8, maxWidth: "420px", marginBottom: "2.5rem" }}>
+              <motion.p variants={fadeUp} style={{ color: "rgba(13,13,13,0.62)", fontSize: "15px", fontWeight: 300, lineHeight: 1.8, maxWidth: "420px", marginBottom: "2.5rem" }}>
                 Nous prenons en charge l'entretien complet de vos tenues d'entreprise — restauration, hôtellerie, santé, vente au détail — avec des ententes sur mesure adaptées à votre volume et votre fréquence.
               </motion.p>
               <motion.button
@@ -464,16 +464,16 @@ export default function Home() {
                 <motion.div
                   key={item.n}
                   variants={fadeUp}
-                  style={{ padding: "1.75rem 0", borderTop: "1px solid rgba(255,255,255,0.07)", display: "flex", gap: "1.5rem", alignItems: "flex-start" }}
+                  style={{ padding: "1.75rem 0", borderTop: "1px solid rgba(13,13,13,0.08)", display: "flex", gap: "1.5rem", alignItems: "flex-start" }}
                 >
                   <span style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.2em", paddingTop: "4px", minWidth: "28px" }}>0{idx + 1}</span>
                   <div>
-                    <p style={{ color: "#ffffff", fontSize: "15px", fontWeight: 400, marginBottom: "4px", fontFamily: "'Inter', sans-serif" }}>{item.n}</p>
-                    <p style={{ color: "rgba(255,255,255,0.42)", fontSize: "13px", fontWeight: 300, lineHeight: 1.6 }}>{item.d}</p>
+                    <p style={{ color: "#0D0D0D", fontSize: "15px", fontWeight: 400, marginBottom: "4px", fontFamily: "'Inter', sans-serif" }}>{item.n}</p>
+                    <p style={{ color: "rgba(13,13,13,0.55)", fontSize: "13px", fontWeight: 300, lineHeight: 1.6 }}>{item.d}</p>
                   </div>
                 </motion.div>
               ))}
-              <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }} />
+              <div style={{ borderTop: "1px solid rgba(13,13,13,0.08)" }} />
             </motion.div>
           </div>
         </div>
@@ -546,7 +546,7 @@ export default function Home() {
 
       {/* ══ SAC — Split propre ══ */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
-        <div className="bg-[#0D0D0D] flex items-center px-10 lg:px-16 py-20">
+        <div className="bg-[#FAF8F5] flex items-center px-10 lg:px-16 py-20" style={{ borderRight: "1px solid rgba(13,13,13,0.06)" }}>
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -557,7 +557,7 @@ export default function Home() {
             <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-8" />
             <motion.h2
               variants={fadeUp}
-              className="text-white mb-6"
+              className="text-[#0D0D0D] mb-6"
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
                 fontWeight: 300,
@@ -567,7 +567,7 @@ export default function Home() {
             >
               Prêt à porter,<br />à la sortie.
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-white/55 text-base font-light leading-relaxed">
+            <motion.p variants={fadeUp} className="text-[#0D0D0D]/55 text-base font-light leading-relaxed">
               Chaque commande vous est remise soigneusement emballée dans nos housses distinctives. Vos vêtements arrivent chez vous dans un état impeccable, prêts à être portés ou rangés.
             </motion.p>
           </motion.div>
@@ -677,15 +677,15 @@ export default function Home() {
       </section>
 
       {/* ══ FOOTER ══ */}
-      <footer className="bg-[#0D0D0D] py-12 px-6">
+      <footer className="bg-[#EDE8DF] py-12 px-6" style={{ borderTop: "1px solid rgba(13,13,13,0.06)" }}>
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="bg-white rounded px-3 py-2">
             <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-8 w-auto object-contain" />
           </div>
-          <p className="text-white/30 text-xs tracking-widest text-center font-light uppercase">
+          <p className="text-[#0D0D0D]/35 text-xs tracking-widest text-center font-light uppercase">
             &copy; {new Date().getFullYear()} Nettoyeur du Carrefour — Saint-Georges-de-Beauce
           </p>
-          <p className="text-[#B8924A]/60 text-xs tracking-wide italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+          <p className="text-[#B8924A]/70 text-xs tracking-wide italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             La propreté, notre signature.
           </p>
         </div>

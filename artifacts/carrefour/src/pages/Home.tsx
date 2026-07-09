@@ -103,8 +103,6 @@ export default function Home() {
 
   return (
     <div style={{ fontFamily: "'Inter', sans-serif", background: "#F8F4EE", color: "#0D0D0D" }}>
-      <CursorFollower />
-
       {/* ── Scroll progress bar ── */}
       <div style={{ position: "fixed", top: 0, left: 0, right: 0, height: "2px", zIndex: 200, background: "rgba(0,0,0,0.06)" }}>
         <motion.div

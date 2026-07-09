@@ -76,6 +76,15 @@ export default function Home() {
                 {label}
               </button>
             ))}
+            <button
+              data-testid="nav-entreprises"
+              onClick={() => setLocation("/soumission")}
+              className={`text-sm font-medium transition-colors duration-300 ${
+                isScrolled ? "text-[#B8924A] hover:text-[#A07A38]" : "text-[#B8924A] hover:text-[#D4A85C]"
+              }`}
+            >
+              Entreprises
+            </button>
           </nav>
 
           {/* CTA */}
@@ -97,7 +106,7 @@ export default function Home() {
         >
           <img src={storefrontImg} alt="Boutique Nettoyeur du Carrefour" className="w-full h-full object-cover" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/45 to-black/82" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/78 via-black/58 to-black/90" />
 
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
           <motion.div

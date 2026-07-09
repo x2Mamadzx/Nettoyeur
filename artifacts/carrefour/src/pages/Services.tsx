@@ -409,6 +409,24 @@ export default function Services() {
                     Déposer cet article
                     <span style={{ transition: "transform 0.3s" }} className="group-hover:translate-x-1.5">→</span>
                   </motion.button>
+
+                  {s.slug === "uniformes" && (
+                    <motion.div variants={fadeUp} style={{ marginTop: "1rem", paddingTop: "1.5rem", borderTop: `1px solid ${s.dark ? "rgba(255,255,255,0.08)" : "rgba(13,13,13,0.08)"}` }}>
+                      <p style={{ fontSize: "11px", letterSpacing: "0.05em", color: s.dark ? "rgba(255,255,255,0.35)" : "rgba(13,13,13,0.4)", marginBottom: "1rem", fontStyle: "italic" }}>
+                        Vous gérez plusieurs employés ?
+                      </p>
+                      <button
+                        data-testid="services-soumission-entreprise"
+                        onClick={() => setLocation("/soumission")}
+                        style={{ background: "#B8924A", color: "#ffffff", border: "none", padding: "14px 28px", fontSize: "11px", letterSpacing: "0.28em", textTransform: "uppercase", fontWeight: 500, cursor: "pointer", transition: "background 0.3s", fontFamily: "'Inter', sans-serif", display: "inline-flex", alignItems: "center", gap: "10px" }}
+                        onMouseEnter={e => (e.currentTarget.style.background = "#A07A38")}
+                        onMouseLeave={e => (e.currentTarget.style.background = "#B8924A")}
+                      >
+                        Demander une soumission
+                        <span style={{ fontSize: "14px", lineHeight: 1 }}>→</span>
+                      </button>
+                    </motion.div>
+                  )}
                 </motion.div>
 
                 {/* Visual column */}

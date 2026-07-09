@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Deposer from "@/pages/Deposer";
 import Services from "@/pages/Services";
+import Soumission from "@/pages/Soumission";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ function AnimatedRoutes() {
           <Route path="/" component={Home} />
           <Route path="/deposer" component={Deposer} />
           <Route path="/services" component={Services} />
+          <Route path="/soumission" component={Soumission} />
           <Route component={NotFound} />
         </Switch>
       </motion.div>

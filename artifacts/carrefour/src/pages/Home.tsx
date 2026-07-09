@@ -316,6 +316,74 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ══ ENTREPRISES ══ */}
+      <section className="bg-[#0D0D0D] py-24 px-6 overflow-hidden">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-16">
+            {/* Left — copy */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={stagger}
+            >
+              <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-8" />
+              <motion.p variants={fadeUp} style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.4em", textTransform: "uppercase", marginBottom: "1.25rem" }}>
+                Pour les entreprises
+              </motion.p>
+              <motion.h2
+                variants={fadeUp}
+                style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 3.8vw, 3.4rem)", lineHeight: 1.05, color: "#ffffff", marginBottom: "1.25rem" }}
+              >
+                Votre image<br /><em>commence par l'uniforme.</em>
+              </motion.h2>
+              <motion.p variants={fadeUp} style={{ color: "rgba(255,255,255,0.55)", fontSize: "15px", fontWeight: 300, lineHeight: 1.8, maxWidth: "420px", marginBottom: "2.5rem" }}>
+                Nous prenons en charge l'entretien complet de vos tenues d'entreprise — restauration, hôtellerie, santé, vente au détail — avec des ententes sur mesure adaptées à votre volume et votre fréquence.
+              </motion.p>
+              <motion.button
+                variants={fadeUp}
+                data-testid="home-soumission-cta"
+                onClick={() => setLocation("/soumission")}
+                style={{ background: "#B8924A", color: "#ffffff", border: "none", padding: "16px 36px", fontSize: "12px", letterSpacing: "0.28em", textTransform: "uppercase", fontWeight: 500, cursor: "pointer", transition: "background 0.3s", fontFamily: "'Inter', sans-serif", display: "inline-flex", alignItems: "center", gap: "12px" }}
+                onMouseEnter={e => (e.currentTarget.style.background = "#A07A38")}
+                onMouseLeave={e => (e.currentTarget.style.background = "#B8924A")}
+              >
+                Demander une soumission
+                <span style={{ fontSize: "16px", lineHeight: 1 }}>→</span>
+              </motion.button>
+            </motion.div>
+
+            {/* Right — stats / avantages */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-60px" }}
+              variants={stagger}
+              style={{ display: "flex", flexDirection: "column", gap: "0" }}
+            >
+              {[
+                { n: "Ententes sur mesure", d: "Fréquence, volume, collecte — tout s'adapte à votre réalité." },
+                { n: "Qualité constante", d: "Chaque tenue rendue impeccable, à chaque passage." },
+                { n: "Image professionnelle", d: "Votre équipe représente votre entreprise. Nous la soignons." },
+              ].map((item, idx) => (
+                <motion.div
+                  key={item.n}
+                  variants={fadeUp}
+                  style={{ padding: "1.75rem 0", borderTop: "1px solid rgba(255,255,255,0.07)", display: "flex", gap: "1.5rem", alignItems: "flex-start" }}
+                >
+                  <span style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.2em", paddingTop: "4px", minWidth: "28px" }}>0{idx + 1}</span>
+                  <div>
+                    <p style={{ color: "#ffffff", fontSize: "15px", fontWeight: 400, marginBottom: "4px", fontFamily: "'Inter', sans-serif" }}>{item.n}</p>
+                    <p style={{ color: "rgba(255,255,255,0.42)", fontSize: "13px", fontWeight: 300, lineHeight: 1.6 }}>{item.d}</p>
+                  </div>
+                </motion.div>
+              ))}
+              <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }} />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* ══ BOUTIQUE — Photo plein-écran, texte en surimpression ══ */}
       <section id="boutique" className="relative overflow-hidden" style={{ height: "85vh", minHeight: "520px" }}>
         <div

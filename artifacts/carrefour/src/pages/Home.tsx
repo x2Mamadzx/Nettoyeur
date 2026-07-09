@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { useLocation } from "wouter";
 
 import logoImg from "@assets/IMG_DB5E1E6938D7-1_1783551053605.jpeg";
@@ -18,6 +18,63 @@ function useScrollY() {
   return y;
 }
 
+function CountUp({ end, suffix = "" }: { end: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    let raf: number;
+    const duration = 1400;
+    const startTime = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min((now - startTime) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      setVal(Math.round(ease * end));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, end]);
+  return <span ref={ref}>{val}{suffix}</span>;
+}
+
+function CursorFollower() {
+  const [pos, setPos] = useState({ x: -100, y: -100 });
+  const [hovered, setHovered] = useState(false);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onMove = (e: MouseEvent) => { setPos({ x: e.clientX, y: e.clientY }); setVisible(true); };
+    const onLeave = () => setVisible(false);
+    const onEnterEl = () => setHovered(true);
+    const onLeaveEl = () => setHovered(false);
+    window.addEventListener("mousemove", onMove);
+    document.addEventListener("mouseleave", onLeave);
+    document.querySelectorAll("button, a").forEach(el => {
+      el.addEventListener("mouseenter", onEnterEl);
+      el.addEventListener("mouseleave", onLeaveEl);
+    });
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+    };
+  }, []);
+  return (
+    <>
+      <motion.div
+        animate={{ x: pos.x - 4, y: pos.y - 4, opacity: visible ? 1 : 0, scale: hovered ? 0 : 1 }}
+        transition={{ type: "spring", damping: 40, stiffness: 400, mass: 0.3 }}
+        style={{ position: "fixed", top: 0, left: 0, width: 8, height: 8, borderRadius: "50%", background: "#B8924A", pointerEvents: "none", zIndex: 9999 }}
+      />
+      <motion.div
+        animate={{ x: pos.x - 18, y: pos.y - 18, opacity: visible ? 1 : 0, scale: hovered ? 1.6 : 1 }}
+        transition={{ type: "spring", damping: 28, stiffness: 160, mass: 0.6 }}
+        style={{ position: "fixed", top: 0, left: 0, width: 36, height: 36, borderRadius: "50%", border: "1px solid rgba(184,146,74,0.45)", pointerEvents: "none", zIndex: 9998 }}
+      />
+    </>
+  );
+}
+
 const fadeUp = {
   hidden: { opacity: 0, y: 36 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
@@ -31,6 +88,14 @@ export default function Home() {
   const scrollY = useScrollY();
   const isScrolled = scrollY > 60;
   const [, setLocation] = useLocation();
+  const [maxScroll, setMaxScroll] = useState(1);
+  useEffect(() => {
+    const update = () => setMaxScroll(document.body.scrollHeight - window.innerHeight);
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  const scrollProgress = scrollY / Math.max(maxScroll, 1);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -38,6 +103,14 @@ export default function Home() {
 
   return (
     <div style={{ fontFamily: "'Inter', sans-serif", background: "#F8F4EE", color: "#0D0D0D" }}>
+      <CursorFollower />
+
+      {/* ── Scroll progress bar ── */}
+      <div style={{ position: "fixed", top: 0, left: 0, right: 0, height: "2px", zIndex: 200, background: "rgba(0,0,0,0.06)" }}>
+        <motion.div
+          style={{ height: "100%", background: "#B8924A", transformOrigin: "left", scaleX: scrollProgress }}
+        />
+      </div>
 
       {/* ══ NAVBAR ══ */}
       <header
@@ -69,7 +142,7 @@ export default function Home() {
                 key={id}
                 data-testid={`nav-${id}`}
                 onClick={() => scrollTo(id)}
-                className={`text-sm font-medium transition-colors duration-300 ${
+                className={`nav-link-underline text-sm font-medium transition-colors duration-300 ${
                   isScrolled ? "text-[#0D0D0D]/70 hover:text-[#0D0D0D]" : "text-white/80 hover:text-white"
                 }`}
               >
@@ -79,7 +152,7 @@ export default function Home() {
             <button
               data-testid="nav-entreprises"
               onClick={() => setLocation("/soumission")}
-              className={`text-sm font-medium transition-colors duration-300 ${
+              className={`nav-link-underline text-sm font-medium transition-colors duration-300 ${
                 isScrolled ? "text-[#B8924A] hover:text-[#A07A38]" : "text-[#B8924A] hover:text-[#D4A85C]"
               }`}
             >
@@ -180,11 +253,11 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 1.3 }}
             className="absolute bottom-12 flex gap-8 md:gap-16 text-white/60"
           >
-            {[
-              ["30+", "Années d'expérience"],
+            {([
+              [<CountUp end={30} suffix="+" />, "Années d'expérience"],
               ["★★★★★", "Service 5 étoiles"],
-              ["100%", "Satisfaction garantie"],
-            ].map(([val, label]) => (
+              [<CountUp end={100} suffix="%" />, "Satisfaction garantie"],
+            ] as [React.ReactNode, string][]).map(([val, label]) => (
               <div key={label} className="text-center">
                 <div className="text-white text-lg font-medium">{val}</div>
                 <div className="text-[11px] tracking-wide mt-0.5">{label}</div>
@@ -232,7 +305,9 @@ export default function Home() {
                 key={s.title}
                 data-testid={`service-card-${s.slug}`}
                 variants={fadeUp}
+                whileHover={{ y: -6, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
                 className="bg-white p-8 md:p-10 group hover:bg-[#0D0D0D] transition-colors duration-500 flex flex-col"
+                style={{ boxShadow: "0 0 0 rgba(0,0,0,0)" }}
               >
                 <span className="text-[#B8924A] text-xs mb-5 block">✦</span>
                 <h3
@@ -318,8 +393,11 @@ export default function Home() {
                 Laine, soie, cachemire, cuir ou polyester — chaque matière a son traitement. Rien n'est laissé au hasard.
               </motion.p>
               <motion.div variants={fadeUp} className="mt-10 grid grid-cols-2 gap-6">
-                {[["30+", "Années d'expérience"], ["1000+", "Clients satisfaits"]].map(([n, l]) => (
-                  <div key={l}>
+                {([
+                  [<CountUp end={30} suffix="+" />, "Années d'expérience"],
+                  [<CountUp end={1000} suffix="+" />, "Clients satisfaits"],
+                ] as [React.ReactNode, string][]).map(([n, l]) => (
+                  <div key={l as string}>
                     <div
                       className="text-[#0D0D0D] mb-1"
                       style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2.5rem", fontWeight: 300 }}

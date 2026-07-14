@@ -660,6 +660,18 @@ export default function Home() {
                 </svg>
                 Voir sur Google Maps
               </motion.a>
+              <motion.a
+                variants={fadeUp}
+                href="https://www.facebook.com/profile.php?id=61591727973718"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-3 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                </svg>
+                Suivez-nous sur Facebook
+              </motion.a>
             </motion.div>
 
             {/* Heures */}
@@ -707,9 +719,22 @@ export default function Home() {
           <p className="text-[#0D0D0D]/35 text-xs tracking-widest text-center font-light uppercase">
             &copy; {new Date().getFullYear()} Nettoyeur du Carrefour · Saint-Georges-de-Beauce
           </p>
-          <p className="text-[#B8924A]/70 text-xs tracking-wide italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-            La propreté, notre signature.
-          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://www.facebook.com/profile.php?id=61591727973718"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#0D0D0D]/30 hover:text-[#B8924A] transition-colors duration-300"
+              aria-label="Facebook"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+              </svg>
+            </a>
+            <p className="text-[#B8924A]/70 text-xs tracking-wide italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+              La propreté, notre signature.
+            </p>
+          </div>
         </div>
       </footer>
 

@@ -9,6 +9,7 @@ import Home from "@/pages/Home";
 import Deposer from "@/pages/Deposer";
 import Services from "@/pages/Services";
 import Soumission from "@/pages/Soumission";
+import Formulaire from "@/pages/Formulaire";
 
 const queryClient = new QueryClient();
 
@@ -37,6 +38,7 @@ function AnimatedRoutes() {
           <Route path="/deposer" component={Deposer} />
           <Route path="/services" component={Services} />
           <Route path="/soumission" component={Soumission} />
+          <Route path="/formulaire" component={Formulaire} />
           <Route component={NotFound} />
         </Switch>
       </motion.div>

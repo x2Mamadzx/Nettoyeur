@@ -393,7 +393,7 @@ export default function Home() {
               <motion.div variants={fadeUp} className="mt-10 grid grid-cols-2 gap-6">
                 {([
                   [<CountUp end={30} suffix="+" />, "Années d'expérience"],
-                  [<CountUp end={1000} suffix="+" />, "Clients satisfaits"],
+                  [<CountUp end={10000} suffix="+" />, "Clients satisfaits"],
                 ] as [React.ReactNode, string][]).map(([n, l]) => (
                   <div key={l as string}>
                     <div

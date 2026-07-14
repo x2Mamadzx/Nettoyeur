@@ -4,38 +4,103 @@ import { useLocation } from "wouter";
 import logoImg from "@assets/IMG_DB5E1E6938D7-1_1783551053605.jpeg";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } },
 };
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } };
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.1 } } };
 
-const BENEFITS = [
+/* ── SVG icons ── */
+const IconShirt = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20.38 3.46L16 2a4 4 0 01-8 0L3.62 3.46a2 2 0 00-1.34 2.23l.58 3.57a1 1 0 00.99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 002-2V10h2.15a1 1 0 00.99-.84l.58-3.57a2 2 0 00-1.34-2.23z"/>
+  </svg>
+);
+const IconBriefcase = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="7" width="20" height="14" rx="2"/>
+    <path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/>
+    <line x1="12" y1="12" x2="12" y2="12"/>
+    <path d="M8 12h8"/>
+  </svg>
+);
+const IconDroplet = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+  </svg>
+);
+const IconWash = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="3" width="20" height="18" rx="2"/>
+    <circle cx="12" cy="13" r="4"/>
+    <path d="M6 7h.01M9 7h.01"/>
+  </svg>
+);
+const IconFactory = () => (
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 20V8l6-4v4l6-4v4l6-4v16H2z"/>
+    <rect x="6" y="14" width="3" height="6"/>
+    <rect x="11" y="14" width="3" height="6"/>
+  </svg>
+);
+const IconBuilding = () => (
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="3" width="18" height="18" rx="1"/>
+    <path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>
+  </svg>
+);
+const IconShield = () => (
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+  </svg>
+);
+const IconGrad = () => (
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="12 2 22 8.5 12 15 2 8.5 12 2"/>
+    <path d="M6 12v5c0 2.21 2.69 4 6 4s6-1.79 6-4v-5"/>
+  </svg>
+);
+const IconPeople = () => (
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+    <circle cx="9" cy="7" r="4"/>
+    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+  </svg>
+);
+
+const SERVICES_ENTERPRISE = [
   {
-    num: "01",
-    title: "Ententes entièrement sur mesure",
-    body: "Volume, fréquence de collecte, délais de retour, modalités de livraison — chaque aspect du service est négocié selon votre réalité opérationnelle. Aucun forfait générique.",
+    Icon: IconShirt,
+    title: "Location d'uniformes",
+    desc: "Nous fournissons et gérons l'inventaire complet — rotation, nettoyage et livraison, sans que votre équipe ait à s'en occuper.",
   },
   {
-    num: "02",
-    title: "Qualité constante, passage après passage",
-    body: "Chaque tenue est traitée avec la même rigueur, qu'il s'agisse du premier nettoyage ou du centième. Vos employés se présentent toujours impeccablement, sans variance.",
+    Icon: IconBriefcase,
+    title: "Vêtements de travail",
+    desc: "Entretien régulier des uniformes que possède déjà votre entreprise. Propreté constante, image professionnelle.",
   },
   {
-    num: "03",
-    title: "Votre image est notre responsabilité",
-    body: "Un uniforme froissé ou taché nuit à votre marque. Nous prenons en charge l'apparence de votre équipe afin que chaque interaction client reflète votre standard.",
+    Icon: IconDroplet,
+    title: "Nettoyage après sinistre",
+    desc: "Service spécialisé (GUS) pour les compagnies d'assurance, afin de redonner vie aux textiles touchés par le feu, l'eau ou la fumée.",
   },
   {
-    num: "04",
-    title: "Trente ans d'expertise en Beauce",
-    body: "Depuis 1994, nous servons les entreprises de la région. Restauration, hôtellerie, santé, vente au détail — nous connaissons les exigences de chaque secteur.",
+    Icon: IconWash,
+    title: "Buanderie en volume",
+    desc: "Linge, draps et serviettes traités en grande quantité pour hôtels, spas et cliniques, selon un horaire régulier.",
   },
 ];
 
-const STEPS = [
-  { n: "1", title: "Vous nous contactez", desc: "Remplissez notre formulaire guidé en moins de 2 minutes. Une question à la fois." },
-  { n: "2", title: "Soumission personnalisée", desc: "Sous 24 heures ouvrables, vous recevez une proposition claire adaptée à votre volume." },
-  { n: "3", title: "Service régulier sans friction", desc: "Collecte, nettoyage, retour — tout roule selon l'entente, sans que vous ayez à gérer quoi que ce soit." },
+const SECTORS = [
+  { Icon: IconFactory, label: "Industries et\nentreprises locales" },
+  { Icon: IconBuilding, label: "Bureaux et\ncommerces" },
+  { Icon: IconShield, label: "Services publics\net sécurité" },
+  { Icon: IconGrad, label: "Milieu scolaire" },
+];
+
+const WHY = [
+  { stat: "30+", label: "Années d'expérience", Icon: null },
+  { stat: "24h", label: "Délai de réponse", Icon: null },
+  { stat: null, label: "Un seul interlocuteur,\ndu début à la fin", Icon: IconPeople },
 ];
 
 export default function Soumission() {
@@ -50,151 +115,220 @@ export default function Soumission() {
 
   const isScrolled = scrollY > 40;
 
+  const CtaBtn = ({ children }: { children: React.ReactNode }) => (
+    <button
+      onClick={() => setLocation("/formulaire")}
+      style={{
+        background: "#0D0D0D",
+        color: "#fff",
+        border: "none",
+        padding: "16px 36px",
+        fontSize: "14px",
+        fontWeight: 500,
+        cursor: "pointer",
+        transition: "background 0.3s",
+        fontFamily: "'Inter', sans-serif",
+        letterSpacing: "0.02em",
+        borderRadius: "2px",
+      }}
+      onMouseEnter={e => (e.currentTarget.style.background = "#B8924A")}
+      onMouseLeave={e => (e.currentTarget.style.background = "#0D0D0D")}
+    >
+      {children}
+    </button>
+  );
+
   return (
     <div style={{ fontFamily: "'Inter', sans-serif", background: "#FAF8F5", color: "#0D0D0D" }}>
 
       {/* ── NAVBAR ── */}
-      <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, transition: "background 0.4s, border-color 0.4s", background: isScrolled ? "rgba(250,248,245,0.98)" : "rgba(250,248,245,0.82)", backdropFilter: "blur(14px)", borderBottom: isScrolled ? "1px solid rgba(13,13,13,0.07)" : "1px solid transparent" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "1rem 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, transition: "background 0.4s, border-color 0.4s", background: isScrolled ? "rgba(250,248,245,0.98)" : "rgba(250,248,245,0.85)", backdropFilter: "blur(14px)", borderBottom: isScrolled ? "1px solid rgba(13,13,13,0.07)" : "1px solid transparent" }}>
+        <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "1rem 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer" }}>
             <div style={{ background: "white", borderRadius: "4px", padding: "6px 10px" }}>
               <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", display: "block", objectFit: "contain" }} />
             </div>
           </button>
-          <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(13,13,13,0.45)", fontSize: "13px", display: "flex", alignItems: "center", gap: "8px", fontFamily: "'Inter', sans-serif" }}>
-            <span>←</span> Retour
-          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+            <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(13,13,13,0.45)", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>
+              ← Accueil
+            </button>
+            <button
+              onClick={() => setLocation("/formulaire")}
+              style={{ background: "#B8924A", color: "#fff", border: "none", padding: "10px 22px", fontSize: "12px", letterSpacing: "0.15em", textTransform: "uppercase", fontWeight: 500, cursor: "pointer", fontFamily: "'Inter', sans-serif", transition: "background 0.3s" }}
+              onMouseEnter={e => (e.currentTarget.style.background = "#A07A38")}
+              onMouseLeave={e => (e.currentTarget.style.background = "#B8924A")}
+            >
+              Soumission
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* ══ HERO ══ */}
-      <section style={{ paddingTop: "9rem", paddingBottom: "6rem", maxWidth: "1200px", margin: "0 auto", padding: "9rem 1.5rem 6rem" }}>
-        <motion.div initial="hidden" animate="visible" variants={stagger} style={{ maxWidth: "720px" }}>
-          <motion.div variants={fadeUp} style={{ width: "32px", height: "1px", background: "#B8924A", marginBottom: "2.5rem" }} />
+      {/* ══ HERO — centré ══ */}
+      <section style={{ paddingTop: "9rem", paddingBottom: "6rem", textAlign: "center", maxWidth: "820px", margin: "0 auto", padding: "9rem 1.5rem 6rem" }}>
+        <motion.div initial="hidden" animate="visible" variants={stagger}>
+          <motion.div variants={fadeUp} style={{ width: "32px", height: "1px", background: "#B8924A", margin: "0 auto 2rem" }} />
           <motion.p variants={fadeUp} style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.45em", textTransform: "uppercase", marginBottom: "1.5rem" }}>
-            Solutions pour entreprises
+            Pour les entreprises
           </motion.p>
           <motion.h1
             variants={fadeUp}
-            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(3rem, 7vw, 5.5rem)", lineHeight: 0.95, color: "#0D0D0D", marginBottom: "2rem" }}
+            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(2.4rem, 6vw, 4.2rem)", lineHeight: 1.1, color: "#0D0D0D", marginBottom: "1.5rem" }}
           >
-            L'image de votre<br /><em>équipe, impeccable.</em>
+            Des solutions textiles<br />pensées pour votre entreprise.
           </motion.h1>
-          <motion.p variants={fadeUp} style={{ color: "rgba(13,13,13,0.60)", fontSize: "16px", fontWeight: 300, lineHeight: 1.8, maxWidth: "520px", marginBottom: "2.5rem" }}>
-            Depuis 1994, les entreprises de la Beauce nous confient l'entretien de leurs uniformes. Une entente sur mesure, un service sans friction, une équipe toujours présentable.
+          <motion.p variants={fadeUp} style={{ color: "rgba(13,13,13,0.58)", fontSize: "16px", fontWeight: 300, lineHeight: 1.7, maxWidth: "480px", margin: "0 auto 2.5rem" }}>
+            Fiabilité, régularité et image soignée — un service sur mesure, peu importe votre secteur.
           </motion.p>
-          <motion.button
-            variants={fadeUp}
-            onClick={() => setLocation("/formulaire")}
-            style={{ background: "#B8924A", color: "#fff", border: "none", padding: "16px 36px", fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", fontWeight: 500, cursor: "pointer", transition: "background 0.3s", fontFamily: "'Inter', sans-serif", display: "inline-flex", alignItems: "center", gap: "12px" }}
-            onMouseEnter={e => (e.currentTarget.style.background = "#A07A38")}
-            onMouseLeave={e => (e.currentTarget.style.background = "#B8924A")}
-          >
-            Demander une soumission <span style={{ fontSize: "16px" }}>→</span>
-          </motion.button>
+          <motion.div variants={fadeUp}>
+            <CtaBtn>Demander une soumission</CtaBtn>
+          </motion.div>
         </motion.div>
       </section>
 
-      {/* ══ POURQUOI NOUS ══ */}
-      <section style={{ background: "#F0EBE2", padding: "6rem 1.5rem" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} variants={stagger} style={{ marginBottom: "5rem" }}>
-            <motion.div variants={fadeUp} style={{ width: "32px", height: "1px", background: "#B8924A", marginBottom: "2rem" }} />
-            <motion.p variants={fadeUp} style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.4em", textTransform: "uppercase", marginBottom: "1rem" }}>Pourquoi nous choisir</motion.p>
-            <motion.h2
-              variants={fadeUp}
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2.2rem, 4vw, 3.8rem)", lineHeight: 1.05, color: "#0D0D0D", maxWidth: "600px" }}
-            >
-              Ce qui distingue une entente<br /><em>avec le Carrefour.</em>
-            </motion.h2>
-          </motion.div>
+      {/* ══ SERVICES ENTREPRISE — 2×2 grid ══ */}
+      <section style={{ background: "#F0EBE2", padding: "5rem 1.5rem" }}>
+        <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
+          <motion.h2
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.9rem, 3.5vw, 2.8rem)", color: "#0D0D0D", textAlign: "center", marginBottom: "3rem", lineHeight: 1.15 }}
+          >
+            Nos services aux entreprises
+          </motion.h2>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "0" }}>
-            {BENEFITS.map((b, i) => (
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+            variants={stagger}
+            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1px", background: "rgba(13,13,13,0.08)" }}
+          >
+            {SERVICES_ENTERPRISE.map((s) => (
               <motion.div
-                key={b.num}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-40px" }}
+                key={s.title}
                 variants={fadeUp}
-                style={{ padding: "2.5rem 2.5rem 2.5rem 0", borderTop: "1px solid rgba(13,13,13,0.10)", borderRight: i < BENEFITS.length - 1 ? "1px solid rgba(13,13,13,0.07)" : "none", position: "relative", overflow: "hidden" }}
+                style={{ background: "#FAF8F5", padding: "2.5rem 2rem", display: "flex", flexDirection: "column", gap: "1rem" }}
               >
-                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "5rem", fontWeight: 300, color: "rgba(184,146,74,0.10)", position: "absolute", top: "-0.5rem", right: "0.5rem", lineHeight: 1, letterSpacing: "-0.05em", userSelect: "none" }}>
-                  {b.num}
-                </span>
-                <div style={{ width: "20px", height: "1px", background: "#B8924A", marginBottom: "1.5rem" }} />
-                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.35rem", color: "#0D0D0D", marginBottom: "0.875rem", lineHeight: 1.2 }}>{b.title}</h3>
-                <p style={{ color: "rgba(13,13,13,0.58)", fontSize: "14px", fontWeight: 300, lineHeight: 1.75 }}>{b.body}</p>
+                <s.Icon />
+                <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.35rem", color: "#0D0D0D", lineHeight: 1.2 }}>
+                  {s.title}
+                </h3>
+                <p style={{ color: "rgba(13,13,13,0.60)", fontSize: "14px", fontWeight: 300, lineHeight: 1.75, flex: 1 }}>
+                  {s.desc}
+                </p>
+                <button
+                  onClick={() => setLocation("/formulaire")}
+                  style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", gap: "6px", color: "#B8924A", fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 500, fontFamily: "'Inter', sans-serif", width: "fit-content", marginTop: "0.25rem" }}
+                >
+                  En savoir plus <span style={{ fontSize: "14px" }}>→</span>
+                </button>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* ══ PROCESSUS ══ */}
-      <section style={{ background: "#FAF8F5", padding: "6rem 1.5rem" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto" }}>
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} style={{ marginBottom: "4rem" }}>
-            <motion.div variants={fadeUp} style={{ width: "32px", height: "1px", background: "#B8924A", marginBottom: "2rem" }} />
-            <motion.p variants={fadeUp} style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.4em", textTransform: "uppercase", marginBottom: "1rem" }}>Le processus</motion.p>
-            <motion.h2 variants={fadeUp} style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 3.5vw, 3rem)", lineHeight: 1.1, color: "#0D0D0D" }}>
-              Simple.<br /><em>Rapide. Efficace.</em>
-            </motion.h2>
-          </motion.div>
+      {/* ══ QUI DESSERVONS-NOUS ══ */}
+      <section style={{ background: "#FAF8F5", padding: "5rem 1.5rem" }}>
+        <div style={{ maxWidth: "900px", margin: "0 auto", textAlign: "center" }}>
+          <motion.h2
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUp}
+            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", color: "#0D0D0D", marginBottom: "3rem" }}
+          >
+            Qui desservons-nous
+          </motion.h2>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0", marginBottom: "4rem" }}>
-            {STEPS.map((s, i) => (
-              <motion.div
-                key={s.n}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeUp}
-                style={{ padding: "2rem 2.5rem 2.5rem 0", borderTop: "2px solid rgba(13,13,13,0.08)", position: "relative" }}
-              >
-                <div style={{ width: "40px", height: "2px", background: "#B8924A", position: "absolute", top: "-2px", left: "0" }} />
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "3.5rem", fontWeight: 300, color: "rgba(13,13,13,0.07)", lineHeight: 1, marginBottom: "1.25rem", letterSpacing: "-0.03em" }}>{s.n}</div>
-                <h3 style={{ fontSize: "15px", fontWeight: 500, color: "#0D0D0D", marginBottom: "0.75rem", letterSpacing: "0.01em" }}>{s.title}</h3>
-                <p style={{ color: "rgba(13,13,13,0.55)", fontSize: "14px", fontWeight: 300, lineHeight: 1.7 }}>{s.desc}</p>
-                {i < STEPS.length - 1 && (
-                  <div style={{ position: "absolute", top: "50%", right: "-1px", transform: "translateY(-50%)", color: "rgba(184,146,74,0.35)", fontSize: "20px" }}>→</div>
-                )}
-              </motion.div>
-            ))}
-          </div>
-
-          {/* 2e CTA — sous le processus */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            style={{ borderTop: "1px solid rgba(13,13,13,0.08)", paddingTop: "3rem", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "2rem" }}
+            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "2rem", marginBottom: "0" }}
           >
-            <motion.div variants={fadeUp}>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(1.5rem, 2.5vw, 2rem)", fontWeight: 300, color: "#0D0D0D", lineHeight: 1.2, marginBottom: "0.5rem" }}>
-                Prêt à commencer ?
-              </p>
-              <p style={{ color: "rgba(13,13,13,0.45)", fontSize: "13px", fontWeight: 300 }}>
-                Aucun engagement — réponse sous 24 heures ouvrables.
-              </p>
-            </motion.div>
-            <motion.button
-              variants={fadeUp}
-              onClick={() => setLocation("/formulaire")}
-              style={{ background: "none", border: "1px solid #B8924A", color: "#B8924A", padding: "15px 34px", fontSize: "11px", letterSpacing: "0.28em", textTransform: "uppercase", fontWeight: 500, cursor: "pointer", transition: "all 0.3s", fontFamily: "'Inter', sans-serif", display: "inline-flex", alignItems: "center", gap: "10px", flexShrink: 0 }}
-              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "#B8924A"; (e.currentTarget as HTMLButtonElement).style.color = "#fff"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "none"; (e.currentTarget as HTMLButtonElement).style.color = "#B8924A"; }}
-            >
-              Remplir le formulaire <span style={{ fontSize: "15px" }}>→</span>
-            </motion.button>
+            {SECTORS.map((s) => (
+              <motion.div key={s.label} variants={fadeUp} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "1rem" }}>
+                <s.Icon />
+                <p style={{ fontSize: "13px", fontWeight: 300, color: "rgba(13,13,13,0.68)", lineHeight: 1.5, textAlign: "center", whiteSpace: "pre-line" }}>
+                  {s.label}
+                </p>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
 
+      {/* ══ POURQUOI CARREFOUR — stats ══ */}
+      <section style={{ background: "#FAF8F5", padding: "0 1.5rem 5rem" }}>
+        <div style={{ maxWidth: "900px", margin: "0 auto" }}>
+          <div style={{ borderTop: "1px solid rgba(13,13,13,0.09)", paddingTop: "4rem" }}>
+            <motion.h2
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", color: "#0D0D0D", textAlign: "center", marginBottom: "3rem" }}
+            >
+              Pourquoi Nettoyeur du Carrefour
+            </motion.h2>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2rem", textAlign: "center" }}
+            >
+              {WHY.map((w) => (
+                <motion.div key={w.label} variants={fadeUp} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.75rem" }}>
+                  {w.Icon ? (
+                    <w.Icon />
+                  ) : (
+                    <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 300, color: "#B8924A", lineHeight: 1 }}>
+                      {w.stat}
+                    </span>
+                  )}
+                  <p style={{ fontSize: "13px", fontWeight: 300, color: "rgba(13,13,13,0.65)", lineHeight: 1.5, whiteSpace: "pre-line" }}>
+                    {w.label}
+                  </p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ══ CTA FINAL ══ */}
+      <section style={{ background: "#F0EBE2", padding: "5rem 1.5rem" }}>
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={stagger}
+          style={{ maxWidth: "600px", margin: "0 auto", textAlign: "center" }}
+        >
+          <motion.div variants={fadeUp} style={{ width: "32px", height: "1px", background: "#B8924A", margin: "0 auto 2rem" }} />
+          <motion.h2
+            variants={fadeUp}
+            style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.8rem, 4vw, 2.8rem)", color: "#0D0D0D", marginBottom: "2rem", lineHeight: 1.2 }}
+          >
+            Prêt à simplifier l'entretien<br />de vos textiles ?
+          </motion.h2>
+          <motion.div variants={fadeUp}>
+            <CtaBtn>Demander une soumission</CtaBtn>
+          </motion.div>
+        </motion.div>
+      </section>
+
       {/* ══ FOOTER ══ */}
       <footer style={{ background: "#EDE8DF", padding: "2.5rem 1.5rem", borderTop: "1px solid rgba(13,13,13,0.06)" }}>
-        <div style={{ maxWidth: "1200px", margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1.25rem" }}>
+        <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1.25rem" }}>
           <div style={{ background: "white", borderRadius: "4px", padding: "6px 10px" }}>
             <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", objectFit: "contain", display: "block" }} />
           </div>

@@ -647,45 +647,44 @@ export default function Home() {
               >
                 (418) 227-7443
               </motion.a>
-              <motion.a
-                variants={fadeUp}
-                href="https://www.google.com/maps/search/8585+Bd+Lacroix+Saint-Georges+QC+G5Y+5L6"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-5 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-                  <circle cx="12" cy="9" r="2.5"/>
-                </svg>
-                Voir sur Google Maps
-              </motion.a>
-              <motion.a
-                variants={fadeUp}
-                href="https://www.facebook.com/profile.php?id=61591727973718"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-3 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-                </svg>
-                Facebook
-              </motion.a>
-              <motion.a
-                variants={fadeUp}
-                href="https://www.instagram.com/nettoyeurducarrefour"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 mt-3 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"
-              >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                  <circle cx="12" cy="12" r="4"/>
-                  <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
-                </svg>
-                Instagram
-              </motion.a>
+              <div className="mt-5 flex flex-col items-start gap-3">
+                <a
+                  href="https://www.google.com/maps/search/8585+Bd+Lacroix+Saint-Georges+QC+G5Y+5L6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                    <circle cx="12" cy="9" r="2.5"/>
+                  </svg>
+                  Voir sur Google Maps
+                </a>
+                <a
+                  href="https://www.facebook.com/profile.php?id=61591727973718"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                  </svg>
+                  Facebook
+                </a>
+                <a
+                  href="https://www.instagram.com/nettoyeurducarrefour"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"
+                >
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+                  </svg>
+                  Instagram
+                </a>
+              </div>
             </motion.div>
 
             {/* Heures */}

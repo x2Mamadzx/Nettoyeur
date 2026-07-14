@@ -46,7 +46,7 @@ const SERVICES: Service[] = [
     num: "01",
     title: "Nettoyage à sec",
     headline: "Le soin ultime pour vos pièces les plus précieuses.",
-    intro: "Le nettoyage à sec est bien plus qu'une simple alternative à la machine. C'est la méthode de référence pour tout vêtement délicat, structuré ou de valeur — un procédé chimique précis qui dissout les impuretés sans jamais altérer la forme, la couleur ou la texture du tissu.",
+    intro: "Le nettoyage à sec est bien plus qu'une simple alternative à la machine. C'est la méthode de référence pour tout vêtement délicat, structuré ou de valeur. Un procédé chimique précis qui dissout les impuretés sans jamais altérer la forme, la couleur ou la texture du tissu.",
     detail: "Chez Nettoyeur du Carrefour, chaque pièce est d'abord inspectée individuellement : type de fibre, taches identifiées, finitions fragiles, ornements. Le traitement est ensuite adapté en conséquence. Rien n'est générique ici.",
     points: [
       "Costumes, vestons, pantalons structurés",
@@ -63,8 +63,8 @@ const SERVICES: Service[] = [
     num: "02",
     title: "Vêtements de travail",
     headline: "La propreté professionnelle, sans compromis.",
-    intro: "Vos tenues de travail en prennent plus que n'importe quel autre vêtement. Huile, poussière, sueur, odeurs — elles affrontent tout. Notre service d'entretien pour vêtements professionnels leur redonne une apparence impeccable, à chaque nettoyage.",
-    detail: "Nous travaillons avec des particuliers comme avec des équipes entières. Notre processus garantit une propreté uniforme, des tenues présentables et une durabilité prolongée — parce que bien entretenir ses vêtements de travail, c'est aussi une économie sur le long terme.",
+    intro: "Vos tenues de travail en prennent plus que n'importe quel autre vêtement. Huile, poussière, sueur, odeurs : elles affrontent tout. Notre service d'entretien pour vêtements professionnels leur redonne une apparence impeccable, à chaque nettoyage.",
+    detail: "Nous travaillons avec des particuliers comme avec des équipes entières. Notre processus garantit une propreté uniforme, des tenues présentables et une durabilité prolongée. Bien entretenir ses vêtements de travail, c'est aussi une économie sur le long terme.",
     points: [
       "Pantalons et chemises de travail",
       "Vêtements de chantier et d'atelier",
@@ -97,7 +97,7 @@ const SERVICES: Service[] = [
     num: "04",
     title: "Retouches & couture",
     headline: "Parce que le tombé parfait ne s'improvise pas.",
-    intro: "Un vêtement bien coupé est un vêtement qui vous va. Nos couturières, présentes sur place toutes les heures d'ouverture, réalisent des ajustements chirurgicaux pour que chaque pièce épouse parfaitement votre silhouette — sans sous-traitance, sans délai inutile.",
+    intro: "Un vêtement bien coupé est un vêtement qui vous va. Nos couturières, présentes sur place toutes les heures d'ouverture, réalisent des ajustements chirurgicaux pour que chaque pièce épouse parfaitement votre silhouette, sans sous-traitance ni délai inutile.",
     detail: "De l'ourlet express au remodelage complet d'un costume, nos expertes maîtrisent toutes les interventions. Apportez-nous le vêtement, expliquez ce que vous souhaitez, et nous vous conseillons sur les modifications possibles avant toute action.",
     points: [
       "Ourlets de pantalons, jupes et robes",
@@ -114,8 +114,8 @@ const SERVICES: Service[] = [
     num: "05",
     title: "Imperméabilisation",
     headline: "Protégez ce qui vous protège.",
-    intro: "Avec le temps, les vêtements d'extérieur perdent leur capacité à repousser l'eau. Le traitement imperméabilisant restaure et renforce cette protection — sans alourdir le tissu, sans en altérer le toucher, sans changer l'apparence.",
-    detail: "Notre traitement s'applique après le nettoyage, sur des fibres propres, pour une adhérence maximale. Le résultat est une barrière durable contre la pluie, la neige légère et les taches liquides — idéal avant la saison froide.",
+    intro: "Avec le temps, les vêtements d'extérieur perdent leur capacité à repousser l'eau. Le traitement imperméabilisant restaure et renforce cette protection, sans alourdir le tissu, sans en altérer le toucher, sans changer l'apparence.",
+    detail: "Notre traitement s'applique après le nettoyage, sur des fibres propres, pour une adhérence maximale. Le résultat est une barrière durable contre la pluie, la neige légère et les taches liquides. Idéal avant la saison froide.",
     points: [
       "Manteaux d'hiver et imperméables",
       "Parkas et vestes de randonnée",
@@ -124,15 +124,15 @@ const SERVICES: Service[] = [
       "Sacs et accessoires textiles",
     ],
     dark: false,
-    visual: { kind: "quote", quote: "Un soin invisible qui change tout. Vos vêtements vous protègent — nous les protégeons.", author: "Imperméabilisation" },
+    visual: { kind: "quote", quote: "Un soin invisible qui change tout. Vos vêtements vous protègent. Nous les protégeons.", author: "Imperméabilisation" },
   },
   {
     slug: "cuir-daim",
     num: "06",
     title: "Cuir & daim",
     headline: "Une expertise rare pour des matières d'exception.",
-    intro: "Le cuir et le daim sont parmi les matières les plus nobles — et les plus exigeantes. Un mauvais nettoyage peut les assécher, les déformer ou les tacher irrémédiablement. Notre savoir-faire spécialisé garantit un résultat qui respecte et revitalise ces matières d'exception.",
-    detail: "Nous utilisons des produits spécifiquement formulés pour les cuirs et les daims — nettoyants doux, nourrissants adaptés, protecteurs de surface. Chaque pièce est traitée à la main, avec la patience que ces matières exigent.",
+    intro: "Le cuir et le daim sont parmi les matières les plus nobles et les plus exigeantes. Un mauvais nettoyage peut les assécher, les déformer ou les tacher irrémédiablement. Notre savoir-faire spécialisé garantit un résultat qui respecte et revitalise ces matières d'exception.",
+    detail: "Nous utilisons des produits spécifiquement formulés pour les cuirs et les daims : nettoyants doux, nourrissants adaptés, protecteurs de surface. Chaque pièce est traitée à la main, avec la patience que ces matières exigent.",
     points: [
       "Vestes et manteaux en cuir",
       "Chaussures et bottes en cuir",
@@ -330,7 +330,7 @@ export default function Services() {
               Chaque service,<br /><em>pensé pour durer.</em>
             </motion.h1>
             <motion.p variants={fadeUp} style={{ color: "rgba(13,13,13,0.62)", fontSize: "1.125rem", fontWeight: 300, maxWidth: "36rem", lineHeight: 1.7, marginBottom: "3.5rem" }}>
-              Six expertises distinctes, une seule exigence — rendre à vos vêtements toute leur noblesse.
+              Six expertises distinctes, une seule exigence : rendre à vos vêtements toute leur noblesse.
             </motion.p>
             <motion.div variants={fadeUp} style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
               {SERVICES.map((s) => (

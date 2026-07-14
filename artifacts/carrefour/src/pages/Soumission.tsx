@@ -74,7 +74,7 @@ const SERVICES_ENTERPRISE = [
   {
     Icon: IconShirt,
     title: "Location d'uniformes",
-    desc: "Nous fournissons et gérons l'inventaire complet — rotation, nettoyage et livraison, sans que votre équipe ait à s'en occuper.",
+    desc: "Nous fournissons et gérons l'inventaire complet : rotation, nettoyage et livraison, sans que votre équipe ait à s'en occuper.",
   },
   {
     Icon: IconBriefcase,
@@ -182,7 +182,7 @@ export default function Soumission() {
             Des solutions textiles<br />pensées pour votre entreprise.
           </motion.h1>
           <motion.p variants={fadeUp} style={{ color: "rgba(13,13,13,0.58)", fontSize: "16px", fontWeight: 300, lineHeight: 1.7, maxWidth: "480px", margin: "0 auto 2.5rem" }}>
-            Fiabilité, régularité et image soignée — un service sur mesure, peu importe votre secteur.
+            Fiabilité, régularité et image soignée. Un service sur mesure, peu importe votre secteur.
           </motion.p>
           <motion.div variants={fadeUp}>
             <CtaBtn>Demander une soumission</CtaBtn>
@@ -336,7 +336,7 @@ export default function Soumission() {
             <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", objectFit: "contain", display: "block" }} />
           </div>
           <p style={{ color: "rgba(13,13,13,0.32)", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", textAlign: "center" }}>
-            &copy; {new Date().getFullYear()} Nettoyeur du Carrefour — Saint-Georges-de-Beauce
+            &copy; {new Date().getFullYear()} Nettoyeur du Carrefour · Saint-Georges-de-Beauce
           </p>
           <p style={{ fontFamily: "'Cormorant Garamond', serif", color: "rgba(184,146,74,0.65)", fontSize: "13px", fontStyle: "italic" }}>
             La propreté, notre signature.

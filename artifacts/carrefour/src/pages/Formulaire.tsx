@@ -40,7 +40,7 @@ const STEPS: StepDef[] = [
   {
     id: "employes",
     question: "Combien d'employés sont concernés ?",
-    hint: "Approximativement — cela nous aide à calibrer notre offre.",
+    hint: "Approximativement, cela nous aide à calibrer notre offre.",
     type: "number",
     placeholder: "Ex. 12",
     required: false,
@@ -48,7 +48,7 @@ const STEPS: StepDef[] = [
   {
     id: "frequence",
     question: "Quelle fréquence vous convient le mieux ?",
-    hint: "Aucun engagement — on s'adapte entièrement à vous.",
+    hint: "Aucun engagement, on s'adapte entièrement à vous.",
     type: "choice",
     required: false,
     choices: [
@@ -78,7 +78,7 @@ const STEPS: StepDef[] = [
   {
     id: "telephone",
     question: "Votre numéro de téléphone ?",
-    hint: "Facultatif — pour un suivi plus rapide si vous préférez.",
+    hint: "Facultatif, pour un suivi plus rapide si vous préférez.",
     type: "tel",
     placeholder: "(418) 000-0000",
     required: false,
@@ -86,7 +86,7 @@ const STEPS: StepDef[] = [
   {
     id: "notes",
     question: "Des besoins particuliers ou questions ?",
-    hint: "Facultatif — contraintes horaires, taches spécifiques, délais…",
+    hint: "Facultatif : contraintes horaires, taches spécifiques, délais…",
     type: "textarea",
     placeholder: "Décrivez librement…",
     required: false,

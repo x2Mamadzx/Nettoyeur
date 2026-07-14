@@ -285,7 +285,7 @@ export default function Home() {
             transition={{ duration: 0.9, delay: 0.9 }}
             className="text-white/70 text-base md:text-lg font-light max-w-md mb-10"
           >
-            Nettoyage à sec, entretien de vêtements et retouches — un service expert au cœur de la Beauce.
+            Nettoyage à sec, entretien de vêtements et retouches. Un service expert au cœur de la Beauce.
           </motion.p>
 
           <motion.div
@@ -461,7 +461,7 @@ export default function Home() {
                 Depuis 1994, chaque vêtement qui entre dans notre atelier de Saint-Georges-de-Beauce reçoit une attention personnelle. Nos artisans maîtrisent les techniques de nettoyage les plus avancées tout en respectant les fibres les plus délicates.
               </motion.p>
               <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed">
-                Laine, soie, cachemire, cuir ou polyester — chaque matière a son traitement. Rien n'est laissé au hasard.
+                Laine, soie, cachemire, cuir ou polyester : chaque matière a son traitement. Rien n'est laissé au hasard.
               </motion.p>
               <motion.div variants={fadeUp} className="mt-10 grid grid-cols-2 gap-6">
                 {([
@@ -506,7 +506,7 @@ export default function Home() {
                 Votre image<br /><em>commence par l'uniforme.</em>
               </motion.h2>
               <motion.p variants={fadeUp} style={{ color: "rgba(13,13,13,0.62)", fontSize: "15px", fontWeight: 300, lineHeight: 1.8, maxWidth: "420px", marginBottom: "2.5rem" }}>
-                Nous prenons en charge l'entretien complet de vos tenues d'entreprise — restauration, hôtellerie, santé, vente au détail — avec des ententes sur mesure adaptées à votre volume et votre fréquence.
+                Nous prenons en charge l'entretien complet de vos tenues d'entreprise (restauration, hôtellerie, santé, vente au détail), avec des ententes sur mesure adaptées à votre volume et votre fréquence.
               </motion.p>
               <motion.button
                 variants={fadeUp}
@@ -530,7 +530,7 @@ export default function Home() {
               style={{ display: "flex", flexDirection: "column", gap: "0" }}
             >
               {[
-                { n: "Ententes sur mesure", d: "Fréquence, volume, collecte — tout s'adapte à votre réalité." },
+                { n: "Ententes sur mesure", d: "Fréquence, volume, collecte : tout s'adapte à votre réalité." },
                 { n: "Qualité constante", d: "Chaque tenue rendue impeccable, à chaque passage." },
                 { n: "Image professionnelle", d: "Votre équipe représente votre entreprise. Nous la soignons." },
               ].map((item, idx) => (
@@ -705,7 +705,7 @@ export default function Home() {
             <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-8 w-auto object-contain" />
           </div>
           <p className="text-[#0D0D0D]/35 text-xs tracking-widest text-center font-light uppercase">
-            &copy; {new Date().getFullYear()} Nettoyeur du Carrefour — Saint-Georges-de-Beauce
+            &copy; {new Date().getFullYear()} Nettoyeur du Carrefour · Saint-Georges-de-Beauce
           </p>
           <p className="text-[#B8924A]/70 text-xs tracking-wide italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
             La propreté, notre signature.

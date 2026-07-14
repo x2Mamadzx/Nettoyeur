@@ -74,7 +74,7 @@ export default function Deposer() {
             Amenez-nous<br />vos vêtements.
           </motion.h1>
           <motion.p variants={fadeUp} className="mt-7 text-[#0D0D0D]/60 text-lg font-light leading-relaxed max-w-lg">
-            Aucune prise de rendez-vous. Présentez-vous simplement à notre comptoir au Carrefour Saint-Georges — nos experts s'occupent du reste.
+            Aucune prise de rendez-vous. Présentez-vous simplement à notre comptoir au Carrefour Saint-Georges, nos experts s'occupent du reste.
           </motion.p>
         </motion.div>
       </section>
@@ -114,7 +114,7 @@ export default function Deposer() {
               {
                 n: "02",
                 title: "Nous traitons",
-                desc: "Chaque vêtement reçoit le soin adapté à sa matière — nettoyage à sec, retouche, imperméabilisation.",
+                desc: "Chaque vêtement reçoit le soin adapté à sa matière : nettoyage à sec, retouche, imperméabilisation.",
               },
               {
                 n: "03",
@@ -182,10 +182,10 @@ export default function Deposer() {
               Des retouches expertes,<br />pendant vos heures d'ouverture.
             </motion.h2>
             <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed mb-6">
-              Nos couturiers sont présents sur place <strong className="font-medium text-[#0D0D0D]">toute la semaine, durant toutes nos heures d'ouverture.</strong> Ourlets, ajustements, réparations — chaque retouche est réalisée avec précision, sur place, sans sous-traitance.
+              Nos couturiers sont présents sur place <strong className="font-medium text-[#0D0D0D]">toute la semaine, durant toutes nos heures d'ouverture.</strong> Ourlets, ajustements, réparations : chaque retouche est réalisée avec précision, sur place, sans sous-traitance.
             </motion.p>
             <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed mb-10">
-              Pas besoin de prévoir — passez simplement nous voir avec votre vêtement.
+              Pas besoin de prévoir, passez simplement nous voir avec votre vêtement.
             </motion.p>
             {/* Heures */}
             <motion.div variants={fadeUp} className="border-t border-[#0D0D0D]/10 pt-8 space-y-3">
@@ -263,7 +263,7 @@ export default function Deposer() {
               <p className="text-[#B8924A] text-[10px] tracking-[0.35em] uppercase mb-6">À votre arrivée</p>
               <ul className="space-y-5">
                 {[
-                  "Présentez-vous directement au comptoir — aucun rendez-vous nécessaire",
+                  "Présentez-vous directement au comptoir, aucun rendez-vous nécessaire.",
                   "Nos conseillers évaluent chaque pièce et vous informent des délais",
                   "Couturiers disponibles sur place pour vos retouches immédiates",
                   "Reçu détaillé remis à chaque dépôt",

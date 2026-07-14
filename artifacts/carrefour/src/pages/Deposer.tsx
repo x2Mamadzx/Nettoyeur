@@ -190,8 +190,9 @@ export default function Deposer() {
             {/* Heures */}
             <motion.div variants={fadeUp} className="border-t border-[#0D0D0D]/10 pt-8 space-y-3">
               {[
-                { day: "Lun – Ven", hours: "8h30 – 17h30" },
-                { day: "Samedi", hours: "9h00 – 14h00" },
+                { day: "Lun – Mer", hours: "9h30 – 17h30" },
+                { day: "Jeu – Ven", hours: "9h30 – 19h00" },
+                { day: "Samedi", hours: "9h00 – 16h00" },
                 { day: "Dimanche", hours: "Fermé" },
               ].map(({ day, hours }) => (
                 <div key={day} className="flex justify-between items-center text-sm">

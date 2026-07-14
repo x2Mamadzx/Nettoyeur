@@ -652,8 +652,9 @@ export default function Home() {
               <motion.p variants={fadeUp} className="text-[#B8924A] text-[10px] tracking-[0.35em] uppercase mb-4">Heures d'ouverture</motion.p>
               <motion.div variants={stagger} className="space-y-0 max-w-sm">
                 {[
-                  { day: "Lundi au Vendredi", hours: "8h30 – 17h30", open: true },
-                  { day: "Samedi", hours: "9h00 – 14h00", open: true },
+                  { day: "Lundi – Mercredi", hours: "9h30 – 17h30", open: true },
+                  { day: "Jeudi – Vendredi", hours: "9h30 – 19h00", open: true },
+                  { day: "Samedi", hours: "9h00 – 16h00", open: true },
                   { day: "Dimanche", hours: "Fermé", open: false },
                 ].map(({ day, hours, open }) => (
                   <motion.div

@@ -114,7 +114,7 @@ export default function Deposer() {
               {
                 n: "02",
                 title: "Nous traitons",
-                desc: "Chaque vêtement reçoit le soin adapté à sa matière : nettoyage à sec, retouche, imperméabilisation.",
+                desc: "Chaque vêtement reçoit le soin adapté à sa matière : nettoyage à sec, couture, imperméabilisation.",
               },
               {
                 n: "03",
@@ -179,10 +179,10 @@ export default function Deposer() {
               className="mb-6"
               style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 3.5vw, 3rem)", lineHeight: 1.1 }}
             >
-              Des retouches expertes,<br />pendant vos heures d'ouverture.
+              De la couture experte,<br />pendant vos heures d'ouverture.
             </motion.h2>
             <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed mb-6">
-              Nos couturiers sont présents sur place <strong className="font-medium text-[#0D0D0D]">toute la semaine, durant toutes nos heures d'ouverture.</strong> Ourlets, ajustements, réparations : chaque retouche est réalisée avec précision, sur place, sans sous-traitance.
+              Nos couturiers sont présents sur place <strong className="font-medium text-[#0D0D0D]">toute la semaine, durant toutes nos heures d'ouverture.</strong> Ourlets, ajustements, réparations : chaque travail de couture est réalisé avec précision, sur place, sans sous-traitance.
             </motion.p>
             <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed mb-10">
               Pas besoin de prévoir, passez simplement nous voir avec votre vêtement.
@@ -265,7 +265,7 @@ export default function Deposer() {
                 {[
                   "Présentez-vous directement au comptoir, aucun rendez-vous nécessaire.",
                   "Nos conseillers évaluent chaque pièce et vous informent des délais",
-                  "Couturiers disponibles sur place pour vos retouches immédiates",
+                  "Couturiers disponibles sur place pour vos travaux immédiats",
                   "Reçu détaillé remis à chaque dépôt",
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-4 text-[#0D0D0D]/65 text-sm font-light leading-relaxed">

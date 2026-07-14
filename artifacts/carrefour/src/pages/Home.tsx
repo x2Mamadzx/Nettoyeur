@@ -285,7 +285,7 @@ export default function Home() {
             transition={{ duration: 0.9, delay: 0.9 }}
             className="text-white/70 text-base md:text-lg font-light max-w-md mb-10"
           >
-            Nettoyage à sec, entretien de vêtements et retouches. Un service expert au cœur de la Beauce.
+            Nettoyage à sec, entretien de vêtements et couture. Un service expert au cœur de la Beauce.
           </motion.p>
 
           <motion.div
@@ -368,7 +368,7 @@ export default function Home() {
               { title: "Nettoyage à sec", slug: "nettoyage-sec", desc: "Costumes, robes, manteaux et textiles délicats. Un soin en profondeur qui respecte chaque fibre." },
               { title: "Vêtements de travail", slug: "vetements-travail", desc: "Entretien rigoureux et régulier pour les uniformes et tenues professionnelles." },
               { title: "Uniformes d'entreprise", slug: "uniformes", desc: "Service sur mesure pour les entreprises. Propreté constante, image soignée." },
-              { title: "Retouches & couture", slug: "retouches", desc: "Ajustements, réparations et modifications par nos couturières expertes." },
+              { title: "Couture", slug: "couture", desc: "Ajustements, réparations et modifications par nos couturières expertes." },
               { title: "Imperméabilisation", slug: "impermeabilisation", desc: "Protection durable contre les intempéries pour vos vêtements d'extérieur." },
               { title: "Cuir & daim", slug: "cuir-daim", desc: "Nettoyage spécialisé, nourrissage et ravivage de vos pièces en cuir et suède." },
             ].map((s) => (

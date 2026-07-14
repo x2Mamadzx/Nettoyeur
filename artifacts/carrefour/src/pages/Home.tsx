@@ -365,12 +365,12 @@ export default function Home() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E8E2D9]"
           >
             {[
+              { title: "Buanderie", slug: "nettoyage-sec", desc: "Lavage et repassage professionnel de votre linge du quotidien, traité avec soin." },
               { title: "Nettoyage à sec", slug: "nettoyage-sec", desc: "Costumes, robes, manteaux et textiles délicats. Un soin en profondeur qui respecte chaque fibre." },
-              { title: "Vêtements de travail", slug: "vetements-travail", desc: "Entretien rigoureux et régulier pour les uniformes et tenues professionnelles." },
-              { title: "Uniformes d'entreprise", slug: "uniformes", desc: "Service sur mesure pour les entreprises. Propreté constante, image soignée." },
-              { title: "Couture", slug: "couture", desc: "Ajustements, réparations et modifications par nos couturières expertes." },
-              { title: "Imperméabilisation", slug: "impermeabilisation", desc: "Protection durable contre les intempéries pour vos vêtements d'extérieur." },
-              { title: "Cuir & daim", slug: "cuir-daim", desc: "Nettoyage spécialisé, nourrissage et ravivage de vos pièces en cuir et suède." },
+              { title: "Couture & altération", slug: "couture", desc: "Ajustements, réparations et modifications par nos couturiers experts." },
+              { title: "Location de linge et uniformes", slug: "couture", desc: "Gestion et rotation continue d'uniformes et de linge, sans souci pour votre entreprise." },
+              { title: "Nettoyage après sinistre", slug: "nettoyage-sec", desc: "Redonner vie à vos textiles touchés par le feu, l'eau ou la fumée." },
+              { title: "Services aux entreprises", slug: "vetements-travail", desc: "Nettoyage de vos vêtements de travail et uniformes. Propreté constante, image soignée." },
             ].map((s) => (
               <motion.div
                 key={s.title}

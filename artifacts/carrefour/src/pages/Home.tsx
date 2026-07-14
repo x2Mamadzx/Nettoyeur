@@ -639,6 +639,19 @@ export default function Home() {
               >
                 (418) 227-7443
               </motion.a>
+              <motion.a
+                variants={fadeUp}
+                href="https://www.google.com/maps/search/Carrefour+Saint-Georges+Saint-Georges-de-Beauce"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-5 text-sm font-light text-[#0D0D0D]/60 hover:text-[#B8924A] transition-colors duration-300"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                  <circle cx="12" cy="9" r="2.5"/>
+                </svg>
+                Voir sur Google Maps
+              </motion.a>
             </motion.div>
 
             {/* Heures */}

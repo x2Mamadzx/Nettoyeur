@@ -13,26 +13,32 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.09 } }
 
 const SERVICES = [
   {
+    slug: "buanderie",
     title: "Buanderie",
     desc: "Lavage et repassage professionnel de votre linge du quotidien, traité avec soin.",
   },
   {
+    slug: "nettoyage-sec",
     title: "Nettoyage à sec",
     desc: "Costumes, robes, manteaux et textiles délicats. Un soin en profondeur qui respecte chaque fibre.",
   },
   {
+    slug: "couture-alteration",
     title: "Couture & altération",
     desc: "Ajustements, réparations et modifications par nos couturiers experts.",
   },
   {
+    slug: "location-uniformes",
     title: "Location de linge et uniformes",
     desc: "Gestion et rotation continue d'uniformes et de linge, sans souci pour votre entreprise.",
   },
   {
+    slug: "nettoyage-sinistre",
     title: "Nettoyage après sinistre",
     desc: "Redonner vie à vos textiles touchés par le feu, l'eau ou la fumée.",
   },
   {
+    slug: "services-entreprises",
     title: "Services aux entreprises",
     desc: "Nettoyage de vos vêtements de travail et uniformes. Propreté constante, image soignée.",
   },
@@ -143,7 +149,7 @@ export default function Services() {
                 {s.desc}
               </p>
               <button
-                onClick={() => setLocation("/soumission")}
+                onClick={() => setLocation(`/services/${s.slug}`)}
                 style={{
                   background: "none", border: "none", cursor: "pointer", padding: 0,
                   display: "flex", alignItems: "center", gap: "6px",

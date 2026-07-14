@@ -36,7 +36,10 @@ function CountUp({ end, suffix = "" }: { end: number; suffix?: string }) {
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [inView, end]);
-  return <span ref={ref}>{val}{suffix}</span>;
+  const formatted = val >= 1000
+    ? Math.floor(val / 1000) + "\u00A0" + String(val % 1000).padStart(3, "0")
+    : String(val);
+  return <span ref={ref}>{formatted}{suffix}</span>;
 }
 
 function CursorFollower() {
@@ -135,7 +138,7 @@ export default function Home() {
             {[
               { id: "services", label: "Services" },
               { id: "expertise", label: "Notre expertise" },
-              { id: "boutique", label: "La boutique" },
+              { id: "contact", label: "Nous joindre" },
             ].map(({ id, label }) => (
               <button
                 key={id}
@@ -207,8 +210,7 @@ export default function Home() {
             {[
               { label: "Services", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("services"), 100); } },
               { label: "Notre expertise", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("expertise"), 100); } },
-              { label: "La boutique", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("boutique"), 100); } },
-              { label: "Heures & localisation", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("contact"), 100); } },
+              { label: "Nous joindre", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("contact"), 100); } },
             ].map((item, i) => (
               <button
                 key={item.label}
@@ -550,70 +552,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══ BOUTIQUE — Photo plein-écran, texte en surimpression ══ */}
-      <section id="boutique" className="relative overflow-hidden" style={{ height: "85vh", minHeight: "520px" }}>
-        {/* Curtain reveal over the whole section */}
-        <motion.div
-          initial={{ scaleY: 1 }}
-          whileInView={{ scaleY: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}
-          style={{ position: "absolute", inset: 0, background: "#0D0D0D", zIndex: 10, transformOrigin: "top", pointerEvents: "none" }}
-        />
-        <div
-          className="absolute inset-0"
-          style={{ transform: `translateY(${(scrollY - 1800) * 0.06}px)`, willChange: "transform" }}
-        >
-          <motion.img
-            src={customerImg}
-            alt="La boutique"
-            initial={{ scale: 1.08 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 2, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full object-cover object-[center_20%]"
-            style={{ height: "110%", minHeight: "110%" }}
-          />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" />
-
-        <div className="relative h-full flex items-end">
-          <div className="max-w-6xl mx-auto px-6 pb-16 w-full">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={stagger}
-              className="max-w-xl"
-            >
-              <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-6" />
-              <motion.h2
-                variants={fadeUp}
-                className="text-white mb-5"
-                style={{
-                  fontFamily: "'Cormorant Garamond', serif",
-                  fontWeight: 300,
-                  fontSize: "clamp(2.5rem, 5vw, 4.5rem)",
-                  lineHeight: 1,
-                }}
-              >
-                Venez nous voir<br />au Carrefour.
-              </motion.h2>
-              <motion.p variants={fadeUp} className="text-white/65 text-base font-light leading-relaxed mb-8">
-                Notre boutique au Carrefour Saint-Georges vous accueille du lundi au samedi. Déposez vos vêtements et récupérez-les prêts à être portés — soigneusement pressés et emballés.
-              </motion.p>
-              <motion.button
-                variants={fadeUp}
-                data-testid="boutique-contact-cta"
-                onClick={() => scrollTo("contact")}
-                className="px-8 py-4 bg-white text-[#0D0D0D] text-sm font-semibold hover:bg-[#B8924A] hover:text-white transition-colors duration-400"
-              >
-                Heures d'ouverture
-              </motion.button>
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
       {/* ══ SAC — Split propre ══ */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
@@ -697,9 +635,8 @@ export default function Home() {
             >
               <motion.p variants={fadeUp} className="text-[#B8924A] text-[10px] tracking-[0.35em] uppercase mb-4">Adresse</motion.p>
               <motion.address variants={fadeUp} className="not-italic text-base font-light text-[#0D0D0D]/75 leading-relaxed">
-                Carrefour Saint-Georges<br />
-                Saint-Georges-de-Beauce<br />
-                Québec, Canada
+                8585 Bd Lacroix<br />
+                Saint-Georges, QC G5Y 5L6
               </motion.address>
               <motion.a
                 variants={fadeUp}
@@ -712,7 +649,7 @@ export default function Home() {
               </motion.a>
               <motion.a
                 variants={fadeUp}
-                href="https://www.google.com/maps/search/Carrefour+Saint-Georges+Saint-Georges-de-Beauce"
+                href="https://www.google.com/maps/search/8585+Bd+Lacroix+Saint-Georges+QC+G5Y+5L6"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-5 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"

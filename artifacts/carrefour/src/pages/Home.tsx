@@ -455,13 +455,13 @@ export default function Home() {
                   lineHeight: 1.1,
                 }}
               >
-                Plus de 30 ans<br />de savoir-faire.
+                Plus de 30 ans<br />à votre service.
               </motion.h2>
               <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed mb-5">
-                Depuis 1994, chaque vêtement qui entre dans notre atelier de Saint-Georges-de-Beauce reçoit une attention personnelle. Nos artisans maîtrisent les techniques de nettoyage les plus avancées tout en respectant les fibres les plus délicates.
+                Depuis 1994, Nettoyeur du Carrefour est la référence à Saint-Georges pour l'entretien de vos vêtements. Buanderie, nettoyage à sec, couture, altération et réparation : notre équipe maîtrise tous les aspects du soin textile avec la même rigueur.
               </motion.p>
               <motion.p variants={fadeUp} className="text-[#0D0D0D]/65 text-base font-light leading-relaxed">
-                Laine, soie, cachemire, cuir ou polyester : chaque matière a son traitement. Rien n'est laissé au hasard.
+                Nous offrons également un service de vestiaire, la livraison, ainsi qu'un service spécialisé de nettoyage après sinistre pour redonner vie à vos textiles touchés par le feu, l'eau ou la fumée.
               </motion.p>
               <motion.div variants={fadeUp} className="mt-10 grid grid-cols-2 gap-6">
                 {([

@@ -358,7 +358,7 @@ export default function Services() {
         return (
           <section key={s.slug} id={s.slug} style={{ background: bg, scrollMarginTop: "80px" }}>
             <div style={{ maxWidth: "1152px", margin: "0 auto", padding: "0 1.5rem" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", minHeight: "560px" }} className="block lg:grid">
+              <div className={`flex flex-col lg:grid lg:grid-cols-2`} style={{ minHeight: "480px" }}>
 
                 {/* Text column */}
                 <motion.div
@@ -366,8 +366,8 @@ export default function Services() {
                   whileInView="visible"
                   viewport={{ once: true, margin: "-80px" }}
                   variants={stagger}
-                  style={{ display: "flex", flexDirection: "column", justifyContent: "center", padding: "5rem 0", ...(isOdd ? { paddingLeft: "4rem", order: 2 } : { paddingRight: "4rem", order: 1 }) }}
-                  className="px-0 py-16 lg:py-20"
+                  style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}
+                  className={`py-12 lg:py-20 ${isOdd ? "lg:pl-16 lg:order-2" : "lg:pr-16 lg:order-1"}`}
                 >
                   <motion.div variants={fadeUp} style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "2rem" }}>
                     <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "0.9rem", letterSpacing: "0.25em", color: "#B8924A" }}>{s.num}</span>
@@ -435,7 +435,8 @@ export default function Services() {
                   whileInView={{ opacity: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 1 }}
-                  style={{ overflow: "hidden", minHeight: "420px", ...(isOdd ? { order: 1 } : { order: 2 }) }}
+                  style={{ overflow: "hidden", minHeight: "320px" }}
+                  className={isOdd ? "lg:order-1" : "lg:order-2"}
                 >
                   {s.visual.kind === "photo"
                     ? <PhotoPanel v={s.visual} dark={s.dark} />

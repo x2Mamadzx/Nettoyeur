@@ -88,6 +88,7 @@ export default function Home() {
   const scrollY = useScrollY();
   const isScrolled = scrollY > 60;
   const [, setLocation] = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [maxScroll, setMaxScroll] = useState(1);
   useEffect(() => {
     const update = () => setMaxScroll(document.body.scrollHeight - window.innerHeight);
@@ -129,7 +130,7 @@ export default function Home() {
             </div>
           </button>
 
-          {/* Nav links */}
+          {/* Nav links — desktop only */}
           <nav className="hidden md:flex items-center gap-7">
             {[
               { id: "services", label: "Services" },
@@ -158,16 +159,86 @@ export default function Home() {
             </button>
           </nav>
 
-          {/* CTA */}
+          {/* CTA — desktop */}
           <button
             data-testid="nav-contact"
             onClick={() => scrollTo("contact")}
-            className="shrink-0 px-5 py-2.5 bg-[#0D0D0D] text-white text-sm font-medium hover:bg-[#B8924A] transition-colors duration-300"
+            className="hidden md:block shrink-0 px-5 py-2.5 bg-[#0D0D0D] text-white text-sm font-medium hover:bg-[#B8924A] transition-colors duration-300"
           >
             Nous joindre
           </button>
+
+          {/* Hamburger — mobile only */}
+          <button
+            className="md:hidden shrink-0 flex flex-col justify-center items-center w-10 h-10 gap-[5px]"
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Menu"
+          >
+            <span style={{ display: "block", width: "22px", height: "1.5px", background: isScrolled ? "#0D0D0D" : "#ffffff", transition: "background 0.3s" }} />
+            <span style={{ display: "block", width: "16px", height: "1.5px", background: isScrolled ? "#0D0D0D" : "#ffffff", transition: "background 0.3s" }} />
+            <span style={{ display: "block", width: "22px", height: "1.5px", background: isScrolled ? "#0D0D0D" : "#ffffff", transition: "background 0.3s" }} />
+          </button>
         </div>
       </header>
+
+      {/* ── MOBILE MENU OVERLAY ── */}
+      {mobileMenuOpen && (
+        <div
+          style={{ position: "fixed", inset: 0, zIndex: 200, background: "#FAF8F5", display: "flex", flexDirection: "column" }}
+          onClick={e => { if (e.target === e.currentTarget) setMobileMenuOpen(false); }}
+        >
+          {/* Top bar */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1rem 1.5rem", borderBottom: "1px solid rgba(13,13,13,0.07)" }}>
+            <div style={{ background: "white", borderRadius: "4px", padding: "5px 9px" }}>
+              <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", objectFit: "contain", display: "block" }} />
+            </div>
+            <button
+              onClick={() => setMobileMenuOpen(false)}
+              style={{ background: "none", border: "none", cursor: "pointer", fontSize: "24px", color: "rgba(13,13,13,0.5)", lineHeight: 1, padding: "4px 8px" }}
+              aria-label="Fermer"
+            >
+              ×
+            </button>
+          </div>
+
+          {/* Nav items */}
+          <nav style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", padding: "2rem 2rem" }}>
+            <div style={{ width: "32px", height: "1px", background: "#B8924A", marginBottom: "2.5rem" }} />
+            {[
+              { label: "Services", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("services"), 100); } },
+              { label: "Notre expertise", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("expertise"), 100); } },
+              { label: "La boutique", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("boutique"), 100); } },
+              { label: "Heures & localisation", action: () => { setMobileMenuOpen(false); setTimeout(() => scrollTo("contact"), 100); } },
+            ].map((item, i) => (
+              <button
+                key={item.label}
+                onClick={item.action}
+                style={{ background: "none", border: "none", cursor: "pointer", textAlign: "left", padding: "1.25rem 0", borderBottom: "1px solid rgba(13,13,13,0.06)", fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1.75rem, 6vw, 2.5rem)", color: "#0D0D0D", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+              >
+                {item.label}
+                <span style={{ color: "#B8924A", fontSize: "1.25rem", fontFamily: "'Inter', sans-serif" }}>→</span>
+              </button>
+            ))}
+            <button
+              onClick={() => { setMobileMenuOpen(false); setLocation("/soumission"); }}
+              style={{ background: "none", border: "none", cursor: "pointer", textAlign: "left", padding: "1.25rem 0", fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(1.75rem, 6vw, 2.5rem)", color: "#B8924A", display: "flex", justifyContent: "space-between", alignItems: "center" }}
+            >
+              Entreprises
+              <span style={{ fontSize: "1.25rem", fontFamily: "'Inter', sans-serif" }}>→</span>
+            </button>
+          </nav>
+
+          {/* Bottom CTA */}
+          <div style={{ padding: "1.5rem 2rem 2.5rem" }}>
+            <button
+              onClick={() => { setMobileMenuOpen(false); setTimeout(() => scrollTo("contact"), 100); }}
+              style={{ width: "100%", background: "#0D0D0D", color: "#fff", border: "none", padding: "16px", fontSize: "12px", letterSpacing: "0.25em", textTransform: "uppercase", fontWeight: 500, cursor: "pointer", fontFamily: "'Inter', sans-serif" }}
+            >
+              Nous joindre
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ══ HERO ══ */}
       <section id="hero" className="relative h-screen overflow-hidden">

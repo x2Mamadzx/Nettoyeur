@@ -138,9 +138,12 @@ export default function Admin() {
           <div>
             <p style={{ color: "#B8924A", fontSize: "9px", letterSpacing: "0.35em", textTransform: "uppercase", margin: "0 0 2px", fontFamily: "'Inter', sans-serif" }}>Nettoyeur du Carrefour</p>
             <h1 style={{ color: "white", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.75rem", margin: "0 0 4px", lineHeight: 1 }}>CRM</h1>
-            <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
-              <span style={{ color: "rgba(255,255,255,0.3)", fontSize: "10px", letterSpacing: "0.08em", fontFamily: "'Inter', sans-serif", fontWeight: 300 }}>Propulsé par</span>
-              <img src="/mds-marketing-logo.jpg" alt="MDS Marketing" style={{ height: "18px", width: "auto", objectFit: "contain", borderRadius: "2px" }} />
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "6px", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px", padding: "5px 10px 5px 8px" }}>
+              <img src="/mds-marketing-logo.jpg" alt="MDS Marketing" style={{ height: "32px", width: "auto", objectFit: "contain", borderRadius: "3px" }} />
+              <div>
+                <p style={{ color: "rgba(255,255,255,0.35)", fontSize: "8.5px", letterSpacing: "0.2em", textTransform: "uppercase", margin: "0 0 1px", fontFamily: "'Inter', sans-serif" }}>Propulsé par</p>
+                <p style={{ color: "white", fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", margin: 0, fontFamily: "'Inter', sans-serif" }}>MDS Marketing</p>
+              </div>
             </div>
           </div>
         </div>

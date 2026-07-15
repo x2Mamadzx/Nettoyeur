@@ -291,7 +291,7 @@ export default function Admin() {
         <div style={{ background: "#FAF8F5", padding: "0.75rem 1rem 0.875rem", borderBottom: "1px solid rgba(13,13,13,0.06)" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
             <div style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", borderRadius: "6px", padding: "10px 8px", textAlign: "center" }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", color: "#B8924A", lineHeight: 1 }}>{submissions.length}</div>
+              <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.4rem", fontWeight: 600, color: "#B8924A", lineHeight: 1 }}>{submissions.length}</div>
               <div style={{ fontSize: "8px", color: "rgba(13,13,13,0.4)", letterSpacing: "0.15em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "3px" }}>Total</div>
             </div>
             {STATUSES.map(s => {
@@ -300,7 +300,7 @@ export default function Admin() {
                 <div key={s} style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", borderTop: `2px solid ${STATUS_STYLE[s].bg}`, borderRadius: "4px", padding: "10px 8px", textAlign: "center", cursor: "pointer" }}
                   onClick={() => setActiveTab(s)}
                 >
-                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", color: "#0D0D0D", lineHeight: 1 }}>{count}</div>
+                  <div style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.4rem", fontWeight: 600, color: "#0D0D0D", lineHeight: 1 }}>{count}</div>
                   <div style={{ fontSize: "8px", color: STATUS_STYLE[s].bg, letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "3px", fontWeight: 700 }}>{s.split(" ")[0]}</div>
                 </div>
               );
@@ -515,14 +515,14 @@ export default function Admin() {
         <div style={{ display: "flex", gap: "10px", marginBottom: "1.75rem", flexWrap: "wrap" }}>
           <div style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", padding: "14px 20px", display: "flex", flexDirection: "column", gap: "2px" }}>
             <span style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(13,13,13,0.4)", fontFamily: "'Inter', sans-serif" }}>Total</span>
-            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.75rem", fontWeight: 400, color: "#B8924A", lineHeight: 1 }}>{submissions.length}</span>
+            <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.6rem", fontWeight: 600, color: "#B8924A", lineHeight: 1 }}>{submissions.length}</span>
           </div>
           {STATUSES.map(s => {
             const count = submissions.filter(x => (x.status ?? "Nouveau") === s).length;
             return (
               <div key={s} style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", borderTop: `3px solid ${STATUS_STYLE[s].bg}`, padding: "14px 20px", display: "flex", flexDirection: "column", gap: "2px", minWidth: "90px" }}>
                 <span style={{ fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: STATUS_STYLE[s].bg, fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>{s}</span>
-                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.75rem", fontWeight: 400, color: "#0D0D0D", lineHeight: 1 }}>{count}</span>
+                <span style={{ fontFamily: "'Inter', sans-serif", fontSize: "1.6rem", fontWeight: 600, color: "#0D0D0D", lineHeight: 1 }}>{count}</span>
               </div>
             );
           })}

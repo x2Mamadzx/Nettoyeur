@@ -1,30 +1,13 @@
 import { Router, type IRouter, type Request, type Response, type NextFunction } from "express";
 import { createHmac, timingSafeEqual } from "crypto";
-import fs from "fs";
-import path from "path";
-import { logger } from "../lib/logger";
+import {
+  getAllSubmissions,
+  insertSubmission,
+  updateSubmission,
+  deleteSubmission,
+} from "@workspace/db";
 
 const router: IRouter = Router();
-
-const workspaceRoot = process.cwd().endsWith(path.join("artifacts", "api-server"))
-  ? path.resolve(process.cwd(), "../..")
-  : process.cwd();
-
-const dataFile = path.resolve(workspaceRoot, "artifacts/api-server/data/submissions.json");
-
-function readSubmissions(): object[] {
-  try {
-    const raw = fs.readFileSync(dataFile, "utf-8");
-    return JSON.parse(raw);
-  } catch {
-    return [];
-  }
-}
-
-function writeSubmissions(data: object[]) {
-  fs.mkdirSync(path.dirname(dataFile), { recursive: true });
-  fs.writeFileSync(dataFile, JSON.stringify(data, null, 2));
-}
 
 function verifyToken(req: Request, res: Response, next: NextFunction) {
   const auth = req.headers.authorization;
@@ -60,12 +43,12 @@ function verifyToken(req: Request, res: Response, next: NextFunction) {
 }
 
 const VALID_STATUSES = ["Nouveau", "Contacté", "Qualifié", "Non qualifié", "Perdu", "Converti"] as const;
+const VALID_TYPES = ["Restauration", "Corporatif", "Chantier / Atelier", "Médical / Santé", "Hôtellerie", "Autre"] as const;
 
-router.post("/submissions", (req: Request, res: Response) => {
+router.post("/submissions", async (req: Request, res: Response) => {
   const body = req.body as Record<string, string>;
   const entry = {
     id: Date.now().toString(),
-    date: new Date().toISOString(),
     status: "Nouveau",
     entreprise: body.entreprise ?? "",
     type: body.type ?? "",
@@ -76,32 +59,22 @@ router.post("/submissions", (req: Request, res: Response) => {
     telephone: body.telephone ?? "",
     notes: body.notes ?? "",
   };
-  const all = readSubmissions();
-  all.unshift(entry);
-  writeSubmissions(all);
+  await insertSubmission(entry);
   req.log.info({ id: entry.id }, "Submission saved");
   res.status(201).json({ ok: true });
 });
 
-router.get("/admin/submissions", verifyToken, (_req: Request, res: Response) => {
-  const all = readSubmissions() as Array<Record<string, string>>;
-  const withStatus = all.map(s => ({ status: "Nouveau", ...s }));
-  res.json(withStatus);
+router.get("/admin/submissions", verifyToken, async (_req: Request, res: Response) => {
+  const rows = await getAllSubmissions();
+  res.json(rows);
 });
 
-const VALID_TYPES = ["Restauration", "Corporatif", "Chantier / Atelier", "Médical / Santé", "Hôtellerie", "Autre"] as const;
-const EDITABLE_FIELDS = ["status", "type"] as const;
-
-router.patch("/admin/submissions/:id", verifyToken, (req: Request, res: Response) => {
-  const { id } = req.params;
+router.patch("/admin/submissions/:id", verifyToken, async (req: Request, res: Response) => {
+  const id = String(req.params.id);
   const body = req.body as Record<string, string>;
-  const all = readSubmissions() as Array<Record<string, string>>;
-  const idx = all.findIndex(s => s.id === id);
-  if (idx === -1) {
-    res.status(404).json({ error: "Introuvable" });
-    return;
-  }
-  const updates: Record<string, string> = {};
+
+  const updates: Partial<{ status: string; type: string }> = {};
+
   if (body.status !== undefined) {
     if (!VALID_STATUSES.includes(body.status as typeof VALID_STATUSES[number])) {
       res.status(400).json({ error: "Statut invalide" });
@@ -120,24 +93,26 @@ router.patch("/admin/submissions/:id", verifyToken, (req: Request, res: Response
     res.status(400).json({ error: "Aucun champ valide à modifier" });
     return;
   }
-  all[idx] = { ...all[idx], ...updates };
-  writeSubmissions(all);
+
+  const found = await updateSubmission(id, updates);
+  if (!found) {
+    res.status(404).json({ error: "Introuvable" });
+    return;
+  }
+
   req.log.info({ id, ...updates }, "Submission updated");
   res.json({ ok: true });
 });
 
-void EDITABLE_FIELDS;
+router.delete("/admin/submissions/:id", verifyToken, async (req: Request, res: Response) => {
+  const id = String(req.params.id);
 
-router.delete("/admin/submissions/:id", verifyToken, (req: Request, res: Response) => {
-  const { id } = req.params;
-  const all = readSubmissions() as Array<Record<string, string>>;
-  const idx = all.findIndex(s => s.id === id);
-  if (idx === -1) {
+  const found = await deleteSubmission(id);
+  if (!found) {
     res.status(404).json({ error: "Introuvable" });
     return;
   }
-  all.splice(idx, 1);
-  writeSubmissions(all);
+
   req.log.info({ id }, "Submission deleted");
   res.json({ ok: true });
 });

@@ -394,7 +394,19 @@ export default function Admin() {
                 <h2 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.6rem", color: "#0D0D0D", margin: "0 0 10px" }}>{selected.entreprise}</h2>
                 <StatusDropdown current={selected.status ?? "Nouveau"} onSelect={st => updateStatus(selected.id, st)} />
               </div>
-              <button onClick={() => setSelected(null)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "rgba(13,13,13,0.3)", lineHeight: 1 }}>×</button>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                {(selected.status === "Converti" || selected.status === "Non qualifié") && (
+                  <button
+                    onClick={() => deleteSubmission(selected.id)}
+                    style={{ background: "none", border: "1px solid rgba(180,50,50,0.35)", color: "rgba(180,50,50,0.7)", fontSize: "10px", letterSpacing: "0.1em", cursor: "pointer", padding: "5px 12px", fontFamily: "'Inter', sans-serif", transition: "all 0.15s" }}
+                    onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(180,50,50,0.07)"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(180,50,50,0.6)"; }}
+                    onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "none"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(180,50,50,0.35)"; }}
+                  >
+                    Supprimer
+                  </button>
+                )}
+                <button onClick={() => setSelected(null)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "rgba(13,13,13,0.3)", lineHeight: 1 }}>×</button>
+              </div>
             </div>
             {[
               ["Type de vêtements", selected.type || "—"],

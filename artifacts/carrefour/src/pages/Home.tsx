@@ -728,7 +728,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="bg-white rounded px-3 py-2">
-              <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-8 w-auto object-contain" />
+              <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-14 w-auto object-contain" />
             </div>
             <div className="flex flex-col items-start gap-1">
               <div className="bg-[#1a1a1a] rounded px-3 py-2">

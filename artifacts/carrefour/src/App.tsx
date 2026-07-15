@@ -28,7 +28,8 @@ function MdsCredit() {
   if (location.startsWith("/admin")) return null;
   return (
     <div style={{
-      background: "#0D0D0D",
+      background: "#FAF8F5",
+      borderTop: "2px solid #B8924A",
       padding: "10px 24px",
       display: "flex",
       alignItems: "center",
@@ -40,7 +41,7 @@ function MdsCredit() {
         fontSize: "10px",
         letterSpacing: "0.18em",
         textTransform: "uppercase",
-        color: "rgba(255,255,255,0.35)",
+        color: "#0D0D0D",
       }}>
         Propulsé par
       </span>
@@ -48,15 +49,15 @@ function MdsCredit() {
         href="https://agmds.com"
         target="_blank"
         rel="noopener noreferrer"
-        style={{ display: "flex", alignItems: "center", opacity: 0.7, transition: "opacity 0.2s" }}
+        style={{ display: "flex", alignItems: "center", opacity: 0.8, transition: "opacity 0.2s" }}
         onMouseEnter={e => (e.currentTarget.style.opacity = "1")}
-        onMouseLeave={e => (e.currentTarget.style.opacity = "0.7")}
+        onMouseLeave={e => (e.currentTarget.style.opacity = "0.8")}
         title="MDS Marketing"
       >
         <img
           src="/mds-marketing-logo.jpg"
           alt="MDS Marketing"
-          style={{ height: "22px", width: "auto", display: "block", filter: "brightness(0) invert(1)" }}
+          style={{ height: "22px", width: "auto", display: "block" }}
         />
       </a>
     </div>

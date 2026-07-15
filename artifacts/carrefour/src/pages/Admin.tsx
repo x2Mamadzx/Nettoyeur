@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
+import logoImg from "@assets/IMG_DB5E1E6938D7-1_1783551053605.jpeg";
 
 type Status = "Nouveau" | "Contacté" | "Qualifié" | "Non qualifié" | "Converti";
 
@@ -244,7 +245,7 @@ export default function Admin() {
       <div style={{ fontFamily: "'Inter', sans-serif", background: "#FAF8F5", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
         {/* Top bar */}
         <div style={{ padding: "1.25rem 2rem", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid rgba(13,13,13,0.07)" }}>
-          <img src="/gus-logo.webp" alt="Nettoyeur du Carrefour" style={{ height: "38px", width: "auto" }} />
+          <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "38px", width: "auto", objectFit: "contain" }} />
           <a href="https://agmds.com" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none", opacity: 0.7, transition: "opacity 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.opacity = "1")}
             onMouseLeave={e => (e.currentTarget.style.opacity = "0.7")}>

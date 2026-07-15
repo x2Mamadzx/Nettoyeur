@@ -138,13 +138,13 @@ export default function Admin() {
           <div>
             <p style={{ color: "#B8924A", fontSize: "9px", letterSpacing: "0.35em", textTransform: "uppercase", margin: "0 0 2px", fontFamily: "'Inter', sans-serif" }}>Nettoyeur du Carrefour</p>
             <h1 style={{ color: "white", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.75rem", margin: "0 0 4px", lineHeight: 1 }}>CRM</h1>
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "6px", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px", padding: "5px 10px 5px 8px" }}>
-              <img src="/mds-marketing-logo.jpg" alt="MDS Marketing" style={{ height: "32px", width: "auto", objectFit: "contain", borderRadius: "3px" }} />
+            <a href="https://agmds.com" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "6px", background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "4px", padding: "6px 12px 6px 8px", textDecoration: "none", transition: "background 0.2s" }} onMouseEnter={e => (e.currentTarget.style.background = "rgba(255,255,255,0.1)")} onMouseLeave={e => (e.currentTarget.style.background = "rgba(255,255,255,0.05)")}>
+              <img src="/mds-marketing-logo.jpg" alt="MDS Marketing" style={{ height: "38px", width: "auto", objectFit: "contain", borderRadius: "3px" }} />
               <div>
-                <p style={{ color: "rgba(255,255,255,0.35)", fontSize: "8.5px", letterSpacing: "0.2em", textTransform: "uppercase", margin: "0 0 1px", fontFamily: "'Inter', sans-serif" }}>Propulsé par</p>
-                <p style={{ color: "white", fontSize: "12px", fontWeight: 600, letterSpacing: "0.05em", margin: 0, fontFamily: "'Inter', sans-serif" }}>MDS Marketing</p>
+                <p style={{ color: "rgba(255,255,255,0.35)", fontSize: "8.5px", letterSpacing: "0.2em", textTransform: "uppercase", margin: "0 0 2px", fontFamily: "'Inter', sans-serif" }}>Propulsé par</p>
+                <p style={{ color: "white", fontSize: "13px", fontWeight: 600, letterSpacing: "0.05em", margin: 0, fontFamily: "'Inter', sans-serif" }}>MDS Marketing</p>
               </div>
-            </div>
+            </a>
           </div>
         </div>
         <button onClick={logout} style={{ background: "none", border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.5)", padding: "8px 16px", fontSize: "12px", cursor: "pointer", fontFamily: "'Inter', sans-serif" }}>

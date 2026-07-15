@@ -23,14 +23,17 @@ const STATUS_ORDER: Record<Status, number> = {
   Nouveau: 0, Contacté: 1, Qualifié: 2, "Non qualifié": 3, Perdu: 4, Converti: 5,
 };
 
-const STATUS_STYLE: Record<Status, { bg: string; text: string; border: string }> = {
-  Nouveau:        { bg: "rgba(184,146,74,0.08)",  text: "#B8924A",  border: "#B8924A" },
-  Contacté:       { bg: "rgba(74,126,184,0.08)",  text: "#3A6EA8",  border: "#3A6EA8" },
-  Qualifié:       { bg: "rgba(58,140,92,0.08)",   text: "#2D7A52",  border: "#2D7A52" },
-  "Non qualifié": { bg: "rgba(130,130,130,0.08)", text: "#777777",  border: "#999999" },
-  Perdu:          { bg: "rgba(184,74,74,0.08)",   text: "#B84A4A",  border: "#B84A4A" },
-  Converti:       { bg: "rgba(45,90,61,0.1)",     text: "#1F5C3A",  border: "#1F5C3A" },
+const STATUS_STYLE: Record<Status, { bg: string; text: string }> = {
+  Nouveau:        { bg: "#B8924A", text: "#fff" },
+  Contacté:       { bg: "#3A6EA8", text: "#fff" },
+  Qualifié:       { bg: "#2D7A52", text: "#fff" },
+  "Non qualifié": { bg: "#888888", text: "#fff" },
+  Perdu:          { bg: "#B84A4A", text: "#fff" },
+  Converti:       { bg: "#1F5C3A", text: "#fff" },
 };
+
+const PROSPECT_TYPES = ["Restauration", "Corporatif", "Chantier / Atelier", "Médical / Santé", "Hôtellerie", "Autre"] as const;
+type ProspectType = typeof PROSPECT_TYPES[number];
 
 const TOKEN_KEY = "nc_admin_token";
 
@@ -39,67 +42,91 @@ function StatusBadge({ status }: { status: Status }) {
   return (
     <span style={{
       display: "inline-block",
-      padding: "3px 9px",
+      padding: "4px 10px",
       background: s.bg,
-      border: `1px solid ${s.border}`,
       color: s.text,
       fontSize: "9px",
-      fontWeight: 600,
+      fontWeight: 700,
       letterSpacing: "0.18em",
       textTransform: "uppercase",
       fontFamily: "'Inter', sans-serif",
       whiteSpace: "nowrap",
       borderRadius: 0,
+      lineHeight: "1.6",
     }}>
       {status}
     </span>
   );
 }
 
-function StatusDropdown({ current, onSelect }: { current: Status; onSelect: (s: Status) => void }) {
+function Dropdown<T extends string>({
+  trigger, options, current, onSelect, renderOption,
+}: {
+  trigger: React.ReactNode;
+  options: readonly T[];
+  current: T;
+  onSelect: (v: T) => void;
+  renderOption?: (v: T, active: boolean) => React.ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    function handler(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
-    }
-    document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    const h = (e: MouseEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", h);
+    return () => document.removeEventListener("mousedown", h);
   }, []);
-
   return (
     <div ref={ref} style={{ position: "relative", display: "inline-block" }}>
-      <button
-        onClick={e => { e.stopPropagation(); setOpen(o => !o); }}
-        style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", gap: "5px" }}
-      >
-        <StatusBadge status={current} />
-        <span style={{ color: "rgba(13,13,13,0.3)", fontSize: "9px" }}>▾</span>
+      <button onClick={e => { e.stopPropagation(); setOpen(o => !o); }}
+        style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", gap: "5px" }}>
+        {trigger}
+        <span style={{ color: "rgba(13,13,13,0.35)", fontSize: "9px", lineHeight: 1 }}>▾</span>
       </button>
       {open && (
-        <div style={{ position: "absolute", top: "calc(100% + 4px)", left: 0, zIndex: 50, background: "white", border: "1px solid rgba(13,13,13,0.1)", minWidth: "140px", boxShadow: "0 8px 24px rgba(13,13,13,0.12)" }}>
-          {STATUSES.map(s => (
-            <button
-              key={s}
-              onClick={e => { e.stopPropagation(); onSelect(s); setOpen(false); }}
-              style={{
-                display: "block", width: "100%", textAlign: "left", padding: "9px 14px",
-                background: s === current ? "#F7F3EC" : "white",
-                border: "none", cursor: "pointer", fontFamily: "'Inter', sans-serif",
-                fontSize: "11px", letterSpacing: "0.1em",
-                color: STATUS_STYLE[s].text,
-                fontWeight: s === current ? 600 : 400,
-              }}
-              onMouseEnter={e => { if (s !== current) (e.currentTarget as HTMLButtonElement).style.background = "#FDFBF9"; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = s === current ? "#F7F3EC" : "white"; }}
-            >
-              {s}
+        <div style={{ position: "absolute", top: "calc(100% + 4px)", left: 0, zIndex: 200, background: "white", border: "1px solid rgba(13,13,13,0.1)", minWidth: "160px", boxShadow: "0 8px 28px rgba(13,13,13,0.14)" }}>
+          {options.map(opt => (
+            <button key={opt} onClick={e => { e.stopPropagation(); onSelect(opt); setOpen(false); }}
+              style={{ display: "block", width: "100%", textAlign: "left", padding: "10px 14px", background: opt === current ? "#F7F3EC" : "white", border: "none", cursor: "pointer", fontFamily: "'Inter', sans-serif", fontSize: "12px", letterSpacing: "0.06em", color: "#0D0D0D", fontWeight: opt === current ? 600 : 400 }}
+              onMouseEnter={e => { if (opt !== current) (e.currentTarget as HTMLButtonElement).style.background = "#FDFBF9"; }}
+              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = opt === current ? "#F7F3EC" : "white"; }}>
+              {renderOption ? renderOption(opt, opt === current) : opt}
             </button>
           ))}
         </div>
       )}
     </div>
+  );
+}
+
+function StatusDropdown({ current, onSelect }: { current: Status; onSelect: (s: Status) => void }) {
+  return (
+    <Dropdown
+      trigger={<StatusBadge status={current} />}
+      options={STATUSES}
+      current={current}
+      onSelect={onSelect}
+      renderOption={(s, active) => (
+        <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+          <span style={{ display: "inline-block", width: "8px", height: "8px", background: STATUS_STYLE[s].bg, flexShrink: 0 }} />
+          <span style={{ color: active ? STATUS_STYLE[s].bg : "#0D0D0D" }}>{s}</span>
+        </span>
+      )}
+    />
+  );
+}
+
+function TypeDropdown({ current, onSelect }: { current: string; onSelect: (t: ProspectType) => void }) {
+  return (
+    <Dropdown
+      trigger={
+        <span style={{ fontSize: "12px", color: "#0D0D0D", fontFamily: "'Inter', sans-serif", borderBottom: "1px dashed rgba(13,13,13,0.25)", paddingBottom: "1px" }}>
+          {current || "—"}
+        </span>
+      }
+      options={PROSPECT_TYPES}
+      current={current as ProspectType}
+      onSelect={onSelect}
+    />
   );
 }
 
@@ -173,9 +200,20 @@ export default function Admin() {
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
         body: JSON.stringify({ status }),
       });
-    } catch {
-      // silent
-    }
+    } catch { /* silent */ }
+  }
+
+  async function updateType(id: string, type: ProspectType) {
+    if (!token) return;
+    setSubmissions(prev => prev.map(s => s.id === id ? { ...s, type } : s));
+    if (selected?.id === id) setSelected(prev => prev ? { ...prev, type } : null);
+    try {
+      await fetch(`/api/admin/submissions/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ type }),
+      });
+    } catch { /* silent */ }
   }
 
   function logout() {
@@ -262,7 +300,7 @@ export default function Admin() {
           {STATUSES.slice(0, 3).map(s => (
             <div key={s} style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", padding: "1.25rem 1.75rem", minWidth: "100px", flex: 1 }}>
               <p style={{ color: "rgba(13,13,13,0.45)", fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", margin: "0 0 4px" }}>{s}</p>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", fontWeight: 400, color: STATUS_STYLE[s].text, margin: 0 }}>{counts[s] ?? 0}</p>
+              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", fontWeight: 400, color: STATUS_STYLE[s].bg, margin: 0 }}>{counts[s] ?? 0}</p>
             </div>
           ))}
         </div>
@@ -323,7 +361,9 @@ export default function Admin() {
                       </td>
                       <td style={{ padding: "11px 16px", color: "rgba(13,13,13,0.5)", whiteSpace: "nowrap", cursor: "pointer" }} onClick={() => setSelected(s)}>{fmt(s.date)}</td>
                       <td style={{ padding: "11px 16px", fontWeight: 500, color: "#0D0D0D", cursor: "pointer" }} onClick={() => setSelected(s)}>{s.entreprise}</td>
-                      <td style={{ padding: "11px 16px", color: "rgba(13,13,13,0.7)", cursor: "pointer" }} onClick={() => setSelected(s)}>{s.type}</td>
+                      <td style={{ padding: "11px 16px" }} onClick={e => e.stopPropagation()}>
+                        <TypeDropdown current={s.type} onSelect={t => updateType(s.id, t)} />
+                      </td>
                       <td style={{ padding: "11px 16px", color: "#0D0D0D", cursor: "pointer" }} onClick={() => setSelected(s)}>{s.contact}</td>
                       <td style={{ padding: "11px 16px", cursor: "pointer" }} onClick={() => setSelected(s)}>
                         <a href={`mailto:${s.email}`} onClick={e => e.stopPropagation()} style={{ color: "#B8924A", textDecoration: "none" }}>{s.email}</a>
@@ -351,8 +391,11 @@ export default function Admin() {
               </div>
               <button onClick={() => setSelected(null)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "rgba(13,13,13,0.3)", lineHeight: 1 }}>×</button>
             </div>
+            <div style={{ borderTop: "1px solid rgba(13,13,13,0.06)", padding: "0.875rem 0", display: "grid", gridTemplateColumns: "150px 1fr", gap: "1rem", alignItems: "center" }}>
+              <span style={{ fontSize: "11px", color: "rgba(13,13,13,0.4)", textTransform: "uppercase", letterSpacing: "0.15em" }}>Type de vêtements</span>
+              <TypeDropdown current={selected.type} onSelect={t => updateType(selected.id, t)} />
+            </div>
             {[
-              ["Type de vêtements", selected.type],
               ["Nombre d'employés", selected.employes || "—"],
               ["Fréquence souhaitée", selected.frequence || "—"],
               ["Contact", selected.contact],

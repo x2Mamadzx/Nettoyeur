@@ -89,24 +89,44 @@ router.get("/admin/submissions", verifyToken, (_req: Request, res: Response) => 
   res.json(withStatus);
 });
 
+const VALID_TYPES = ["Restauration", "Corporatif", "Chantier / Atelier", "Médical / Santé", "Hôtellerie", "Autre"] as const;
+const EDITABLE_FIELDS = ["status", "type"] as const;
+
 router.patch("/admin/submissions/:id", verifyToken, (req: Request, res: Response) => {
   const { id } = req.params;
-  const { status } = req.body as { status: string };
-  if (!VALID_STATUSES.includes(status as typeof VALID_STATUSES[number])) {
-    res.status(400).json({ error: "Statut invalide" });
-    return;
-  }
+  const body = req.body as Record<string, string>;
   const all = readSubmissions() as Array<Record<string, string>>;
   const idx = all.findIndex(s => s.id === id);
   if (idx === -1) {
     res.status(404).json({ error: "Introuvable" });
     return;
   }
-  all[idx] = { ...all[idx], status };
+  const updates: Record<string, string> = {};
+  if (body.status !== undefined) {
+    if (!VALID_STATUSES.includes(body.status as typeof VALID_STATUSES[number])) {
+      res.status(400).json({ error: "Statut invalide" });
+      return;
+    }
+    updates.status = body.status;
+  }
+  if (body.type !== undefined) {
+    if (!VALID_TYPES.includes(body.type as typeof VALID_TYPES[number])) {
+      res.status(400).json({ error: "Type invalide" });
+      return;
+    }
+    updates.type = body.type;
+  }
+  if (Object.keys(updates).length === 0) {
+    res.status(400).json({ error: "Aucun champ valide à modifier" });
+    return;
+  }
+  all[idx] = { ...all[idx], ...updates };
   writeSubmissions(all);
-  req.log.info({ id, status }, "Submission status updated");
+  req.log.info({ id, ...updates }, "Submission updated");
   res.json({ ok: true });
 });
+
+void EDITABLE_FIELDS;
 
 export { verifyToken };
 export default router;

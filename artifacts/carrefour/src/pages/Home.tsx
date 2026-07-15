@@ -649,7 +649,7 @@ export default function Home() {
               </motion.a>
               <div className="mt-5 flex flex-col items-start gap-3">
                 <a
-                  href="https://www.google.com/maps/search/8585+Bd+Lacroix+Saint-Georges+QC+G5Y+5L6"
+                  href="https://www.google.com/maps/search/?api=1&query=Nettoyeur+du+Carrefour,+8585+Bd+Lacroix,+Saint-Georges,+QC+G5Y+5L6"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#0D0D0D]/20 text-sm font-light text-[#0D0D0D]/65 hover:text-[#B8924A] hover:border-[#B8924A] transition-colors duration-300"

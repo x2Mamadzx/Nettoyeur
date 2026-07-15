@@ -26,7 +26,7 @@ const stagger = {
 };
 
 const GOOGLE_MAPS_URL =
-  "https://www.google.com/maps/search/Carrefour+Saint-Georges+Saint-Georges-de-Beauce";
+  "https://www.google.com/maps/search/?api=1&query=Nettoyeur+du+Carrefour,+8585+Bd+Lacroix,+Saint-Georges,+QC+G5Y+5L6";
 
 export default function Deposer() {
   const [, setLocation] = useLocation();

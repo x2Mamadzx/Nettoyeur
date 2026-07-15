@@ -389,9 +389,9 @@ export default function Admin() {
             <div
               style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 101, background: "white", borderTopLeftRadius: "20px", borderTopRightRadius: "20px", maxHeight: "88vh", overflowY: "auto", overscrollBehavior: "contain", boxShadow: "0 -8px 40px rgba(13,13,13,0.2)", transform: `translateY(${sheetDragY}px)`, transition: sheetSnapping ? "transform 0.25s cubic-bezier(0.32,0,0.67,0)" : "none" }}
             >
-              {/* Handle — touch here to swipe-dismiss */}
+              {/* Handle — large touch zone to swipe-dismiss */}
               <div
-                style={{ display: "flex", justifyContent: "center", padding: "14px 0 6px", cursor: "grab", touchAction: "none" }}
+                style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "14px 0 14px", cursor: "grab", touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }}
                 onTouchStart={e => {
                   dragStartY.current = e.touches[0].clientY;
                   setSheetSnapping(false);
@@ -413,7 +413,8 @@ export default function Admin() {
                   }
                 }}
               >
-                <div style={{ width: "40px", height: "4px", background: "rgba(13,13,13,0.15)", borderRadius: "2px" }} />
+                <div style={{ width: "44px", height: "4px", background: "rgba(13,13,13,0.15)", borderRadius: "2px" }} />
+                <div style={{ marginTop: "10px", fontSize: "9px", color: "rgba(13,13,13,0.2)", letterSpacing: "0.15em", fontFamily: "'Inter', sans-serif", textTransform: "uppercase", userSelect: "none" }}>glisser pour fermer</div>
               </div>
 
               <div style={{ padding: "0.875rem 1.5rem 2rem" }}>

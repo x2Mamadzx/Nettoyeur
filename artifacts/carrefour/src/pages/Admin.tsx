@@ -140,7 +140,6 @@ export default function Admin() {
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [fetching, setFetching] = useState(false);
   const [selected, setSelected] = useState<Submission | null>(null);
-  const [filter, setFilter] = useState<Status | "Tous">("Tous");
 
   useEffect(() => {
     if (token) loadSubmissions(token);
@@ -227,16 +226,6 @@ export default function Admin() {
     return d.toLocaleDateString("fr-CA", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
   }
 
-  const sorted = [...submissions].sort((a, b) => {
-    const so = STATUS_ORDER[a.status ?? "Nouveau"] - STATUS_ORDER[b.status ?? "Nouveau"];
-    if (so !== 0) return so;
-    return new Date(b.date).getTime() - new Date(a.date).getTime();
-  });
-
-  const filtered = filter === "Tous" ? sorted : sorted.filter(s => s.status === filter);
-
-  const counts: Record<string, number> = { Tous: submissions.length };
-  for (const s of STATUSES) counts[s] = submissions.filter(x => x.status === s).length;
 
   if (!token) {
     return (
@@ -290,93 +279,73 @@ export default function Admin() {
         </button>
       </div>
 
-      <div style={{ padding: "2rem", maxWidth: "1200px", margin: "0 auto" }}>
-        {/* Stats row */}
-        <div style={{ display: "flex", gap: "1rem", marginBottom: "2rem", flexWrap: "wrap" }}>
-          <div style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", padding: "1.25rem 1.75rem", minWidth: "120px" }}>
-            <p style={{ color: "rgba(13,13,13,0.45)", fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", margin: "0 0 4px" }}>Total</p>
-            <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", fontWeight: 400, color: "#B8924A", margin: 0 }}>{submissions.length}</p>
-          </div>
-          {STATUSES.slice(0, 3).map(s => (
-            <div key={s} style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", padding: "1.25rem 1.75rem", minWidth: "100px", flex: 1 }}>
-              <p style={{ color: "rgba(13,13,13,0.45)", fontSize: "10px", letterSpacing: "0.25em", textTransform: "uppercase", margin: "0 0 4px" }}>{s}</p>
-              <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "2rem", fontWeight: 400, color: STATUS_STYLE[s].bg, margin: 0 }}>{counts[s] ?? 0}</p>
-            </div>
-          ))}
+      {/* Pipeline board */}
+      <div style={{ padding: "1.5rem 2rem", overflowX: "auto" }}>
+        {/* Summary bar */}
+        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "1.5rem" }}>
+          <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "#0D0D0D", fontWeight: 400 }}>
+            {submissions.length} prospect{submissions.length !== 1 ? "s" : ""}
+          </span>
+          {fetching && <span style={{ fontSize: "12px", color: "rgba(13,13,13,0.4)" }}>Chargement…</span>}
         </div>
 
-        {/* Filter tabs */}
-        <div style={{ display: "flex", gap: "0", marginBottom: "1.5rem", flexWrap: "wrap", borderBottom: "1px solid rgba(13,13,13,0.08)" }}>
-          {(["Tous", ...STATUSES] as const).map(tab => {
-            const active = filter === tab;
+        {/* Kanban columns */}
+        <div style={{ display: "flex", gap: "12px", alignItems: "flex-start", minWidth: "max-content" }}>
+          {STATUSES.map((status, colIdx) => {
+            const cards = submissions
+              .filter(s => (s.status ?? "Nouveau") === status)
+              .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+            const nextStatus = STATUSES[colIdx + 1];
+            const col = STATUS_STYLE[status];
             return (
-              <button key={tab} onClick={() => setFilter(tab as Status | "Tous")}
-                style={{
-                  padding: "10px 16px",
-                  background: "none",
-                  border: "none",
-                  borderBottom: active ? "2px solid #B8924A" : "2px solid transparent",
-                  cursor: "pointer",
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "11px",
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase",
-                  color: active ? "#B8924A" : "rgba(13,13,13,0.45)",
-                  fontWeight: active ? 600 : 400,
-                  whiteSpace: "nowrap",
-                  marginBottom: "-1px",
-                  transition: "color 0.15s",
-                }}>
-                {tab} {counts[tab] !== undefined && counts[tab] > 0 ? <span style={{ opacity: 0.6, fontSize: "10px" }}>({counts[tab]})</span> : ""}
-              </button>
+              <div key={status} style={{ width: "210px", flexShrink: 0 }}>
+                {/* Column header */}
+                <div style={{ borderTop: `3px solid ${col.bg}`, background: "white", border: `1px solid rgba(13,13,13,0.08)`, borderTopColor: col.bg, borderTopWidth: "3px", padding: "12px 14px", marginBottom: "8px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.18em", textTransform: "uppercase", color: col.bg, fontFamily: "'Inter', sans-serif" }}>{status}</span>
+                  <span style={{ background: col.bg, color: "white", fontSize: "10px", fontWeight: 700, padding: "2px 7px", fontFamily: "'Inter', sans-serif", minWidth: "20px", textAlign: "center" }}>{cards.length}</span>
+                </div>
+
+                {/* Cards */}
+                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                  {cards.map(s => (
+                    <div key={s.id}
+                      onClick={() => setSelected(s)}
+                      style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", borderLeft: `3px solid ${col.bg}`, padding: "14px", cursor: "pointer", transition: "box-shadow 0.15s" }}
+                      onMouseEnter={e => (e.currentTarget.style.boxShadow = "0 4px 16px rgba(13,13,13,0.1)")}
+                      onMouseLeave={e => (e.currentTarget.style.boxShadow = "none")}
+                    >
+                      <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1rem", fontWeight: 500, color: "#0D0D0D", margin: "0 0 4px", lineHeight: 1.3 }}>{s.entreprise}</p>
+                      <p style={{ fontSize: "10px", color: "rgba(13,13,13,0.45)", margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "'Inter', sans-serif" }}>{s.type}</p>
+                      <p style={{ fontSize: "11px", color: "rgba(13,13,13,0.6)", margin: "0 0 2px", fontFamily: "'Inter', sans-serif" }}>{s.contact}</p>
+                      {s.telephone && <p style={{ fontSize: "11px", color: "rgba(13,13,13,0.45)", margin: "0 0 8px", fontFamily: "'Inter', sans-serif" }}>{s.telephone}</p>}
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "8px", paddingTop: "8px", borderTop: "1px solid rgba(13,13,13,0.06)" }}>
+                        <span style={{ fontSize: "9px", color: "rgba(13,13,13,0.3)", fontFamily: "'Inter', sans-serif" }}>
+                          {new Date(s.date).toLocaleDateString("fr-CA", { month: "short", day: "numeric" })}
+                        </span>
+                        {nextStatus && (
+                          <button
+                            onClick={e => { e.stopPropagation(); updateStatus(s.id, nextStatus); }}
+                            title={`Avancer → ${nextStatus}`}
+                            style={{ background: "none", border: `1px solid ${col.bg}`, color: col.bg, fontSize: "10px", cursor: "pointer", padding: "2px 8px", fontFamily: "'Inter', sans-serif", letterSpacing: "0.05em", lineHeight: "1.6" }}
+                            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = col.bg; (e.currentTarget as HTMLButtonElement).style.color = "white"; }}
+                            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "none"; (e.currentTarget as HTMLButtonElement).style.color = col.bg; }}
+                          >
+                            {nextStatus} →
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                  {cards.length === 0 && (
+                    <div style={{ border: "1px dashed rgba(13,13,13,0.12)", padding: "20px", textAlign: "center" }}>
+                      <span style={{ fontSize: "10px", color: "rgba(13,13,13,0.25)", fontFamily: "'Inter', sans-serif", letterSpacing: "0.1em" }}>vide</span>
+                    </div>
+                  )}
+                </div>
+              </div>
             );
           })}
         </div>
-
-        {/* Table */}
-        {fetching ? (
-          <p style={{ color: "rgba(13,13,13,0.4)", fontSize: "14px" }}>Chargement…</p>
-        ) : filtered.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "4rem", color: "rgba(13,13,13,0.35)", fontSize: "14px" }}>Aucune soumission dans cette catégorie.</div>
-        ) : (
-          <div style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", overflow: "hidden" }}>
-            <div style={{ overflowX: "auto" }}>
-              <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
-                <thead>
-                  <tr style={{ borderBottom: "2px solid rgba(13,13,13,0.08)", background: "#F7F4EF" }}>
-                    {["Statut", "Date", "Entreprise", "Type", "Contact", "Courriel", "Téléphone", "Notes"].map(h => (
-                      <th key={h} style={{ padding: "12px 16px", textAlign: "left", fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(13,13,13,0.45)", fontWeight: 500, whiteSpace: "nowrap" }}>{h}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {filtered.map((s, i) => (
-                    <tr key={s.id}
-                      style={{ borderBottom: "1px solid rgba(13,13,13,0.05)", background: i % 2 === 0 ? "white" : "#FDFBF9", transition: "background 0.15s" }}
-                      onMouseEnter={e => (e.currentTarget.style.background = "#F7F3EC")}
-                      onMouseLeave={e => (e.currentTarget.style.background = i % 2 === 0 ? "white" : "#FDFBF9")}
-                    >
-                      <td style={{ padding: "11px 16px" }} onClick={e => e.stopPropagation()}>
-                        <StatusDropdown current={s.status ?? "Nouveau"} onSelect={st => updateStatus(s.id, st)} />
-                      </td>
-                      <td style={{ padding: "11px 16px", color: "rgba(13,13,13,0.5)", whiteSpace: "nowrap", cursor: "pointer" }} onClick={() => setSelected(s)}>{fmt(s.date)}</td>
-                      <td style={{ padding: "11px 16px", fontWeight: 500, color: "#0D0D0D", cursor: "pointer" }} onClick={() => setSelected(s)}>{s.entreprise}</td>
-                      <td style={{ padding: "11px 16px" }} onClick={e => e.stopPropagation()}>
-                        <TypeDropdown current={s.type} onSelect={t => updateType(s.id, t)} />
-                      </td>
-                      <td style={{ padding: "11px 16px", color: "#0D0D0D", cursor: "pointer" }} onClick={() => setSelected(s)}>{s.contact}</td>
-                      <td style={{ padding: "11px 16px", cursor: "pointer" }} onClick={() => setSelected(s)}>
-                        <a href={`mailto:${s.email}`} onClick={e => e.stopPropagation()} style={{ color: "#B8924A", textDecoration: "none" }}>{s.email}</a>
-                      </td>
-                      <td style={{ padding: "11px 16px", color: "rgba(13,13,13,0.6)", cursor: "pointer" }} onClick={() => setSelected(s)}>{s.telephone || "—"}</td>
-                      <td style={{ padding: "11px 16px", color: "rgba(13,13,13,0.5)", maxWidth: "180px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", cursor: "pointer" }} onClick={() => setSelected(s)}>{s.notes || "—"}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Detail modal */}

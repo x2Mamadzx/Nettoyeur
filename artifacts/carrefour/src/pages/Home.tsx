@@ -313,7 +313,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.3 }}
-            className="absolute bottom-12 flex gap-8 md:gap-16 text-white/60"
+            className="absolute bottom-8 sm:bottom-12 left-0 right-0 flex flex-wrap justify-center gap-x-6 sm:gap-x-10 md:gap-x-16 gap-y-3 px-6 text-white/60"
           >
             {([
               [<CountUp end={30} suffix="+" />, "Années d'expérience"],

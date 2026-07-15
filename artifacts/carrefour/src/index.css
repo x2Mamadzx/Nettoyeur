@@ -248,6 +248,14 @@
   }
 }
 
+/* ── Services page: single-column on mobile ── */
+@media (max-width: 767px) {
+  .service-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+  }
+}
+
 /* ── Premium nav underline ── */
 .nav-link-underline {
   position: relative;

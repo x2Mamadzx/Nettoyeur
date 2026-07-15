@@ -310,7 +310,7 @@ export default function Soumission() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={stagger}
-              style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "2rem", textAlign: "center" }}
+              style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "clamp(0.75rem, 3vw, 2rem)", textAlign: "center" }}
             >
               {WHY.map((w) => (
                 <motion.div key={w.label} variants={fadeUp} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.75rem" }}>

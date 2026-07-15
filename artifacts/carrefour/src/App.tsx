@@ -56,7 +56,7 @@ function MdsCredit() {
         <img
           src="/mds-marketing-logo.jpg"
           alt="MDS Marketing"
-          style={{ height: "22px", width: "auto", display: "block" }}
+          style={{ height: "22px", width: "auto", display: "block", filter: "brightness(0) invert(1)" }}
         />
       </a>
     </div>

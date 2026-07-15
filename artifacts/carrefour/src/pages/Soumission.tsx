@@ -69,6 +69,22 @@ const IconPeople = () => (
     <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
   </svg>
 );
+const IconTextile = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 3h18v4H3z"/>
+    <path d="M3 7v14h18V7"/>
+    <path d="M9 7v14M15 7v14"/>
+    <path d="M3 12h18M3 17h18"/>
+  </svg>
+);
+const IconTruck = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="1" y="3" width="15" height="13" rx="1"/>
+    <path d="M16 8h4l3 5v4h-7V8z"/>
+    <circle cx="5.5" cy="18.5" r="2.5"/>
+    <circle cx="18.5" cy="18.5" r="2.5"/>
+  </svg>
+);
 
 const SERVICES_ENTERPRISE = [
   {
@@ -90,6 +106,16 @@ const SERVICES_ENTERPRISE = [
     Icon: IconWash,
     title: "Buanderie en volume",
     desc: "Linge, draps et serviettes traités en grande quantité pour hôtels, spas et cliniques, selon un horaire régulier.",
+  },
+  {
+    Icon: IconTextile,
+    title: "Textiles commerciaux",
+    desc: "Nappes, serviettes de table, draps et uniformes pour restaurants, hôtels, spas et établissements de santé. Traitement soigné, retour rapide.",
+  },
+  {
+    Icon: IconTruck,
+    title: "Cueillette et livraison",
+    desc: "Nous venons chercher vos textiles directement à votre établissement et vous les retournons propres, pliés et prêts à l'usage, selon votre calendrier.",
   },
 ];
 

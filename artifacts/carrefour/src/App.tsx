@@ -23,6 +23,46 @@ function ScrollToTop() {
   return null;
 }
 
+function MdsCredit() {
+  const [location] = useLocation();
+  if (location.startsWith("/admin")) return null;
+  return (
+    <div style={{
+      background: "#0D0D0D",
+      padding: "10px 24px",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "10px",
+    }}>
+      <span style={{
+        fontFamily: "'Inter', sans-serif",
+        fontSize: "10px",
+        letterSpacing: "0.18em",
+        textTransform: "uppercase",
+        color: "rgba(255,255,255,0.35)",
+      }}>
+        Propulsé par
+      </span>
+      <a
+        href="https://agmds.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ display: "flex", alignItems: "center", opacity: 0.7, transition: "opacity 0.2s" }}
+        onMouseEnter={e => (e.currentTarget.style.opacity = "1")}
+        onMouseLeave={e => (e.currentTarget.style.opacity = "0.7")}
+        title="MDS Marketing"
+      >
+        <img
+          src="/mds-marketing-logo.jpg"
+          alt="MDS Marketing"
+          style={{ height: "22px", width: "auto", display: "block" }}
+        />
+      </a>
+    </div>
+  );
+}
+
 function AnimatedRoutes() {
   const [location] = useLocation();
 
@@ -57,6 +97,7 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <ScrollToTop />
           <AnimatedRoutes />
+          <MdsCredit />
         </WouterRouter>
         <Toaster />
       </TooltipProvider>

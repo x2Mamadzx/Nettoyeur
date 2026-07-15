@@ -289,20 +289,20 @@ export default function Admin() {
         </div>
 
         {/* ── Stats strip ── */}
-        <div style={{ background: "#0D0D0D", paddingBottom: "0.875rem", paddingLeft: "1.25rem", paddingRight: "1.25rem" }}>
-          <div style={{ display: "flex", gap: "8px", overflowX: "auto", paddingBottom: "2px" }}>
-            <div style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", padding: "8px 14px", flexShrink: 0, textAlign: "center", minWidth: "52px" }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.4rem", color: "#B8924A", lineHeight: 1 }}>{submissions.length}</div>
-              <div style={{ fontSize: "8px", color: "rgba(255,255,255,0.35)", letterSpacing: "0.15em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "2px" }}>Total</div>
+        <div style={{ background: "#0D0D0D", paddingBottom: "0.875rem", paddingLeft: "1rem", paddingRight: "1rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
+            <div style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", padding: "10px 8px", textAlign: "center" }}>
+              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", color: "#B8924A", lineHeight: 1 }}>{submissions.length}</div>
+              <div style={{ fontSize: "8px", color: "rgba(255,255,255,0.4)", letterSpacing: "0.15em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "3px" }}>Total</div>
             </div>
             {STATUSES.map(s => {
               const count = submissions.filter(x => (x.status ?? "Nouveau") === s).length;
               return (
-                <div key={s} style={{ background: "rgba(255,255,255,0.06)", border: `1px solid rgba(255,255,255,0.1)`, borderTop: `2px solid ${STATUS_STYLE[s].bg}`, borderRadius: "4px", padding: "8px 12px", flexShrink: 0, textAlign: "center", minWidth: "52px", cursor: "pointer", transition: "background 0.15s" }}
+                <div key={s} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderTop: `2px solid ${STATUS_STYLE[s].bg}`, borderRadius: "4px", padding: "10px 8px", textAlign: "center", cursor: "pointer" }}
                   onClick={() => setActiveTab(s)}
                 >
-                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.4rem", color: "white", lineHeight: 1 }}>{count}</div>
-                  <div style={{ fontSize: "8px", color: STATUS_STYLE[s].bg, letterSpacing: "0.12em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "2px", fontWeight: 700 }}>{s.split(" ")[0]}</div>
+                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", color: "white", lineHeight: 1 }}>{count}</div>
+                  <div style={{ fontSize: "8px", color: STATUS_STYLE[s].bg, letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "3px", fontWeight: 700 }}>{s.split(" ")[0]}</div>
                 </div>
               );
             })}
@@ -310,16 +310,16 @@ export default function Admin() {
         </div>
 
         {/* ── Tab bar ── */}
-        <div style={{ background: "white", borderBottom: "1px solid rgba(13,13,13,0.08)", display: "flex", overflowX: "auto", flexShrink: 0 }}>
+        <div style={{ background: "white", borderBottom: "1px solid rgba(13,13,13,0.08)", display: "flex", flexShrink: 0 }}>
           {STATUSES.map(s => {
             const count = submissions.filter(x => (x.status ?? "Nouveau") === s).length;
             const active = s === activeTab;
             return (
               <button key={s} onClick={() => setActiveTab(s)}
-                style={{ flex: "0 0 auto", padding: "13px 16px", background: "none", border: "none", borderBottom: active ? `3px solid ${STATUS_STYLE[s].bg}` : "3px solid transparent", cursor: "pointer", fontFamily: "'Inter', sans-serif", fontSize: "11px", fontWeight: active ? 700 : 400, color: active ? STATUS_STYLE[s].bg : "rgba(13,13,13,0.45)", letterSpacing: "0.08em", textTransform: "uppercase", whiteSpace: "nowrap", display: "flex", alignItems: "center", gap: "6px", transition: "color 0.15s" }}>
-                {s}
+                style={{ flex: 1, minWidth: 0, padding: "11px 4px", background: "none", border: "none", borderBottom: active ? `3px solid ${STATUS_STYLE[s].bg}` : "3px solid transparent", cursor: "pointer", fontFamily: "'Inter', sans-serif", fontSize: "9px", fontWeight: active ? 700 : 400, color: active ? STATUS_STYLE[s].bg : "rgba(13,13,13,0.4)", letterSpacing: "0.05em", textTransform: "uppercase", display: "flex", flexDirection: "column", alignItems: "center", gap: "3px", transition: "color 0.15s" }}>
+                <span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", width: "100%", textAlign: "center" }}>{s}</span>
                 {count > 0 && (
-                  <span style={{ background: active ? STATUS_STYLE[s].bg : "rgba(13,13,13,0.1)", color: active ? "white" : "rgba(13,13,13,0.5)", borderRadius: "10px", fontSize: "9px", fontWeight: 700, padding: "1px 6px", lineHeight: "1.6" }}>
+                  <span style={{ background: active ? STATUS_STYLE[s].bg : "rgba(13,13,13,0.1)", color: active ? "white" : "rgba(13,13,13,0.45)", borderRadius: "8px", fontSize: "8px", fontWeight: 700, padding: "0px 5px", lineHeight: "1.7" }}>
                     {count}
                   </span>
                 )}

@@ -34,11 +34,10 @@ function MdsCredit() {
       title="MDS Marketing"
       style={{
         background: "#FAF8F5",
-        padding: "10px 24px",
+        padding: "10px 32px",
         display: "flex",
         alignItems: "center",
-        justifyContent: "center",
-        gap: "10px",
+        justifyContent: "space-between",
         textDecoration: "none",
         opacity: 0.85,
         transition: "opacity 0.2s",
@@ -50,17 +49,37 @@ function MdsCredit() {
       <span style={{
         fontFamily: "'Inter', sans-serif",
         fontSize: "10px",
-        letterSpacing: "0.18em",
+        letterSpacing: "0.22em",
         textTransform: "uppercase",
-        color: "#0D0D0D",
+        color: "rgba(13,13,13,0.2)",
       }}>
-        Propulsé par
+        Agence
       </span>
-      <img
-        src="/mds-marketing-logo.jpg"
-        alt="MDS Marketing"
-        style={{ height: "22px", width: "auto", display: "block" }}
-      />
+      <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+        <span style={{
+          fontFamily: "'Inter', sans-serif",
+          fontSize: "10px",
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: "#0D0D0D",
+        }}>
+          Propulsé par
+        </span>
+        <img
+          src="/mds-marketing-logo.jpg"
+          alt="MDS Marketing"
+          style={{ height: "28px", width: "auto", display: "block" }}
+        />
+      </span>
+      <span style={{
+        fontFamily: "'Inter', sans-serif",
+        fontSize: "10px",
+        letterSpacing: "0.22em",
+        textTransform: "uppercase",
+        color: "rgba(13,13,13,0.2)",
+      }}>
+        Marketing
+      </span>
     </a>
   );
 }

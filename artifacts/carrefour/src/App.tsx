@@ -11,6 +11,7 @@ import Services from "@/pages/Services";
 import Soumission from "@/pages/Soumission";
 import Formulaire from "@/pages/Formulaire";
 import ServiceDetail from "@/pages/ServiceDetail";
+import Admin from "@/pages/Admin";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +42,7 @@ function AnimatedRoutes() {
           <Route path="/services/:slug" component={ServiceDetail} />
           <Route path="/soumission" component={Soumission} />
           <Route path="/formulaire" component={Formulaire} />
+          <Route path="/admin" component={Admin} />
           <Route component={NotFound} />
         </Switch>
       </motion.div>

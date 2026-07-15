@@ -768,6 +768,7 @@ export default function Home() {
             <p className="text-[#B8924A]/70 text-xs tracking-wide italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
               La propreté, notre signature.
             </p>
+            <a href="/admin" style={{ color: "transparent", fontSize: "1px", userSelect: "none", display: "inline-block", width: "8px", height: "8px" }} aria-hidden="true">·</a>
           </div>
         </div>
       </footer>

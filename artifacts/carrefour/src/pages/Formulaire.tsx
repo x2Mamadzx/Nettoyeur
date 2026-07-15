@@ -161,12 +161,20 @@ export default function Formulaire() {
     }
   };
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     setSending(true);
-    setTimeout(() => {
+    try {
+      await fetch("/api/submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+    } catch {
+      // silent — submission is best-effort
+    } finally {
       setSending(false);
       setSubmitted(true);
-    }, 1400);
+    }
   };
 
   const setValue = (v: string) => setValues((prev) => ({ ...prev, [current.id]: v }));

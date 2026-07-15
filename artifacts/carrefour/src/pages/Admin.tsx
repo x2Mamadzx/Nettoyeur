@@ -134,9 +134,15 @@ export default function Admin() {
     <div style={{ fontFamily: "'Inter', sans-serif", background: "#FAF8F5", minHeight: "100vh" }}>
       {/* Header */}
       <div style={{ background: "#0D0D0D", padding: "1rem 2rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <div>
-          <span style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.3em", textTransform: "uppercase" }}>Nettoyeur du Carrefour</span>
-          <h1 style={{ color: "white", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.4rem", margin: "2px 0 0" }}>Soumissions</h1>
+        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+          <div>
+            <p style={{ color: "#B8924A", fontSize: "9px", letterSpacing: "0.35em", textTransform: "uppercase", margin: "0 0 2px", fontFamily: "'Inter', sans-serif" }}>Nettoyeur du Carrefour</p>
+            <h1 style={{ color: "white", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.75rem", margin: "0 0 4px", lineHeight: 1 }}>CRM</h1>
+            <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
+              <span style={{ color: "rgba(255,255,255,0.3)", fontSize: "10px", letterSpacing: "0.08em", fontFamily: "'Inter', sans-serif", fontWeight: 300 }}>Propulsé par</span>
+              <img src="/mds-marketing-logo.jpg" alt="MDS Marketing" style={{ height: "18px", width: "auto", objectFit: "contain", borderRadius: "2px" }} />
+            </div>
+          </div>
         </div>
         <button onClick={logout} style={{ background: "none", border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.5)", padding: "8px 16px", fontSize: "12px", cursor: "pointer", fontFamily: "'Inter', sans-serif" }}>
           Déconnexion

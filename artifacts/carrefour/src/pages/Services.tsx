@@ -64,7 +64,7 @@ const SERVICES = [
       "Collecte et livraison selon votre horaire",
       "Inventaire géré par notre équipe",
     ],
-    cta: { label: "Déposer un vêtement", path: "/deposer" },
+    cta: { label: "En savoir plus", path: "/soumission" },
     enterprise: false,
   },
   {

@@ -59,11 +59,14 @@ function verifyToken(req: Request, res: Response, next: NextFunction) {
   next();
 }
 
+const VALID_STATUSES = ["Nouveau", "Contacté", "Qualifié", "Non qualifié", "Perdu", "Converti"] as const;
+
 router.post("/submissions", (req: Request, res: Response) => {
   const body = req.body as Record<string, string>;
   const entry = {
     id: Date.now().toString(),
     date: new Date().toISOString(),
+    status: "Nouveau",
     entreprise: body.entreprise ?? "",
     type: body.type ?? "",
     employes: body.employes ?? "",
@@ -81,8 +84,28 @@ router.post("/submissions", (req: Request, res: Response) => {
 });
 
 router.get("/admin/submissions", verifyToken, (_req: Request, res: Response) => {
-  const all = readSubmissions();
-  res.json(all);
+  const all = readSubmissions() as Array<Record<string, string>>;
+  const withStatus = all.map(s => ({ status: "Nouveau", ...s }));
+  res.json(withStatus);
+});
+
+router.patch("/admin/submissions/:id", verifyToken, (req: Request, res: Response) => {
+  const { id } = req.params;
+  const { status } = req.body as { status: string };
+  if (!VALID_STATUSES.includes(status as typeof VALID_STATUSES[number])) {
+    res.status(400).json({ error: "Statut invalide" });
+    return;
+  }
+  const all = readSubmissions() as Array<Record<string, string>>;
+  const idx = all.findIndex(s => s.id === id);
+  if (idx === -1) {
+    res.status(404).json({ error: "Introuvable" });
+    return;
+  }
+  all[idx] = { ...all[idx], status };
+  writeSubmissions(all);
+  req.log.info({ id, status }, "Submission status updated");
+  res.json({ ok: true });
 });
 
 export { verifyToken };

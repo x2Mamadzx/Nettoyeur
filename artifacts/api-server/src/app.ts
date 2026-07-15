@@ -26,6 +26,11 @@ app.use(
   }),
 );
 app.use(cors());
+app.use((_req, res, next) => {
+  res.setHeader("X-Frame-Options", "SAMEORIGIN");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  next();
+});
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 

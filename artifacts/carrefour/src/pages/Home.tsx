@@ -80,7 +80,7 @@ function CursorFollower() {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 36 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 };
 const stagger = {
   hidden: {},
@@ -256,7 +256,7 @@ export default function Home() {
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.1, delay: 0.55, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
             className="text-white max-w-4xl mb-6"
             style={{
               fontFamily: "'Cormorant Garamond', serif",
@@ -367,7 +367,7 @@ export default function Home() {
                 key={s.title}
                 data-testid={`service-card-${s.slug}`}
                 variants={fadeUp}
-                whileHover={{ y: -6, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
+                whileHover={{ y: -6, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } }}
                 className="bg-white p-8 md:p-10 group hover:bg-[#0D0D0D] transition-colors duration-500 flex flex-col"
                 style={{ boxShadow: "0 0 0 rgba(0,0,0,0)" }}
               >
@@ -411,7 +411,7 @@ export default function Home() {
                 initial={{ scale: 1.12, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
                 className="absolute inset-0 w-full h-full object-cover object-center"
               />
               {/* Gold curtain wipe (slides right → left) */}
@@ -419,7 +419,7 @@ export default function Home() {
                 initial={{ scaleX: 1 }}
                 whileInView={{ scaleX: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.85, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
+                transition={{ duration: 0.85, delay: 0.15, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] }}
                 style={{ position: "absolute", inset: 0, background: "#B8924A", zIndex: 2, transformOrigin: "right", pointerEvents: "none" }}
               />
               {/* Thin dark edge fade */}
@@ -583,7 +583,7 @@ export default function Home() {
             initial={{ scale: 1.1, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
           />
           {/* Cream curtain wipe */}
@@ -591,7 +591,7 @@ export default function Home() {
             initial={{ scaleX: 1 }}
             whileInView={{ scaleX: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.85, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.85, delay: 0.15, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] }}
             style={{ position: "absolute", inset: 0, background: "#F8F4EE", zIndex: 2, transformOrigin: "left", pointerEvents: "none" }}
           />
         </div>

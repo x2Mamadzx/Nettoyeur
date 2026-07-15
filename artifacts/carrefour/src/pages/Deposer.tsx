@@ -18,7 +18,7 @@ function useScrollY() {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 };
 const stagger = {
   hidden: {},
@@ -280,9 +280,7 @@ export default function Deposer() {
       {/* ══ FOOTER ══ */}
       <footer className="bg-[#EDE8DF] border-t border-[#0D0D0D]/06 py-10 px-6">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5">
-          <div className="bg-white rounded px-3 py-2">
-            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-7 w-auto object-contain" />
-          </div>
+          <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-9 w-auto object-contain" style={{ filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.18)) drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }} />
           <p className="text-[#0D0D0D]/35 text-xs tracking-widest text-center font-light uppercase">
             &copy; {new Date().getFullYear()} Nettoyeur du Carrefour
           </p>

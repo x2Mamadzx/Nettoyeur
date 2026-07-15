@@ -101,12 +101,12 @@ const slideVariants = {
   center: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
   },
   exit: (dir: number) => ({
     y: dir > 0 ? -60 : 60,
     opacity: 0,
-    transition: { duration: 0.3, ease: [0.4, 0, 1, 1] },
+    transition: { duration: 0.3, ease: [0.4, 0, 1, 1] as [number, number, number, number] },
   }),
 };
 
@@ -223,7 +223,7 @@ export default function Formulaire() {
           <motion.div
             style={{ height: "100%", background: "#B8924A", transformOrigin: "left" }}
             animate={{ width: submitted ? "100%" : `${progress}%` }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
           />
         </div>
 
@@ -259,13 +259,13 @@ export default function Formulaire() {
               key="success"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
               style={{ maxWidth: "600px", margin: "0 auto", textAlign: "center" }}
             >
               <motion.div
                 initial={{ scale: 0, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ delay: 0.2, duration: 0.7, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
                 style={{ width: "72px", height: "72px", borderRadius: "50%", border: "1.5px solid #B8924A", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 2.5rem", color: "#B8924A", fontSize: "28px" }}
               >
                 ✓
@@ -406,11 +406,9 @@ export default function Formulaire() {
                     )}
                   </button>
 
-                  {current.type !== "choice" && (
-                    <span style={{ fontSize: "11px", color: "rgba(13,13,13,0.3)", letterSpacing: "0.05em" }}>
-                      ou appuyez sur <kbd style={{ background: "rgba(13,13,13,0.06)", border: "1px solid rgba(13,13,13,0.1)", borderRadius: "3px", padding: "2px 6px", fontSize: "10px", fontFamily: "inherit" }}>Entrée ↵</kbd>
-                    </span>
-                  )}
+                  <span style={{ fontSize: "11px", color: "rgba(13,13,13,0.3)", letterSpacing: "0.05em" }}>
+                    ou appuyez sur <kbd style={{ background: "rgba(13,13,13,0.06)", border: "1px solid rgba(13,13,13,0.1)", borderRadius: "3px", padding: "2px 6px", fontSize: "10px", fontFamily: "inherit" }}>Entrée ↵</kbd>
+                  </span>
                 </div>
               )}
 

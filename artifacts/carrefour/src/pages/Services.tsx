@@ -6,7 +6,7 @@ import storefrontImg from "@assets/IMG_373156D7A3C4-1_1783551036326.jpeg";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.09 } } };
 

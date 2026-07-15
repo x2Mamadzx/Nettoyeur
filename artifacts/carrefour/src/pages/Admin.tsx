@@ -130,6 +130,9 @@ export default function Admin() {
   const [fetching, setFetching] = useState(false);
   const [selected, setSelected] = useState<Submission | null>(null);
   const [activeTab, setActiveTab] = useState<Status>("Nouveau");
+  const [sheetDragY, setSheetDragY] = useState(0);
+  const [sheetSnapping, setSheetSnapping] = useState(false);
+  const dragStartY = useRef(0);
 
   useEffect(() => {
     if (token) loadSubmissions(token);
@@ -383,10 +386,34 @@ export default function Admin() {
           <>
             <div onClick={() => setSelected(null)}
               style={{ position: "fixed", inset: 0, background: "rgba(13,13,13,0.55)", zIndex: 100, backdropFilter: "blur(2px)" }} />
-            <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 101, background: "white", borderTopLeftRadius: "20px", borderTopRightRadius: "20px", maxHeight: "88vh", overflowY: "auto", boxShadow: "0 -8px 40px rgba(13,13,13,0.2)" }}>
-              {/* Handle */}
-              <div style={{ display: "flex", justifyContent: "center", padding: "12px 0 4px" }}>
-                <div style={{ width: "40px", height: "4px", background: "rgba(13,13,13,0.12)", borderRadius: "2px" }} />
+            <div
+              style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 101, background: "white", borderTopLeftRadius: "20px", borderTopRightRadius: "20px", maxHeight: "88vh", overflowY: "auto", overscrollBehavior: "contain", boxShadow: "0 -8px 40px rgba(13,13,13,0.2)", transform: `translateY(${sheetDragY}px)`, transition: sheetSnapping ? "transform 0.25s cubic-bezier(0.32,0,0.67,0)" : "none" }}
+            >
+              {/* Handle — touch here to swipe-dismiss */}
+              <div
+                style={{ display: "flex", justifyContent: "center", padding: "14px 0 6px", cursor: "grab", touchAction: "none" }}
+                onTouchStart={e => {
+                  dragStartY.current = e.touches[0].clientY;
+                  setSheetSnapping(false);
+                  setSheetDragY(0);
+                }}
+                onTouchMove={e => {
+                  const dy = e.touches[0].clientY - dragStartY.current;
+                  if (dy > 0) setSheetDragY(dy);
+                }}
+                onTouchEnd={() => {
+                  if (sheetDragY > 90) {
+                    setSheetSnapping(true);
+                    setSheetDragY(600);
+                    setTimeout(() => { setSelected(null); setSheetDragY(0); setSheetSnapping(false); }, 260);
+                  } else {
+                    setSheetSnapping(true);
+                    setSheetDragY(0);
+                    setTimeout(() => setSheetSnapping(false), 260);
+                  }
+                }}
+              >
+                <div style={{ width: "40px", height: "4px", background: "rgba(13,13,13,0.15)", borderRadius: "2px" }} />
               </div>
 
               <div style={{ padding: "0.875rem 1.5rem 2rem" }}>

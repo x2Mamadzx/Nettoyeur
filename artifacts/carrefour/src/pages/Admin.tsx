@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
 
-type Status = "Nouveau" | "Contacté" | "Qualifié" | "Non qualifié" | "Perdu" | "Converti";
+type Status = "Nouveau" | "Contacté" | "Qualifié" | "Non qualifié" | "Converti";
 
 type Submission = {
   id: string;
@@ -17,10 +17,10 @@ type Submission = {
   notes: string;
 };
 
-const STATUSES: Status[] = ["Nouveau", "Contacté", "Qualifié", "Non qualifié", "Perdu", "Converti"];
+const STATUSES: Status[] = ["Nouveau", "Contacté", "Qualifié", "Non qualifié", "Converti"];
 
 const STATUS_ORDER: Record<Status, number> = {
-  Nouveau: 0, Contacté: 1, Qualifié: 2, "Non qualifié": 3, Perdu: 4, Converti: 5,
+  Nouveau: 0, Contacté: 1, Qualifié: 2, "Non qualifié": 3, Converti: 4,
 };
 
 const STATUS_STYLE: Record<Status, { bg: string; text: string }> = {
@@ -28,7 +28,6 @@ const STATUS_STYLE: Record<Status, { bg: string; text: string }> = {
   Contacté:       { bg: "#3A6EA8", text: "#fff" },
   Qualifié:       { bg: "#2D7A52", text: "#fff" },
   "Non qualifié": { bg: "#888888", text: "#fff" },
-  Perdu:          { bg: "#B84A4A", text: "#fff" },
   Converti:       { bg: "#1F5C3A", text: "#fff" },
 };
 

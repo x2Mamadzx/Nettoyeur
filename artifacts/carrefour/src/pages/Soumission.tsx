@@ -174,7 +174,7 @@ export default function Soumission() {
       <header style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 50, transition: "background 0.4s, border-color 0.4s", background: isScrolled ? "rgba(250,248,245,0.98)" : "rgba(250,248,245,0.85)", backdropFilter: "blur(14px)", borderBottom: isScrolled ? "1px solid rgba(13,13,13,0.07)" : "1px solid transparent" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "1rem 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer" }}>
-            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", display: "block", objectFit: "contain" }} />
+            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "34px", width: "auto", display: "block", objectFit: "contain", filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.18)) drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }} />
           </button>
           <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
             <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(13,13,13,0.45)", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>
@@ -357,7 +357,7 @@ export default function Soumission() {
       <footer style={{ background: "#EDE8DF", padding: "2.5rem 1.5rem", borderTop: "1px solid rgba(13,13,13,0.06)" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1.25rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "40px", width: "auto", objectFit: "contain", display: "block" }} />
+            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "48px", width: "auto", objectFit: "contain", display: "block", filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.18)) drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }} />
             <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
               <div style={{ background: "#1a1a1a", borderRadius: "4px", padding: "6px 10px" }}>
                 <img src="/gus-logo.webp" alt="GUS" style={{ height: "28px", width: "auto", objectFit: "contain", display: "block" }} />

@@ -230,7 +230,7 @@ export default function Formulaire() {
         {/* Navbar */}
         <div style={{ background: "rgba(250,248,245,0.95)", backdropFilter: "blur(14px)", borderBottom: "1px solid rgba(13,13,13,0.06)", padding: "0.875rem 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <button onClick={() => setLocation("/soumission")} style={{ background: "none", border: "none", cursor: "pointer" }}>
-            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "26px", width: "auto", display: "block", objectFit: "contain" }} />
+            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "32px", width: "auto", display: "block", objectFit: "contain", filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.18)) drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }} />
           </button>
 
           {!submitted && (

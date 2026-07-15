@@ -123,7 +123,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-6">
           {/* Logo */}
           <button data-testid="nav-logo" onClick={() => scrollTo("hero")} className="shrink-0">
-            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-10 w-auto object-contain" />
+            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-12 w-auto object-contain" style={{ filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.18)) drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }} />
           </button>
 
           {/* Nav links — desktop only */}
@@ -185,7 +185,7 @@ export default function Home() {
         >
           {/* Top bar */}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1rem 1.5rem", borderBottom: "1px solid rgba(13,13,13,0.07)" }}>
-            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", objectFit: "contain", display: "block" }} />
+            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "34px", width: "auto", objectFit: "contain", display: "block", filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.18)) drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }} />
             <button
               onClick={() => setMobileMenuOpen(false)}
               style={{ background: "none", border: "none", cursor: "pointer", fontSize: "24px", color: "rgba(13,13,13,0.5)", lineHeight: 1, padding: "4px 8px" }}
@@ -718,7 +718,7 @@ export default function Home() {
       <footer className="bg-[#EDE8DF] py-12 px-6" style={{ borderTop: "1px solid rgba(13,13,13,0.06)" }}>
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-14 w-auto object-contain" />
+            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-16 w-auto object-contain" style={{ filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.18)) drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }} />
             <div className="flex flex-col items-start gap-1">
               <div className="bg-[#1a1a1a] rounded px-3 py-2">
                 <img src="/gus-logo.webp" alt="GUS" className="h-7 w-auto object-contain" />

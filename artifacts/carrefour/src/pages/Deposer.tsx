@@ -40,7 +40,7 @@ export default function Deposer() {
       <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? "bg-white shadow-sm" : "bg-[#F8F4EE]/95 backdrop-blur-sm"}`}>
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
           <button data-testid="deposer-nav-logo" onClick={() => setLocation("/")} className="flex items-center gap-3 group">
-            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-8 w-auto object-contain" />
+            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-10 w-auto object-contain" style={{ filter: "drop-shadow(2px 4px 6px rgba(0,0,0,0.18)) drop-shadow(0 1px 2px rgba(0,0,0,0.1))" }} />
           </button>
           <button
             data-testid="deposer-nav-back"

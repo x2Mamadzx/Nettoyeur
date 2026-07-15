@@ -332,8 +332,16 @@ export default function Soumission() {
       {/* ══ FOOTER ══ */}
       <footer style={{ background: "#EDE8DF", padding: "2.5rem 1.5rem", borderTop: "1px solid rgba(13,13,13,0.06)" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "1.25rem" }}>
-          <div style={{ background: "white", borderRadius: "4px", padding: "6px 10px" }}>
-            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", objectFit: "contain", display: "block" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+            <div style={{ background: "white", borderRadius: "4px", padding: "6px 10px" }}>
+              <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "40px", width: "auto", objectFit: "contain", display: "block" }} />
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+              <div style={{ background: "#1a1a1a", borderRadius: "4px", padding: "6px 10px" }}>
+                <img src="/gus-logo.webp" alt="GUS" style={{ height: "28px", width: "auto", objectFit: "contain", display: "block" }} />
+              </div>
+              <span style={{ color: "rgba(13,13,13,0.35)", fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", fontWeight: 300 }}>Franchise sinistre</span>
+            </div>
           </div>
           <p style={{ color: "rgba(13,13,13,0.32)", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", textAlign: "center" }}>
             &copy; {new Date().getFullYear()} Nettoyeur du Carrefour · Saint-Georges-de-Beauce

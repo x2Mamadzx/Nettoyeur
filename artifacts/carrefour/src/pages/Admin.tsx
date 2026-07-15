@@ -241,15 +241,15 @@ export default function Admin() {
 
   if (!token) {
     return (
-      <div style={{ fontFamily: "'Inter', sans-serif", background: "#0D0D0D", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <div style={{ fontFamily: "'Inter', sans-serif", background: "#FAF8F5", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
         {/* Top bar */}
-        <div style={{ padding: "1.25rem 2rem", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
-          <img src="/gus-logo.webp" alt="Nettoyeur du Carrefour" style={{ height: "36px", width: "auto", filter: "brightness(0) invert(1)", opacity: 0.85 }} />
-          <a href="https://agmds.com" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none", opacity: 0.5, transition: "opacity 0.2s" }}
+        <div style={{ padding: "1.25rem 2rem", display: "flex", alignItems: "center", justifyContent: "space-between", borderBottom: "1px solid rgba(13,13,13,0.07)" }}>
+          <img src="/gus-logo.webp" alt="Nettoyeur du Carrefour" style={{ height: "38px", width: "auto" }} />
+          <a href="https://agmds.com" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", textDecoration: "none", opacity: 0.7, transition: "opacity 0.2s" }}
             onMouseEnter={e => (e.currentTarget.style.opacity = "1")}
-            onMouseLeave={e => (e.currentTarget.style.opacity = "0.5")}>
-            <span style={{ fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(255,255,255,0.6)", fontFamily: "'Inter', sans-serif" }}>Propulsé par</span>
-            <img src="/mds-marketing-logo.jpg" alt="MDS Marketing" style={{ height: "20px", width: "auto", filter: "brightness(0) invert(1)" }} />
+            onMouseLeave={e => (e.currentTarget.style.opacity = "0.7")}>
+            <span style={{ fontSize: "9px", letterSpacing: "0.2em", textTransform: "uppercase", color: "rgba(13,13,13,0.4)", fontFamily: "'Inter', sans-serif" }}>Propulsé par</span>
+            <img src="/mds-marketing-logo.jpg" alt="MDS Marketing" style={{ height: "22px", width: "auto" }} />
           </a>
         </div>
 
@@ -257,22 +257,23 @@ export default function Admin() {
         <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "2rem" }}>
           <div style={{ width: "100%", maxWidth: "360px" }}>
             <div style={{ marginBottom: "2.5rem", textAlign: "center" }}>
-              <p style={{ color: "#B8924A", fontSize: "9px", letterSpacing: "0.35em", textTransform: "uppercase", margin: "0 0 10px", fontFamily: "'Inter', sans-serif" }}>Nettoyeur du Carrefour</p>
-              <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "2.2rem", color: "white", margin: "0 0 6px" }}>Accès Admin</h1>
-              <p style={{ color: "rgba(255,255,255,0.25)", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", margin: 0, fontFamily: "'Inter', sans-serif" }}>Espace réservé</p>
+              <div style={{ width: "28px", height: "1px", background: "#B8924A", margin: "0 auto 1.25rem" }} />
+              <p style={{ color: "#B8924A", fontSize: "9px", letterSpacing: "0.35em", textTransform: "uppercase", margin: "0 0 8px", fontFamily: "'Inter', sans-serif" }}>Nettoyeur du Carrefour</p>
+              <h1 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "2.2rem", color: "#0D0D0D", margin: "0 0 4px" }}>Accès Admin</h1>
+              <p style={{ color: "rgba(13,13,13,0.3)", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", margin: 0, fontFamily: "'Inter', sans-serif" }}>Espace réservé</p>
             </div>
             <form onSubmit={login} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <input type="text" value={username} onChange={e => setUsername(e.target.value)} placeholder="Identifiant" autoComplete="username"
-                style={{ width: "100%", padding: "13px 16px", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.05)", fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "white", outline: "none", boxSizing: "border-box" }} />
+                style={{ width: "100%", padding: "13px 16px", border: "1px solid rgba(13,13,13,0.15)", background: "white", fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "#0D0D0D", outline: "none", boxSizing: "border-box" }} />
               <input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Mot de passe" autoComplete="current-password"
-                style={{ width: "100%", padding: "13px 16px", border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.05)", fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "white", outline: "none", boxSizing: "border-box" }} />
-              {loginError && <p style={{ color: "#e07070", fontSize: "12px", margin: 0, letterSpacing: "0.05em" }}>{loginError}</p>}
+                style={{ width: "100%", padding: "13px 16px", border: "1px solid rgba(13,13,13,0.15)", background: "white", fontFamily: "'Inter', sans-serif", fontSize: "14px", color: "#0D0D0D", outline: "none", boxSizing: "border-box" }} />
+              {loginError && <p style={{ color: "#c0392b", fontSize: "12px", margin: 0 }}>{loginError}</p>}
               <button type="submit" disabled={loading}
-                style={{ padding: "14px", background: "#B8924A", color: "#fff", border: "none", fontSize: "12px", letterSpacing: "0.15em", textTransform: "uppercase", cursor: "pointer", fontFamily: "'Inter', sans-serif", opacity: loading ? 0.6 : 1, marginTop: "4px" }}>
+                style={{ padding: "14px", background: "#0D0D0D", color: "#fff", border: "none", fontSize: "12px", letterSpacing: "0.15em", textTransform: "uppercase", cursor: "pointer", fontFamily: "'Inter', sans-serif", opacity: loading ? 0.6 : 1, marginTop: "4px" }}>
                 {loading ? "…" : "Connexion"}
               </button>
             </form>
-            <button onClick={() => setLocation("/")} style={{ marginTop: "1.75rem", display: "block", background: "none", border: "none", cursor: "pointer", color: "rgba(255,255,255,0.2)", fontSize: "11px", fontFamily: "'Inter', sans-serif", width: "100%", textAlign: "center", letterSpacing: "0.1em" }}>
+            <button onClick={() => setLocation("/")} style={{ marginTop: "1.75rem", display: "block", background: "none", border: "none", cursor: "pointer", color: "rgba(13,13,13,0.3)", fontSize: "11px", fontFamily: "'Inter', sans-serif", width: "100%", textAlign: "center", letterSpacing: "0.1em" }}>
               ← Retour au site
             </button>
           </div>

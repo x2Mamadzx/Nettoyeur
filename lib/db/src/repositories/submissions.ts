@@ -23,7 +23,7 @@ export async function insertSubmission(entry: {
 
 export async function updateSubmission(
   id: string,
-  updates: Partial<{ status: string; type: string }>
+  updates: Partial<{ status: string; type: string; notes: string }>
 ): Promise<boolean> {
   const result = await db
     .update(submissionsTable)

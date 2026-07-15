@@ -101,6 +101,119 @@ function Dropdown<T extends string>({
   );
 }
 
+/* ─── NoteEditor ─── */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const getSR = (): (new () => any) | undefined =>
+  (typeof window !== "undefined" && ((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)) || undefined;
+
+function MicIcon({ size = 14 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="9" y="1" width="6" height="12" rx="3" />
+      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+      <line x1="12" y1="19" x2="12" y2="23" />
+      <line x1="8" y1="23" x2="16" y2="23" />
+    </svg>
+  );
+}
+
+function PencilIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+    </svg>
+  );
+}
+
+function NoteEditor({ noteText, onSave }: { noteText: string; onSave: (n: string) => Promise<void> }) {
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState(noteText);
+  const [saving, setSaving] = useState(false);
+  const [listening, setListening] = useState(false);
+  const taRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => { if (!editing) setDraft(noteText); }, [noteText, editing]);
+  useEffect(() => { if (editing) taRef.current?.focus(); }, [editing]);
+
+  function startVoice() {
+    const SR = getSR();
+    if (!SR) { alert("Reconnaissance vocale non disponible sur ce navigateur."); return; }
+    if (!editing) setEditing(true);
+    setListening(true);
+    const rec = new SR();
+    rec.lang = "fr-CA";
+    rec.continuous = false;
+    rec.interimResults = false;
+    rec.onresult = (e: any) => {
+      const t: string = e.results[0][0].transcript;
+      setDraft((p: string) => p ? p + " " + t : t);
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    rec.start();
+  }
+
+  async function save() {
+    setSaving(true);
+    await onSave(draft.trim());
+    setSaving(false);
+    setEditing(false);
+  }
+
+  return (
+    <div style={{ background: "#FDFBF7", border: "1px solid rgba(184,146,74,0.18)", borderLeft: "3px solid #B8924A", borderRadius: "6px", padding: "1rem", marginBottom: "1.25rem" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: editing || noteText ? "0.625rem" : 0 }}>
+        <span style={{ fontSize: "9px", color: "#B8924A", textTransform: "uppercase", letterSpacing: "0.22em", fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>
+          Notes internes
+        </span>
+        {!editing && (
+          <div style={{ display: "flex", gap: "6px" }}>
+            <button onClick={startVoice} title={listening ? "À l'écoute…" : "Dicter une note"}
+              style={{ display: "flex", alignItems: "center", gap: "4px", background: listening ? "rgba(184,146,74,0.12)" : "none", border: "1px solid rgba(184,146,74,0.28)", color: listening ? "#B8924A" : "rgba(13,13,13,0.45)", borderRadius: "4px", padding: "5px 9px", cursor: "pointer", fontSize: "10px", fontFamily: "'Inter', sans-serif", transition: "all 0.15s" }}>
+              <MicIcon />
+              {listening && <span style={{ color: "#B8924A", fontWeight: 600 }}>…</span>}
+            </button>
+            <button onClick={() => setEditing(true)} title="Modifier la note"
+              style={{ display: "flex", alignItems: "center", background: "none", border: "1px solid rgba(13,13,13,0.12)", color: "rgba(13,13,13,0.4)", borderRadius: "4px", padding: "5px 9px", cursor: "pointer", transition: "all 0.15s" }}>
+              <PencilIcon />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {editing ? (
+        <>
+          <textarea ref={taRef} value={draft} onChange={e => setDraft(e.target.value)} rows={4}
+            placeholder="Ajouter une note…"
+            style={{ width: "100%", boxSizing: "border-box", padding: "10px 12px", border: "1px solid rgba(13,13,13,0.12)", background: "white", fontFamily: "'Inter', sans-serif", fontSize: "13px", color: "#0D0D0D", lineHeight: 1.6, resize: "vertical", outline: "none", borderRadius: "4px" }} />
+          <div style={{ display: "flex", gap: "8px", marginTop: "8px", alignItems: "center" }}>
+            <button onClick={startVoice} disabled={listening}
+              style={{ display: "flex", alignItems: "center", gap: "5px", padding: "7px 12px", background: listening ? "rgba(184,146,74,0.1)" : "rgba(13,13,13,0.04)", border: "1px solid rgba(13,13,13,0.1)", color: listening ? "#B8924A" : "rgba(13,13,13,0.55)", borderRadius: "4px", cursor: listening ? "default" : "pointer", fontSize: "11px", fontFamily: "'Inter', sans-serif", transition: "all 0.15s" }}>
+              <MicIcon />
+              {listening ? "À l'écoute…" : "Dicter"}
+            </button>
+            <div style={{ flex: 1 }} />
+            <button onClick={() => { setEditing(false); setDraft(noteText); }}
+              style={{ padding: "7px 14px", background: "none", border: "1px solid rgba(13,13,13,0.12)", color: "rgba(13,13,13,0.45)", borderRadius: "4px", cursor: "pointer", fontSize: "11px", fontFamily: "'Inter', sans-serif" }}>
+              Annuler
+            </button>
+            <button onClick={save} disabled={saving}
+              style={{ padding: "7px 18px", background: "#0D0D0D", color: "white", border: "none", borderRadius: "4px", cursor: saving ? "default" : "pointer", fontSize: "11px", fontFamily: "'Inter', sans-serif", letterSpacing: "0.05em", opacity: saving ? 0.7 : 1, transition: "opacity 0.15s" }}>
+              {saving ? "…" : "Sauvegarder"}
+            </button>
+          </div>
+        </>
+      ) : (
+        <p style={{ fontSize: "13px", color: noteText ? "#0D0D0D" : "rgba(13,13,13,0.3)", margin: 0, lineHeight: 1.6, fontFamily: "'Inter', sans-serif", fontStyle: noteText ? "normal" : "italic", cursor: "text" }}
+          onClick={() => setEditing(true)}>
+          {noteText || "Aucune note — touchez ✏ ou 🎤 pour ajouter."}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function StatusDropdown({ current, onSelect }: { current: Status; onSelect: (s: Status) => void }) {
   return (
     <Dropdown
@@ -204,6 +317,19 @@ export default function Admin() {
       await fetch(`/api/admin/submissions/${id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch { /* silent */ }
+  }
+
+  async function updateNote(id: string, notes: string) {
+    if (!token) return;
+    setSubmissions(prev => prev.map(s => s.id === id ? { ...s, notes } : s));
+    setSelected(prev => prev ? { ...prev, notes } : null);
+    try {
+      await fetch(`/api/admin/submissions/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ notes }),
       });
     } catch { /* silent */ }
   }
@@ -445,7 +571,6 @@ export default function Admin() {
                     ["Contact", selected.contact],
                     ["Courriel", selected.email],
                     ["Téléphone", selected.telephone || "—"],
-                    ["Notes", selected.notes || "—"],
                   ].map(([label, val], i) => (
                     <div key={label} style={{ padding: "0.75rem 1rem", background: i % 2 === 0 ? "white" : "#FAFAF9", borderBottom: "1px solid rgba(13,13,13,0.05)" }}>
                       <p style={{ fontSize: "9px", color: "rgba(13,13,13,0.4)", textTransform: "uppercase", letterSpacing: "0.15em", margin: "0 0 3px", fontFamily: "'Inter', sans-serif" }}>{label}</p>
@@ -453,6 +578,9 @@ export default function Admin() {
                     </div>
                   ))}
                 </div>
+
+                {/* Note editor */}
+                <NoteEditor key={selected.id} noteText={selected.notes ?? ""} onSave={notes => updateNote(selected.id, notes)} />
 
                 {/* CTA buttons */}
                 <div style={{ display: "flex", gap: "10px", marginBottom: "0.75rem" }}>
@@ -630,13 +758,15 @@ export default function Admin() {
               ["Contact", selected.contact],
               ["Courriel", selected.email],
               ["Téléphone", selected.telephone || "—"],
-              ["Notes", selected.notes || "—"],
             ].map(([label, val]) => (
               <div key={label} style={{ borderTop: "1px solid rgba(13,13,13,0.06)", padding: "0.875rem 0", display: "grid", gridTemplateColumns: "150px 1fr", gap: "1rem" }}>
                 <span style={{ fontSize: "11px", color: "rgba(13,13,13,0.4)", textTransform: "uppercase", letterSpacing: "0.15em", paddingTop: "1px" }}>{label}</span>
                 <span style={{ fontSize: "14px", color: "#0D0D0D", lineHeight: 1.5 }}>{val}</span>
               </div>
             ))}
+            <div style={{ borderTop: "1px solid rgba(13,13,13,0.06)", paddingTop: "1.25rem", marginTop: "0.25rem" }}>
+              <NoteEditor key={selected.id} noteText={selected.notes ?? ""} onSave={notes => updateNote(selected.id, notes)} />
+            </div>
             <div style={{ marginTop: "1.75rem", display: "flex", gap: "0.75rem" }}>
               {selected.telephone && (
                 <a href={`tel:${selected.telephone}`} style={{ flex: 2, padding: "13px", background: "#B8924A", color: "white", textDecoration: "none", textAlign: "center", fontSize: "12px", letterSpacing: "0.12em", fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>

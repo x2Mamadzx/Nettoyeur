@@ -73,7 +73,7 @@ router.patch("/admin/submissions/:id", verifyToken, async (req: Request, res: Re
   const id = String(req.params.id);
   const body = req.body as Record<string, string>;
 
-  const updates: Partial<{ status: string; type: string }> = {};
+  const updates: Partial<{ status: string; type: string; notes: string }> = {};
 
   if (body.status !== undefined) {
     if (!VALID_STATUSES.includes(body.status as typeof VALID_STATUSES[number])) {
@@ -88,6 +88,9 @@ router.patch("/admin/submissions/:id", verifyToken, async (req: Request, res: Re
       return;
     }
     updates.type = body.type;
+  }
+  if (body.notes !== undefined) {
+    updates.notes = String(body.notes).slice(0, 4000);
   }
   if (Object.keys(updates).length === 0) {
     res.status(400).json({ error: "Aucun champ valide à modifier" });

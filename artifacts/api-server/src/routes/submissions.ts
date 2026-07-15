@@ -128,5 +128,19 @@ router.patch("/admin/submissions/:id", verifyToken, (req: Request, res: Response
 
 void EDITABLE_FIELDS;
 
+router.delete("/admin/submissions/:id", verifyToken, (req: Request, res: Response) => {
+  const { id } = req.params;
+  const all = readSubmissions() as Array<Record<string, string>>;
+  const idx = all.findIndex(s => s.id === id);
+  if (idx === -1) {
+    res.status(404).json({ error: "Introuvable" });
+    return;
+  }
+  all.splice(idx, 1);
+  writeSubmissions(all);
+  req.log.info({ id }, "Submission deleted");
+  res.json({ ok: true });
+});
+
 export { verifyToken };
 export default router;

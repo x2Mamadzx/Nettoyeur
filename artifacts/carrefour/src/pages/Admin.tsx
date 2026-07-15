@@ -214,6 +214,19 @@ export default function Admin() {
     } catch { /* silent */ }
   }
 
+  async function deleteSubmission(id: string) {
+    if (!token) return;
+    if (!window.confirm("Supprimer ce lead définitivement ?")) return;
+    setSubmissions(prev => prev.filter(s => s.id !== id));
+    setSelected(null);
+    try {
+      await fetch(`/api/admin/submissions/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch { /* silent */ }
+  }
+
   function logout() {
     sessionStorage.removeItem(TOKEN_KEY);
     setToken(null);
@@ -383,11 +396,8 @@ export default function Admin() {
               </div>
               <button onClick={() => setSelected(null)} style={{ background: "none", border: "none", cursor: "pointer", fontSize: "20px", color: "rgba(13,13,13,0.3)", lineHeight: 1 }}>×</button>
             </div>
-            <div style={{ borderTop: "1px solid rgba(13,13,13,0.06)", padding: "0.875rem 0", display: "grid", gridTemplateColumns: "150px 1fr", gap: "1rem", alignItems: "center" }}>
-              <span style={{ fontSize: "11px", color: "rgba(13,13,13,0.4)", textTransform: "uppercase", letterSpacing: "0.15em" }}>Type de vêtements</span>
-              <TypeDropdown current={selected.type} onSelect={t => updateType(selected.id, t)} />
-            </div>
             {[
+              ["Type de vêtements", selected.type || "—"],
               ["Nombre d'employés", selected.employes || "—"],
               ["Fréquence souhaitée", selected.frequence || "—"],
               ["Contact", selected.contact],
@@ -401,15 +411,27 @@ export default function Admin() {
               </div>
             ))}
             <div style={{ marginTop: "1.75rem", display: "flex", gap: "0.75rem" }}>
-              <a href={`mailto:${selected.email}`} style={{ flex: 1, padding: "11px", background: "#0D0D0D", color: "white", textDecoration: "none", textAlign: "center", fontSize: "12px", letterSpacing: "0.1em" }}>
-                Répondre par courriel
-              </a>
               {selected.telephone && (
-                <a href={`tel:${selected.telephone}`} style={{ flex: 1, padding: "11px", background: "#F0EBE2", color: "#0D0D0D", textDecoration: "none", textAlign: "center", fontSize: "12px", letterSpacing: "0.1em" }}>
-                  Appeler
+                <a href={`tel:${selected.telephone}`} style={{ flex: 2, padding: "13px", background: "#B8924A", color: "white", textDecoration: "none", textAlign: "center", fontSize: "12px", letterSpacing: "0.12em", fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>
+                  📞 Appeler
                 </a>
               )}
+              <a href={`mailto:${selected.email}`} style={{ flex: 1, padding: "13px", background: "#F0EBE2", color: "#0D0D0D", textDecoration: "none", textAlign: "center", fontSize: "12px", letterSpacing: "0.1em", fontFamily: "'Inter', sans-serif" }}>
+                Courriel
+              </a>
             </div>
+            {(selected.status === "Converti" || selected.status === "Non qualifié") && (
+              <div style={{ marginTop: "0.75rem" }}>
+                <button
+                  onClick={() => deleteSubmission(selected.id)}
+                  style={{ width: "100%", padding: "10px", background: "none", border: "1px solid rgba(180,50,50,0.3)", color: "rgba(180,50,50,0.7)", fontSize: "11px", letterSpacing: "0.12em", cursor: "pointer", fontFamily: "'Inter', sans-serif", transition: "all 0.15s" }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(180,50,50,0.06)"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(180,50,50,0.6)"; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "none"; (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(180,50,50,0.3)"; }}
+                >
+                  Supprimer ce lead
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

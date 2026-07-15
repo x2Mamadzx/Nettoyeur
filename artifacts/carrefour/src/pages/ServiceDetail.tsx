@@ -155,9 +155,7 @@ export default function ServiceDetail() {
       }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "1rem 1.5rem", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <button onClick={() => setLocation("/")} style={{ background: "none", border: "none", cursor: "pointer" }}>
-            <div style={{ background: "white", borderRadius: "4px", padding: "6px 10px" }}>
-              <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", display: "block", objectFit: "contain" }} />
-            </div>
+            <img src={logoImg} alt="Nettoyeur du Carrefour" style={{ height: "28px", width: "auto", display: "block", objectFit: "contain" }} />
           </button>
           <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
             <button onClick={() => setLocation("/services")} style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(13,13,13,0.45)", fontSize: "13px", fontFamily: "'Inter', sans-serif" }}>

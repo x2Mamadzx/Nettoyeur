@@ -271,40 +271,36 @@ export default function Admin() {
       <div style={{ fontFamily: "'Inter', sans-serif", background: "#F4F1EC", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
 
         {/* ── Top Header ── */}
-        <div style={{ background: "#0D0D0D", padding: "0.875rem 1.25rem", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
+        <div style={{ background: "#FAF8F5", padding: "0.875rem 1.25rem 0.75rem", borderBottom: "1px solid rgba(13,13,13,0.07)", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0 }}>
           <div>
             <p style={{ color: "#B8924A", fontSize: "8px", letterSpacing: "0.35em", textTransform: "uppercase", margin: "0 0 1px", fontFamily: "'Inter', sans-serif" }}>Nettoyeur du Carrefour</p>
-            <h1 style={{ color: "white", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.4rem", margin: 0, lineHeight: 1 }}>CRM</h1>
+            <h1 style={{ color: "#0D0D0D", fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "1.4rem", margin: 0, lineHeight: 1 }}>CRM</h1>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            {fetching && <span style={{ fontSize: "10px", color: "rgba(255,255,255,0.4)" }}>↻</span>}
-            <button
-              onClick={() => loadSubmissions(token!)}
-              style={{ background: "none", border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.6)", padding: "7px 10px", fontSize: "11px", cursor: "pointer", fontFamily: "'Inter', sans-serif", borderRadius: "4px" }}
-            >
-              ↻
-            </button>
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <a href="https://agmds.com" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "5px", textDecoration: "none", opacity: 0.55 }}>
+              <img src="/mds-marketing-logo.jpg" alt="MDS" style={{ height: "20px", width: "auto", objectFit: "contain" }} />
+            </a>
             <button onClick={logout}
-              style={{ background: "none", border: "1px solid rgba(255,255,255,0.15)", color: "rgba(255,255,255,0.55)", padding: "7px 12px", fontSize: "11px", cursor: "pointer", fontFamily: "'Inter', sans-serif", borderRadius: "4px" }}>
-              ⎋
+              style={{ background: "none", border: "1px solid rgba(13,13,13,0.15)", color: "rgba(13,13,13,0.55)", padding: "7px 13px", fontSize: "10px", letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "'Inter', sans-serif" }}>
+              Déconnexion
             </button>
           </div>
         </div>
 
         {/* ── Stats strip ── */}
-        <div style={{ background: "#0D0D0D", paddingBottom: "0.875rem", paddingLeft: "1rem", paddingRight: "1rem" }}>
+        <div style={{ background: "#FAF8F5", padding: "0.75rem 1rem 0.875rem", borderBottom: "1px solid rgba(13,13,13,0.06)" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
-            <div style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: "6px", padding: "10px 8px", textAlign: "center" }}>
+            <div style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", borderRadius: "6px", padding: "10px 8px", textAlign: "center" }}>
               <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", color: "#B8924A", lineHeight: 1 }}>{submissions.length}</div>
-              <div style={{ fontSize: "8px", color: "rgba(255,255,255,0.4)", letterSpacing: "0.15em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "3px" }}>Total</div>
+              <div style={{ fontSize: "8px", color: "rgba(13,13,13,0.4)", letterSpacing: "0.15em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "3px" }}>Total</div>
             </div>
             {STATUSES.map(s => {
               const count = submissions.filter(x => (x.status ?? "Nouveau") === s).length;
               return (
-                <div key={s} style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderTop: `2px solid ${STATUS_STYLE[s].bg}`, borderRadius: "4px", padding: "10px 8px", textAlign: "center", cursor: "pointer" }}
+                <div key={s} style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", borderTop: `2px solid ${STATUS_STYLE[s].bg}`, borderRadius: "4px", padding: "10px 8px", textAlign: "center", cursor: "pointer" }}
                   onClick={() => setActiveTab(s)}
                 >
-                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", color: "white", lineHeight: 1 }}>{count}</div>
+                  <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", color: "#0D0D0D", lineHeight: 1 }}>{count}</div>
                   <div style={{ fontSize: "8px", color: STATUS_STYLE[s].bg, letterSpacing: "0.1em", textTransform: "uppercase", fontFamily: "'Inter', sans-serif", marginTop: "3px", fontWeight: 700 }}>{s.split(" ")[0]}</div>
                 </div>
               );

@@ -281,12 +281,22 @@ export default function Admin() {
 
       {/* Pipeline board */}
       <div style={{ padding: "1.5rem 2rem", overflowX: "auto" }}>
-        {/* Summary bar */}
-        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", marginBottom: "1.5rem" }}>
-          <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.1rem", color: "#0D0D0D", fontWeight: 400 }}>
-            {submissions.length} prospect{submissions.length !== 1 ? "s" : ""}
-          </span>
-          {fetching && <span style={{ fontSize: "12px", color: "rgba(13,13,13,0.4)" }}>Chargement…</span>}
+        {/* Stats bar */}
+        <div style={{ display: "flex", gap: "10px", marginBottom: "1.75rem", flexWrap: "wrap" }}>
+          <div style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", padding: "14px 20px", display: "flex", flexDirection: "column", gap: "2px" }}>
+            <span style={{ fontSize: "9px", letterSpacing: "0.25em", textTransform: "uppercase", color: "rgba(13,13,13,0.4)", fontFamily: "'Inter', sans-serif" }}>Total</span>
+            <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.75rem", fontWeight: 400, color: "#B8924A", lineHeight: 1 }}>{submissions.length}</span>
+          </div>
+          {STATUSES.map(s => {
+            const count = submissions.filter(x => (x.status ?? "Nouveau") === s).length;
+            return (
+              <div key={s} style={{ background: "white", border: "1px solid rgba(13,13,13,0.08)", borderTop: `3px solid ${STATUS_STYLE[s].bg}`, padding: "14px 20px", display: "flex", flexDirection: "column", gap: "2px", minWidth: "90px" }}>
+                <span style={{ fontSize: "9px", letterSpacing: "0.18em", textTransform: "uppercase", color: STATUS_STYLE[s].bg, fontFamily: "'Inter', sans-serif", fontWeight: 600 }}>{s}</span>
+                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.75rem", fontWeight: 400, color: "#0D0D0D", lineHeight: 1 }}>{count}</span>
+              </div>
+            );
+          })}
+          {fetching && <span style={{ fontSize: "12px", color: "rgba(13,13,13,0.4)", alignSelf: "center" }}>Chargement…</span>}
         </div>
 
         {/* Kanban columns */}
@@ -296,6 +306,7 @@ export default function Admin() {
               .filter(s => (s.status ?? "Nouveau") === status)
               .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
             const nextStatus = STATUSES[colIdx + 1];
+            const prevStatus = STATUSES[colIdx - 1];
             const col = STATUS_STYLE[status];
             return (
               <div key={status} style={{ width: "210px", flexShrink: 0 }}>
@@ -318,21 +329,34 @@ export default function Admin() {
                       <p style={{ fontSize: "10px", color: "rgba(13,13,13,0.45)", margin: "0 0 6px", textTransform: "uppercase", letterSpacing: "0.1em", fontFamily: "'Inter', sans-serif" }}>{s.type}</p>
                       <p style={{ fontSize: "11px", color: "rgba(13,13,13,0.6)", margin: "0 0 2px", fontFamily: "'Inter', sans-serif" }}>{s.contact}</p>
                       {s.telephone && <p style={{ fontSize: "11px", color: "rgba(13,13,13,0.45)", margin: "0 0 8px", fontFamily: "'Inter', sans-serif" }}>{s.telephone}</p>}
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "8px", paddingTop: "8px", borderTop: "1px solid rgba(13,13,13,0.06)" }}>
-                        <span style={{ fontSize: "9px", color: "rgba(13,13,13,0.3)", fontFamily: "'Inter', sans-serif" }}>
+                      <div style={{ marginTop: "8px", paddingTop: "8px", borderTop: "1px solid rgba(13,13,13,0.06)" }}>
+                        <span style={{ fontSize: "9px", color: "rgba(13,13,13,0.3)", fontFamily: "'Inter', sans-serif", display: "block", marginBottom: "6px" }}>
                           {new Date(s.date).toLocaleDateString("fr-CA", { month: "short", day: "numeric" })}
                         </span>
-                        {nextStatus && (
-                          <button
-                            onClick={e => { e.stopPropagation(); updateStatus(s.id, nextStatus); }}
-                            title={`Avancer → ${nextStatus}`}
-                            style={{ background: "none", border: `1px solid ${col.bg}`, color: col.bg, fontSize: "10px", cursor: "pointer", padding: "2px 8px", fontFamily: "'Inter', sans-serif", letterSpacing: "0.05em", lineHeight: "1.6" }}
-                            onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = col.bg; (e.currentTarget as HTMLButtonElement).style.color = "white"; }}
-                            onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "none"; (e.currentTarget as HTMLButtonElement).style.color = col.bg; }}
-                          >
-                            {nextStatus} →
-                          </button>
-                        )}
+                        <div style={{ display: "flex", gap: "5px" }}>
+                          {prevStatus && (
+                            <button
+                              onClick={e => { e.stopPropagation(); updateStatus(s.id, prevStatus); }}
+                              title={`← ${prevStatus}`}
+                              style={{ flex: 1, background: "none", border: "1px solid rgba(13,13,13,0.15)", color: "rgba(13,13,13,0.45)", fontSize: "9px", cursor: "pointer", padding: "3px 0", fontFamily: "'Inter', sans-serif", lineHeight: "1.6" }}
+                              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(13,13,13,0.4)"; (e.currentTarget as HTMLButtonElement).style.color = "#0D0D0D"; }}
+                              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(13,13,13,0.15)"; (e.currentTarget as HTMLButtonElement).style.color = "rgba(13,13,13,0.45)"; }}
+                            >
+                              ←
+                            </button>
+                          )}
+                          {nextStatus && (
+                            <button
+                              onClick={e => { e.stopPropagation(); updateStatus(s.id, nextStatus); }}
+                              title={`${nextStatus} →`}
+                              style={{ flex: nextStatus ? 3 : 1, background: col.bg, border: `1px solid ${col.bg}`, color: "white", fontSize: "9px", cursor: "pointer", padding: "3px 6px", fontFamily: "'Inter', sans-serif", letterSpacing: "0.06em", lineHeight: "1.6", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+                              onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.opacity = "0.85"; }}
+                              onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.opacity = "1"; }}
+                            >
+                              {nextStatus} →
+                            </button>
+                          )}
+                        </div>
                       </div>
                     </div>
                   ))}

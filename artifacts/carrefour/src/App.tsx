@@ -27,15 +27,26 @@ function MdsCredit() {
   const [location] = useLocation();
   if (location.startsWith("/admin")) return null;
   return (
-    <div style={{
-      background: "#FAF8F5",
-      borderTop: "2px solid #B8924A",
-      padding: "10px 24px",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: "10px",
-    }}>
+    <a
+      href="https://agmds.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="MDS Marketing"
+      style={{
+        background: "#FAF8F5",
+        padding: "10px 24px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: "10px",
+        textDecoration: "none",
+        opacity: 0.85,
+        transition: "opacity 0.2s",
+        cursor: "pointer",
+      }}
+      onMouseEnter={e => (e.currentTarget.style.opacity = "1")}
+      onMouseLeave={e => (e.currentTarget.style.opacity = "0.85")}
+    >
       <span style={{
         fontFamily: "'Inter', sans-serif",
         fontSize: "10px",
@@ -45,22 +56,12 @@ function MdsCredit() {
       }}>
         Propulsé par
       </span>
-      <a
-        href="https://agmds.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ display: "flex", alignItems: "center", opacity: 0.8, transition: "opacity 0.2s" }}
-        onMouseEnter={e => (e.currentTarget.style.opacity = "1")}
-        onMouseLeave={e => (e.currentTarget.style.opacity = "0.8")}
-        title="MDS Marketing"
-      >
-        <img
-          src="/mds-marketing-logo.jpg"
-          alt="MDS Marketing"
-          style={{ height: "22px", width: "auto", display: "block" }}
-        />
-      </a>
-    </div>
+      <img
+        src="/mds-marketing-logo.jpg"
+        alt="MDS Marketing"
+        style={{ height: "22px", width: "auto", display: "block" }}
+      />
+    </a>
   );
 }
 

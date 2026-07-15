@@ -726,8 +726,16 @@ export default function Home() {
       {/* ══ FOOTER ══ */}
       <footer className="bg-[#EDE8DF] py-12 px-6" style={{ borderTop: "1px solid rgba(13,13,13,0.06)" }}>
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="bg-white rounded px-3 py-2">
-            <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-8 w-auto object-contain" />
+          <div className="flex items-center gap-4">
+            <div className="bg-white rounded px-3 py-2">
+              <img src={logoImg} alt="Nettoyeur du Carrefour" className="h-8 w-auto object-contain" />
+            </div>
+            <div className="flex flex-col items-start gap-1">
+              <div className="bg-[#1a1a1a] rounded px-3 py-2">
+                <img src="/gus-logo.webp" alt="GUS" className="h-7 w-auto object-contain" />
+              </div>
+              <span className="text-[#0D0D0D]/35 text-[10px] tracking-widest font-light uppercase">Franchise sinistre</span>
+            </div>
           </div>
           <p className="text-[#0D0D0D]/35 text-xs tracking-widest text-center font-light uppercase">
             &copy; {new Date().getFullYear()} Nettoyeur du Carrefour · Saint-Georges-de-Beauce

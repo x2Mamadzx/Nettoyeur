@@ -3,7 +3,28 @@ import { createHmac, timingSafeEqual } from "crypto";
 
 const router: IRouter = Router();
 
+const loginAttempts = new Map<string, { count: number; resetAt: number }>();
+const MAX_ATTEMPTS = 5;
+const WINDOW_MS = 15 * 60 * 1000;
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const record = loginAttempts.get(ip);
+  if (!record || now > record.resetAt) {
+    loginAttempts.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return true;
+  }
+  if (record.count >= MAX_ATTEMPTS) return false;
+  record.count++;
+  return true;
+}
+
 router.post("/admin/login", (req: Request, res: Response) => {
+  const ip = String(req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "unknown");
+  if (!checkRateLimit(ip)) {
+    res.status(429).json({ error: "Trop de tentatives. Réessayez dans 15 minutes." });
+    return;
+  }
   const { username, password } = req.body as { username: string; password: string };
   const expectedUser = process.env.ADMIN_USERNAME ?? "";
   const expectedPass = process.env.ADMIN_PASSWORD ?? "";

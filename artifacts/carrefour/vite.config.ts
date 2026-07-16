@@ -54,7 +54,12 @@ export default defineConfig({
     dedupe: ["react", "react-dom"],
   },
   root: path.resolve(import.meta.dirname),
+  esbuild: {
+    drop: process.env.NODE_ENV === "production" ? (["console", "debugger"] as const) : [],
+    legalComments: "none",
+  },
   build: {
+    sourcemap: false,
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
     rollupOptions: {

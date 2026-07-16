@@ -656,58 +656,77 @@ export default function Home() {
       </section>
 
 
-      {/* ══ SAC — Split propre ══ */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
-        <div className="bg-[#FAF8F5] flex items-center px-10 lg:px-16 py-20" style={{ borderRight: "1px solid rgba(13,13,13,0.06)" }}>
+      {/* ══ AVIS CLIENTS ══ */}
+      <section className="bg-[#FAF8F5] py-24 px-6" style={{ borderTop: "1px solid rgba(13,13,13,0.06)" }}>
+        <div className="max-w-6xl mx-auto">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-60px" }}
             variants={stagger}
-            className="max-w-sm"
+            className="text-center mb-16"
           >
-            <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-8" />
+            <motion.div variants={fadeUp} className="w-8 h-px bg-[#B8924A] mb-8 mx-auto" />
             <motion.h2
               variants={fadeUp}
               className="text-[#0D0D0D] mb-6"
-              style={{
-                fontFamily: "'Cormorant Garamond', serif",
-                fontWeight: 300,
-                fontSize: "clamp(2rem, 3vw, 2.8rem)",
-                lineHeight: 1.1,
-              }}
+              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 300, fontSize: "clamp(2rem, 3vw, 2.8rem)", lineHeight: 1.1 }}
             >
-              Prêt à porter,<br />à la sortie.
+              Ils nous ont fait confiance
             </motion.h2>
-            <motion.p variants={fadeUp} className="text-[#0D0D0D]/55 text-base font-light leading-relaxed">
-              Chaque commande vous est remise soigneusement emballée dans nos housses distinctives. Vos vêtements arrivent chez vous dans un état impeccable, prêts à être portés ou rangés.
-            </motion.p>
+            {/* Étoiles + note Google */}
+            <motion.div variants={fadeUp} className="flex flex-col items-center gap-3">
+              <div className="flex items-center gap-1">
+                {[1,2,3,4,5].map(i => (
+                  <svg key={i} width="22" height="22" viewBox="0 0 24 24" fill="#B8924A">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.6rem", fontWeight: 400, color: "#0D0D0D" }}>4,5</span>
+                <span style={{ fontSize: "13px", color: "rgba(13,13,13,0.45)", fontWeight: 300 }}>sur 5 sur Google</span>
+              </div>
+            </motion.div>
           </motion.div>
-        </div>
-        <div
-          className="relative overflow-hidden"
-          style={{ minHeight: "400px" }}
-        >
-          {/* Ken Burns reveal */}
-          <motion.img
-            src={bagImg}
-            alt="Emballage Nettoyeur du Carrefour"
-            loading="lazy"
-            decoding="async"
-            initial={{ scale: 1.1, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-            style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
-          />
-          {/* Cream curtain wipe */}
+
+          {/* Cards avis */}
           <motion.div
-            initial={{ scaleX: 1 }}
-            whileInView={{ scaleX: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.85, delay: 0.15, ease: [0.76, 0, 0.24, 1] as [number, number, number, number] }}
-            style={{ position: "absolute", inset: 0, background: "#F8F4EE", zIndex: 2, transformOrigin: "left", pointerEvents: "none" }}
-          />
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-40px" }}
+            variants={stagger}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          >
+            {[
+              { name: "Pascal L.", stars: 5, text: "Travail impeccable. Chandail pratiquement irrécupérable réparé méticuleusement et avec précision. Toujours un service rapide !" },
+              { name: "Tony", stars: 5, text: "Excellent service ! L'équipe est professionnelle et accueillante. Mes vêtements ont été remis propres et bien entretenus, avec un bon souci du détail. Une belle entreprise locale que je recommande." },
+              { name: "Pierre P.", stars: 5, text: "Le personnel est super, autant pour le service de nettoyage que pour la couture." },
+            ].map(({ name, stars, text }) => (
+              <motion.div
+                key={name}
+                variants={fadeUp}
+                style={{ background: "#F0EBE2", padding: "2rem", display: "flex", flexDirection: "column", gap: "1rem" }}
+              >
+                {/* Étoiles */}
+                <div className="flex items-center gap-0.5">
+                  {Array.from({ length: stars }).map((_, i) => (
+                    <svg key={i} width="14" height="14" viewBox="0 0 24 24" fill="#B8924A">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  ))}
+                </div>
+                {/* Texte */}
+                <p style={{ fontSize: "14px", fontWeight: 300, color: "rgba(13,13,13,0.7)", lineHeight: 1.75, fontStyle: "italic", flex: 1 }}>
+                  « {text} »
+                </p>
+                {/* Nom */}
+                <p style={{ fontSize: "11px", letterSpacing: "0.2em", textTransform: "uppercase", color: "#B8924A", fontWeight: 500 }}>
+                  {name}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </section>
 

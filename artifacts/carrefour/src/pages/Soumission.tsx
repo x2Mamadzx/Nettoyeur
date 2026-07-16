@@ -85,6 +85,20 @@ const IconTruck = () => (
     <circle cx="18.5" cy="18.5" r="2.5"/>
   </svg>
 );
+const IconClock = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <polyline points="12 6 12 12 16 14"/>
+  </svg>
+);
+const IconDoc = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#B8924A" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+    <polyline points="14 2 14 8 20 8"/>
+    <line x1="8" y1="13" x2="16" y2="13"/>
+    <line x1="8" y1="17" x2="16" y2="17"/>
+  </svg>
+);
 
 const SERVICES_ENTERPRISE = [
   {
@@ -127,9 +141,11 @@ const SECTORS = [
 ];
 
 const WHY = [
-  { stat: "30+", label: "Années d'expérience", Icon: null },
-  { stat: "24h", label: "Délai de réponse", Icon: null },
-  { stat: null, label: "Un seul interlocuteur,\ndu début à la fin", Icon: IconPeople },
+  { Icon: IconClock, label: "Économisez du temps." },
+  { Icon: IconShirt, label: "Vos employés ont toujours des uniformes impeccables." },
+  { Icon: IconTruck, label: "Collecte et livraison selon votre horaire." },
+  { Icon: IconDoc, label: "Facturation mensuelle." },
+  { Icon: IconPeople, label: "Ententes adaptées à votre volume." },
 ];
 
 export default function Soumission() {
@@ -310,18 +326,24 @@ export default function Soumission() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={stagger}
-              style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "clamp(0.75rem, 3vw, 2rem)", textAlign: "center" }}
+              style={{ display: "flex", flexDirection: "column" }}
             >
-              {WHY.map((w) => (
-                <motion.div key={w.label} variants={fadeUp} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.75rem" }}>
-                  {w.Icon ? (
+              {WHY.map((w, i) => (
+                <motion.div
+                  key={w.label}
+                  variants={fadeUp}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "1.5rem",
+                    padding: "1.25rem 0",
+                    borderBottom: i < WHY.length - 1 ? "1px solid rgba(13,13,13,0.09)" : "none",
+                  }}
+                >
+                  <div style={{ flexShrink: 0, width: "36px", display: "flex", justifyContent: "center" }}>
                     <w.Icon />
-                  ) : (
-                    <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "clamp(2rem, 5vw, 3rem)", fontWeight: 300, color: "#B8924A", lineHeight: 1 }}>
-                      {w.stat}
-                    </span>
-                  )}
-                  <p style={{ fontSize: "13px", fontWeight: 300, color: "rgba(13,13,13,0.65)", lineHeight: 1.5, whiteSpace: "pre-line" }}>
+                  </div>
+                  <p style={{ fontSize: "15px", fontWeight: 300, color: "rgba(13,13,13,0.75)", lineHeight: 1.5, margin: 0 }}>
                     {w.label}
                   </p>
                 </motion.div>

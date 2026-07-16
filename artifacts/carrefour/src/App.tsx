@@ -88,26 +88,45 @@ function AnimatedRoutes() {
   const [location] = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location}
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -12 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
-      >
-        <Switch>
-          <Route path="/" component={Home} />
-          <Route path="/deposer" component={Deposer} />
-          <Route path="/services" component={Services} />
-          <Route path="/services/:slug" component={ServiceDetail} />
-          <Route path="/soumission" component={Soumission} />
-          <Route path="/formulaire" component={Formulaire} />
-          <Route path="/admin" component={Admin} />
-          <Route component={NotFound} />
-        </Switch>
-      </motion.div>
-    </AnimatePresence>
+    <div style={{ position: "relative" }}>
+      {/* Cream veil — fades away to reveal the new page */}
+      <AnimatePresence>
+        <motion.div
+          key={location + "-veil"}
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 0 }}
+          transition={{ duration: 0.55, ease: [0.25, 0.46, 0.45, 0.94] }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "#FAF8F5",
+            zIndex: 150,
+            pointerEvents: "none",
+          }}
+        />
+      </AnimatePresence>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={location}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: "easeInOut" }}
+        >
+          <Switch>
+            <Route path="/" component={Home} />
+            <Route path="/deposer" component={Deposer} />
+            <Route path="/services" component={Services} />
+            <Route path="/services/:slug" component={ServiceDetail} />
+            <Route path="/soumission" component={Soumission} />
+            <Route path="/formulaire" component={Formulaire} />
+            <Route path="/admin" component={Admin} />
+            <Route component={NotFound} />
+          </Switch>
+        </motion.div>
+      </AnimatePresence>
+    </div>
   );
 }
 

@@ -308,6 +308,52 @@ export default function Home() {
             </button>
           </motion.div>
 
+          {/* Scroll indicator — hidden on small phones to avoid trust-bar overlap */}
+          <div
+            className="hidden sm:flex"
+            style={{
+              marginTop: "2.25rem",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "10px",
+              opacity: Math.max(0, 1 - scrollY / 80),
+              transition: "opacity 0.4s ease",
+              pointerEvents: "none",
+            }}
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.9, delay: 2.1 }}
+              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }}
+            >
+              <span style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "8px",
+                letterSpacing: "0.42em",
+                textTransform: "uppercase",
+                color: "rgba(255,255,255,0.38)",
+              }}>
+                Défiler
+              </span>
+              <div style={{ position: "relative", width: "1px", height: "36px", background: "rgba(255,255,255,0.15)" }}>
+                <motion.div
+                  animate={{ y: [0, 30, 0] }}
+                  transition={{ duration: 1.9, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.7 }}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    left: "-1.5px",
+                    width: "4px",
+                    height: "4px",
+                    borderRadius: "50%",
+                    background: "#B8924A",
+                  }}
+                />
+              </div>
+            </motion.div>
+          </div>
+
           {/* Trust bar */}
           <motion.div
             initial={{ opacity: 0 }}

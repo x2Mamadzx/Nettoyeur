@@ -869,7 +869,6 @@ export default function Home() {
               La propreté, notre signature.
             </p>
             <a href="/admin" style={{ color: "transparent", fontSize: "1px", userSelect: "none", display: "inline-block", width: "8px", height: "8px" }} aria-hidden="true">·</a>
-            <a href="/test" style={{ fontFamily: "'Inter', sans-serif", fontSize: "10px", letterSpacing: "0.18em", textTransform: "uppercase", color: "rgba(13,13,13,0.22)", textDecoration: "none", transition: "color 0.2s" }} onMouseEnter={e => (e.currentTarget.style.color = "#B8924A")} onMouseLeave={e => (e.currentTarget.style.color = "rgba(13,13,13,0.22)")}>Test</a>
           </div>
         </div>
       </footer>

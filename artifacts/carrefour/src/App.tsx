@@ -13,7 +13,6 @@ import Formulaire from "@/pages/Formulaire";
 import ServiceDetail from "@/pages/ServiceDetail";
 import Admin from "@/pages/Admin";
 import PolitiqueConfidentialite from "@/pages/PolitiqueConfidentialite";
-import Test from "@/pages/Test";
 
 const queryClient = new QueryClient();
 
@@ -155,7 +154,6 @@ function AnimatedRoutes() {
             <Route path="/formulaire" component={Formulaire} />
             <Route path="/admin" component={Admin} />
             <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />
-            <Route path="/test" component={Test} />
             <Route component={NotFound} />
           </Switch>
         </motion.div>

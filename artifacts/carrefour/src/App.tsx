@@ -29,11 +29,10 @@ function PrivacyLink() {
   if (location.startsWith("/admin")) return null;
   return (
     <div style={{
-      background: "#FAF8F5",
-      padding: "8px 32px",
+      background: "#EDE8DF",
+      padding: "10px 32px",
       display: "flex",
       justifyContent: "center",
-      borderTop: "1px solid rgba(13,13,13,0.05)",
     }}>
       <a
         href="/politique-de-confidentialite"

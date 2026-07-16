@@ -328,7 +328,7 @@ export default function Soumission() {
                 variants={fadeUp}
                 style={{ textAlign: "center", fontSize: "15px", fontWeight: 300, color: "rgba(13,13,13,0.55)", lineHeight: 1.75, maxWidth: "560px", margin: "0 auto" }}
               >
-                Nous aidons les entreprises de la Beauce à économiser du temps grâce à un service clé en main, fiable et adapté à leur réalité.
+                Nous aidons les entreprises du Québec à économiser du temps grâce à un service clé en main, fiable et adapté à leur réalité.
               </motion.p>
             </motion.div>
 

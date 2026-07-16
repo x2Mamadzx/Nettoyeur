@@ -683,9 +683,9 @@ export default function Home() {
                   </svg>
                 ))}
               </div>
-              <div className="flex items-center gap-2">
-                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.6rem", fontWeight: 400, color: "#0D0D0D" }}>4,5</span>
-                <span style={{ fontSize: "13px", color: "rgba(13,13,13,0.45)", fontWeight: 300 }}>sur 5 sur Google</span>
+              <div className="flex items-center gap-1.5">
+                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", fontWeight: 400, color: "#0D0D0D" }}>4,5&thinsp;/&thinsp;5</span>
+                <span style={{ fontSize: "13px", color: "rgba(13,13,13,0.4)", fontWeight: 300 }}>sur Google</span>
               </div>
             </motion.div>
           </motion.div>

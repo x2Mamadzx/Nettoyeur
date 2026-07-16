@@ -246,7 +246,7 @@ export default function Home() {
         {/* Bottom fade: hero dissolves into the white services section */}
         <div
           className="absolute bottom-0 left-0 right-0 pointer-events-none"
-          style={{ height: "140px", background: "linear-gradient(to bottom, transparent, #ffffff)", zIndex: 1 }}
+          style={{ height: "48px", background: "linear-gradient(to bottom, transparent, rgba(255,255,255,0.55))", zIndex: 1 }}
         />
 
         <div className="relative h-full flex flex-col items-center justify-center text-center px-6" style={{ zIndex: 2 }}>

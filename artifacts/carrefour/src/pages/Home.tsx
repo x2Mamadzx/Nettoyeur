@@ -375,7 +375,7 @@ export default function Home() {
 
           {/* Scroll indicator — hidden on small phones to avoid trust-bar overlap */}
           <div
-            className="hidden sm:flex"
+            className="flex"
             style={{
               marginTop: "2.25rem",
               flexDirection: "column",

@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "ySNNtdfbHEML37GSvyGGa"
+uri = "file://artifacts/carrefour/src/assets/veston-avant.png"
+type = "image"
+title = "veston-avant-sale"
+
+[[generated]]
+id = "8JMFZhp75SX6Act_qYA9N"
+uri = "file://artifacts/carrefour/src/assets/veston-apres.png"
+type = "image"
+title = "veston-apres-propre"

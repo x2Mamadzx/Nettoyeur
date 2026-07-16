@@ -241,7 +241,66 @@ export default function Home() {
         >
           <img src={storefrontImg} alt="Boutique Nettoyeur du Carrefour" className="w-full h-full object-cover" />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/78 via-black/58 to-black/90" />
+        {/* Dark overlay — slightly reduced so the glass "transmits" more light */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/48 to-black/78" />
+
+        {/* ── GLASS PANE ── subtle frosted window between viewer and store ── */}
+
+        {/* 1 — Glass surface: micro-blur + slight brightness lift */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            backdropFilter: "blur(0.4px) brightness(1.05) saturate(0.96)",
+            background: "rgba(200,215,230,0.03)",
+            zIndex: 1,
+          }}
+        />
+
+        {/* 2 — Primary reflection sweep (upper-left to lower-right) */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `linear-gradient(
+              116deg,
+              transparent 20%,
+              transparent 31%,
+              rgba(255,255,255,0.03)  34%,
+              rgba(255,255,255,0.095) 36%,
+              rgba(255,255,255,0.14)  37.5%,
+              rgba(255,255,255,0.095) 39%,
+              rgba(255,255,255,0.03)  42%,
+              transparent 45%
+            )`,
+            zIndex: 1,
+          }}
+        />
+
+        {/* 3 — Secondary faint reflection (mid-right) */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `linear-gradient(
+              116deg,
+              transparent 58%,
+              transparent 62%,
+              rgba(255,255,255,0.02) 63.5%,
+              rgba(255,255,255,0.05) 64.5%,
+              rgba(255,255,255,0.02) 65.5%,
+              transparent 67%
+            )`,
+            zIndex: 1,
+          }}
+        />
+
+        {/* 4 — Top edge highlight: glass thickness catching light */}
+        <div
+          className="absolute top-0 left-0 right-0 pointer-events-none"
+          style={{
+            height: "2px",
+            background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.18) 12%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0.18) 88%, transparent 100%)",
+            zIndex: 1,
+          }}
+        />
 
         {/* Bottom fade: hero dissolves into the white services section */}
         <div

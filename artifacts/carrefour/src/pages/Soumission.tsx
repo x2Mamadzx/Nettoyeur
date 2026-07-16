@@ -311,15 +311,26 @@ export default function Soumission() {
       <section style={{ background: "#FAF8F5", padding: "0 1.5rem 5rem" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
           <div style={{ borderTop: "1px solid rgba(13,13,13,0.09)", paddingTop: "4rem" }}>
-            <motion.h2
+            <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              variants={fadeUp}
-              style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", color: "#0D0D0D", textAlign: "center", marginBottom: "3rem" }}
+              variants={stagger}
+              style={{ marginBottom: "2.5rem" }}
             >
-              Pourquoi Nettoyeur du Carrefour
-            </motion.h2>
+              <motion.h2
+                variants={fadeUp}
+                style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", color: "#0D0D0D", textAlign: "center", marginBottom: "1rem" }}
+              >
+                Pourquoi faire affaire avec le Nettoyeur du Carrefour&nbsp;?
+              </motion.h2>
+              <motion.p
+                variants={fadeUp}
+                style={{ textAlign: "center", fontSize: "15px", fontWeight: 300, color: "rgba(13,13,13,0.55)", lineHeight: 1.75, maxWidth: "560px", margin: "0 auto" }}
+              >
+                Nous aidons les entreprises de la Beauce à économiser du temps grâce à un service clé en main, fiable et adapté à leur réalité.
+              </motion.p>
+            </motion.div>
 
             <motion.div
               initial="hidden"

@@ -35,7 +35,7 @@ function verifyToken(req: Request, res: Response, next: NextFunction) {
     return;
   }
   const age = Date.now() - Number(ts);
-  if (age > 86400000) {
+  if (age > 86400000 * 7) {
     res.status(401).json({ error: "Token expired" });
     return;
   }

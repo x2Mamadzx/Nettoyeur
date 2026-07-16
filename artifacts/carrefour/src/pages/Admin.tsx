@@ -234,7 +234,7 @@ function StatusDropdown({ current, onSelect }: { current: Status; onSelect: (s: 
 export default function Admin() {
   const [, setLocation] = useLocation();
   const isMobile = useIsMobile();
-  const [token, setToken] = useState<string | null>(() => sessionStorage.getItem(TOKEN_KEY));
+  const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY));
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
@@ -265,7 +265,7 @@ export default function Admin() {
       if (!res.ok) {
         setLoginError(data.error ?? "Erreur");
       } else {
-        sessionStorage.setItem(TOKEN_KEY, data.token);
+        localStorage.setItem(TOKEN_KEY, data.token);
         setToken(data.token);
       }
     } catch {
@@ -282,7 +282,7 @@ export default function Admin() {
         headers: { Authorization: `Bearer ${t}` },
       });
       if (res.status === 401) {
-        sessionStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(TOKEN_KEY);
         setToken(null);
         return;
       }
@@ -335,7 +335,7 @@ export default function Admin() {
   }
 
   function logout() {
-    sessionStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(TOKEN_KEY);
     setToken(null);
     setSubmissions([]);
   }

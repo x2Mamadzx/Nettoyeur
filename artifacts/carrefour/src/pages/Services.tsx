@@ -78,7 +78,7 @@ const SERVICES = [
       "Désodorisation et traitement anti-moisissures",
       "Documentation pour réclamations d'assurance",
     ],
-    cta: { label: "Déposer un vêtement", path: "/deposer" },
+    cta: { label: "En savoir plus", path: "/soumission" },
     enterprise: false,
   },
   {

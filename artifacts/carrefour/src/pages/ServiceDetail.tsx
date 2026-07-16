@@ -282,6 +282,24 @@ export default function ServiceDetail() {
                     Découvrir →
                   </button>
                 </>
+              ) : slug === "nettoyage-sinistre" ? (
+                <>
+                  <p style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.4em", textTransform: "uppercase" }}>Entreprises &amp; assurances</p>
+                  <h3 style={{ fontFamily: "'Cormorant Garamond', serif", fontWeight: 400, fontSize: "clamp(1.4rem, 2.5vw, 2rem)", color: "#0D0D0D", lineHeight: 1.2 }}>
+                    Vous gérez un sinistre ?
+                  </h3>
+                  <p style={{ fontSize: "13px", fontWeight: 300, color: "rgba(13,13,13,0.55)", lineHeight: 1.7 }}>
+                    Contactez-nous pour une prise en charge rapide et une documentation complète pour votre réclamation.
+                  </p>
+                  <button
+                    onClick={() => setLocation("/soumission")}
+                    style={{ background: "none", border: "1px solid rgba(13,13,13,0.25)", color: "#0D0D0D", padding: "14px 28px", fontSize: "13px", fontWeight: 400, cursor: "pointer", fontFamily: "'Inter', sans-serif", width: "fit-content", marginTop: "0.5rem", transition: "border-color 0.3s, color 0.3s" }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = "#B8924A"; e.currentTarget.style.color = "#B8924A"; }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = "rgba(13,13,13,0.25)"; e.currentTarget.style.color = "#0D0D0D"; }}
+                  >
+                    En savoir plus →
+                  </button>
+                </>
               ) : (
                 <>
                   <p style={{ color: "#B8924A", fontSize: "10px", letterSpacing: "0.4em", textTransform: "uppercase" }}>Prêt ?</p>

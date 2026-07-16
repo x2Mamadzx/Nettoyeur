@@ -4,28 +4,40 @@ import { createHmac, timingSafeEqual } from "crypto";
 const router: IRouter = Router();
 
 const loginAttempts = new Map<string, { count: number; resetAt: number }>();
-const MAX_ATTEMPTS = 5;
-const WINDOW_MS = 15 * 60 * 1000;
+const MAX_ATTEMPTS = 10;
+const WINDOW_MS = 5 * 60 * 1000;
 
-function checkRateLimit(ip: string): boolean {
+function getClientIp(req: Request): string {
+  const fwd = req.headers["x-forwarded-for"];
+  const raw = Array.isArray(fwd) ? fwd[0] : fwd;
+  return raw?.split(",")[0]?.trim() ?? req.socket.remoteAddress ?? "unknown";
+}
+
+function checkRateLimit(ip: string): { ok: boolean; waitMin: number } {
   const now = Date.now();
   const record = loginAttempts.get(ip);
   if (!record || now > record.resetAt) {
     loginAttempts.set(ip, { count: 1, resetAt: now + WINDOW_MS });
-    return true;
+    return { ok: true, waitMin: 0 };
   }
-  if (record.count >= MAX_ATTEMPTS) return false;
+  if (record.count >= MAX_ATTEMPTS) {
+    const waitMin = Math.ceil((record.resetAt - now) / 60000);
+    return { ok: false, waitMin };
+  }
   record.count++;
-  return true;
+  return { ok: true, waitMin: 0 };
 }
 
 router.post("/admin/login", (req: Request, res: Response) => {
-  const ip = String(req.headers["x-forwarded-for"] ?? req.socket.remoteAddress ?? "unknown");
-  if (!checkRateLimit(ip)) {
-    res.status(429).json({ error: "Trop de tentatives. Réessayez dans 15 minutes." });
+  const ip = getClientIp(req);
+  const limit = checkRateLimit(ip);
+  if (!limit.ok) {
+    res.status(429).json({ error: `Trop de tentatives. Réessayez dans ${limit.waitMin} minute${limit.waitMin > 1 ? "s" : ""}.` });
     return;
   }
-  const { username, password } = req.body as { username: string; password: string };
+  const body = req.body as { username?: string; password?: string };
+  const username = (body.username ?? "").trim();
+  const password = (body.password ?? "").trim();
   const expectedUser = process.env.ADMIN_USERNAME ?? "";
   const expectedPass = process.env.ADMIN_PASSWORD ?? "";
 

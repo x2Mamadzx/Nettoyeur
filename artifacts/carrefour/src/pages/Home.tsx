@@ -243,7 +243,13 @@ export default function Home() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-black/78 via-black/58 to-black/90" />
 
-        <div className="relative h-full flex flex-col items-center justify-center text-center px-6">
+        {/* Bottom fade: hero dissolves into the white services section */}
+        <div
+          className="absolute bottom-0 left-0 right-0 pointer-events-none"
+          style={{ height: "140px", background: "linear-gradient(to bottom, transparent, #ffffff)", zIndex: 1 }}
+        />
+
+        <div className="relative h-full flex flex-col items-center justify-center text-center px-6" style={{ zIndex: 2 }}>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}

@@ -12,6 +12,7 @@ import Soumission from "@/pages/Soumission";
 import Formulaire from "@/pages/Formulaire";
 import ServiceDetail from "@/pages/ServiceDetail";
 import Admin from "@/pages/Admin";
+import PolitiqueConfidentialite from "@/pages/PolitiqueConfidentialite";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +22,37 @@ function ScrollToTop() {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [location]);
   return null;
+}
+
+function PrivacyLink() {
+  const [location] = useLocation();
+  if (location.startsWith("/admin")) return null;
+  return (
+    <div style={{
+      background: "#FAF8F5",
+      padding: "8px 32px",
+      display: "flex",
+      justifyContent: "center",
+      borderTop: "1px solid rgba(13,13,13,0.05)",
+    }}>
+      <a
+        href="/politique-de-confidentialite"
+        style={{
+          fontFamily: "'Inter', sans-serif",
+          fontSize: "10px",
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: "rgba(13,13,13,0.28)",
+          textDecoration: "none",
+          transition: "color 0.2s",
+        }}
+        onMouseEnter={e => (e.currentTarget.style.color = "#B8924A")}
+        onMouseLeave={e => (e.currentTarget.style.color = "rgba(13,13,13,0.28)")}
+      >
+        Politique de confidentialité
+      </a>
+    </div>
+  );
 }
 
 function MdsCredit() {
@@ -122,6 +154,7 @@ function AnimatedRoutes() {
             <Route path="/soumission" component={Soumission} />
             <Route path="/formulaire" component={Formulaire} />
             <Route path="/admin" component={Admin} />
+            <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />
             <Route component={NotFound} />
           </Switch>
         </motion.div>
@@ -137,6 +170,7 @@ function App() {
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
           <ScrollToTop />
           <AnimatedRoutes />
+          <PrivacyLink />
           <MdsCredit />
         </WouterRouter>
         <Toaster />

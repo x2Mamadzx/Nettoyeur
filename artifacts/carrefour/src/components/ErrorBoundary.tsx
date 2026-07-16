@@ -33,7 +33,7 @@ export class ErrorBoundary extends Component<Props, State> {
             Une erreur inattendue s'est produite.
           </h1>
           <p style={{ fontSize: "0.875rem", color: "rgba(13,13,13,0.5)", marginBottom: "3rem", textAlign: "center", maxWidth: "380px", lineHeight: 1.6 }}>
-            Veuillez actualiser la page. Si le problème persiste, contactez-nous au <a href="tel:4182281155" style={{ color: "#B8924A", textDecoration: "none" }}>418&nbsp;228-1155</a>.
+            Veuillez actualiser la page. Si le problème persiste, contactez-nous au <a href="tel:4182283433" style={{ color: "#B8924A", textDecoration: "none" }}>418&nbsp;228-3433</a>.
           </p>
           <button
             onClick={() => window.location.reload()}

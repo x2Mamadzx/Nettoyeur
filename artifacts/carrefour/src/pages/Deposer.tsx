@@ -227,12 +227,12 @@ export default function Deposer() {
               </motion.address>
               <motion.a
                 variants={fadeUp}
-                href="tel:4182277443"
+                href="tel:4182283433"
                 data-testid="deposer-phone"
                 className="block text-[#0D0D0D]/80 hover:text-[#B8924A] transition-colors duration-300 mb-8"
                 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.6rem", fontWeight: 300 }}
               >
-                (418) 227-7443
+                (418) 228-3433
               </motion.a>
               <motion.a
                 variants={fadeUp}

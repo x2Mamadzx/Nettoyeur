@@ -745,12 +745,12 @@ export default function Home() {
               </motion.address>
               <motion.a
                 variants={fadeUp}
-                href="tel:4182277443"
+                href="tel:4182283433"
                 data-testid="contact-phone"
                 className="block mt-5 text-[#0D0D0D] font-medium hover:text-[#B8924A] transition-colors duration-300"
                 style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem" }}
               >
-                (418) 227-7443
+                (418) 228-3433
               </motion.a>
               <div className="mt-5 flex flex-col items-start gap-3">
                 <a

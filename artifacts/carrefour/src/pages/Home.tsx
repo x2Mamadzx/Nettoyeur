@@ -5,7 +5,6 @@ import { useLocation } from "wouter";
 import logoImg from "@assets/IMG_DB5E1E6938D7-1_1783551053605.jpeg";
 import storefrontImg from "@assets/IMG_373156D7A3C4-1_1783551036326.jpeg";
 import workerImg from "@assets/IMG_0E3A321443D0-1_1783551010530.jpeg";
-import customerImg from "@assets/IMG_E36884BFF013-1_1783551070654.jpeg";
 import bagImg from "@assets/IMG_3C147871A9A8-1_1783551016439.jpeg";
 
 function useScrollY() {
@@ -239,7 +238,7 @@ export default function Home() {
           className="absolute inset-0"
           style={{ transform: `translateY(${scrollY * 0.08}px)`, scale: 1.1 }}
         >
-          <img src={storefrontImg} alt="Boutique Nettoyeur du Carrefour" className="w-full h-full object-cover" />
+          <img src={storefrontImg} alt="Boutique Nettoyeur du Carrefour" className="w-full h-full object-cover" fetchPriority="high" decoding="async" />
         </div>
         {/* Dark overlay — slightly reduced so the glass "transmits" more light */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/48 to-black/78" />
@@ -519,6 +518,8 @@ export default function Home() {
               <motion.img
                 src={workerImg}
                 alt="Expertise artisanale"
+                loading="lazy"
+                decoding="async"
                 initial={{ scale: 1.12, opacity: 0 }}
                 whileInView={{ scale: 1, opacity: 1 }}
                 viewport={{ once: true }}
@@ -691,6 +692,8 @@ export default function Home() {
           <motion.img
             src={bagImg}
             alt="Emballage Nettoyeur du Carrefour"
+            loading="lazy"
+            decoding="async"
             initial={{ scale: 1.1, opacity: 0 }}
             whileInView={{ scale: 1, opacity: 1 }}
             viewport={{ once: true }}

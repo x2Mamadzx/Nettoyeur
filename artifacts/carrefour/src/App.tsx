@@ -1,18 +1,18 @@
 import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
-import Deposer from "@/pages/Deposer";
-import Services from "@/pages/Services";
-import Soumission from "@/pages/Soumission";
-import Formulaire from "@/pages/Formulaire";
-import ServiceDetail from "@/pages/ServiceDetail";
-import Admin from "@/pages/Admin";
-import PolitiqueConfidentialite from "@/pages/PolitiqueConfidentialite";
+const Deposer = lazy(() => import("@/pages/Deposer"));
+const Services = lazy(() => import("@/pages/Services"));
+const Soumission = lazy(() => import("@/pages/Soumission"));
+const Formulaire = lazy(() => import("@/pages/Formulaire"));
+const ServiceDetail = lazy(() => import("@/pages/ServiceDetail"));
+const Admin = lazy(() => import("@/pages/Admin"));
+const PolitiqueConfidentialite = lazy(() => import("@/pages/PolitiqueConfidentialite"));
 
 const queryClient = new QueryClient();
 
@@ -145,17 +145,19 @@ function AnimatedRoutes() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.22, ease: "easeInOut" }}
         >
-          <Switch>
-            <Route path="/" component={Home} />
-            <Route path="/deposer" component={Deposer} />
-            <Route path="/services" component={Services} />
-            <Route path="/services/:slug" component={ServiceDetail} />
-            <Route path="/soumission" component={Soumission} />
-            <Route path="/formulaire" component={Formulaire} />
-            <Route path="/admin" component={Admin} />
-            <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />
-            <Route component={NotFound} />
-          </Switch>
+          <Suspense fallback={<div style={{ background: "#FAF8F5", minHeight: "100vh" }} />}>
+            <Switch>
+              <Route path="/" component={Home} />
+              <Route path="/deposer" component={Deposer} />
+              <Route path="/services" component={Services} />
+              <Route path="/services/:slug" component={ServiceDetail} />
+              <Route path="/soumission" component={Soumission} />
+              <Route path="/formulaire" component={Formulaire} />
+              <Route path="/admin" component={Admin} />
+              <Route path="/politique-de-confidentialite" component={PolitiqueConfidentialite} />
+              <Route component={NotFound} />
+            </Switch>
+          </Suspense>
         </motion.div>
       </AnimatePresence>
     </div>

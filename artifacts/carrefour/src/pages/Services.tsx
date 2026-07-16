@@ -143,7 +143,7 @@ export default function Services() {
       {/* ══ HERO ══ */}
       <section style={{ position: "relative", background: "#FAF8F5", paddingTop: "8rem", paddingBottom: "5rem", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0 }}>
-          <img src={storefrontImg} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.04 }} />
+          <img src={storefrontImg} alt="" loading="lazy" decoding="async" style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.04 }} />
         </div>
         <div style={{ position: "relative", maxWidth: "1100px", margin: "0 auto", padding: "0 1.5rem" }}>
           <motion.div initial="hidden" animate="visible" variants={stagger}>

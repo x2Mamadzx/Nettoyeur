@@ -41,13 +41,18 @@ router.post("/admin/login", (req: Request, res: Response) => {
   const expectedUser = process.env.ADMIN_USERNAME ?? "";
   const expectedPass = process.env.ADMIN_PASSWORD ?? "";
 
-  const userMatch = username?.length === expectedUser.length &&
-    timingSafeEqual(Buffer.from(username), Buffer.from(expectedUser));
-  const passMatch = password?.length === expectedPass.length &&
-    timingSafeEqual(Buffer.from(password), Buffer.from(expectedPass));
+  const userBuf = Buffer.from(username);
+  const passBuf = Buffer.from(password);
+  const expectedUserBuf = Buffer.from(expectedUser);
+  const expectedPassBuf = Buffer.from(expectedPass);
+
+  const userMatch = userBuf.byteLength === expectedUserBuf.byteLength &&
+    timingSafeEqual(userBuf, expectedUserBuf);
+  const passMatch = passBuf.byteLength === expectedPassBuf.byteLength &&
+    timingSafeEqual(passBuf, expectedPassBuf);
 
   if (!userMatch || !passMatch) {
-    req.log.warn("Failed admin login attempt");
+    req.log.warn({ usernameLen: userBuf.byteLength, expectedLen: expectedUserBuf.byteLength, userMatch, passMatch }, "Failed admin login attempt");
     res.status(401).json({ error: "Identifiants invalides" });
     return;
   }

@@ -1,6 +1,14 @@
 import app from "./app";
 import { logger } from "./lib/logger";
 
+const requiredEnv = ["ADMIN_USERNAME", "ADMIN_PASSWORD", "SESSION_SECRET"] as const;
+for (const key of requiredEnv) {
+  if (!process.env[key]) {
+    logger.error({ key }, `Required environment variable "${key}" is not set — refusing to start.`);
+    process.exit(1);
+  }
+}
+
 const rawPort = process.env["PORT"];
 
 if (!rawPort) {

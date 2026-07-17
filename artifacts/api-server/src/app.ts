@@ -1,3 +1,4 @@
+import path from "path";
 import express, { type Express, type Request, type Response, type NextFunction } from "express";
 import cors from "cors";
 import pinoHttp from "pino-http";
@@ -26,12 +27,13 @@ app.use(
     },
   }),
 );
+
 const allowedOrigins = process.env.NODE_ENV === "production"
-  ? (process.env.REPLIT_DOMAINS ?? "").split(",").map((d) => `https://${d.trim()}`).filter(Boolean)
+  ? (process.env.ALLOWED_ORIGINS ?? "").split(",").map((d) => d.trim()).filter(Boolean)
   : true;
 
 app.use(cors({
-  origin: allowedOrigins,
+  origin: Array.isArray(allowedOrigins) && allowedOrigins.length === 0 ? false : allowedOrigins,
   credentials: false,
 }));
 
@@ -52,6 +54,14 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api", router);
+
+if (process.env.NODE_ENV === "production") {
+  const frontendDist = path.resolve(process.cwd(), "artifacts/carrefour/dist/public");
+  app.use(express.static(frontendDist));
+  app.get("*", (_req: Request, res: Response) => {
+    res.sendFile(path.join(frontendDist, "index.html"));
+  });
+}
 
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
   logger.error({ err }, "Unhandled error");
